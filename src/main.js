@@ -14,6 +14,7 @@ import { isTextLoader, spreadGalleryOrder } from './gallery-order.js';
 const removedLoaders = new Set([
   'pie', 'triangle', 'split-square', 'hex-rotate', 'prism', 'twin-bar',
   'corner-lock', 'compass', 'zigzag', 'matrix-cross', 'two-by-three', 'quote-morph',
+  'braille-fine',
   'soft-square', 'axial-star', 'wandering-counter', 'half-beat', 'facet-pleat', 'edge-flip',
   'corner-roll', 'three-in-line', 'cardinal-dots', 'checker-ink', 'morse-space',
   'offset-rows', 'pixel-type', 'core-weight', 'binary-carry', 'long-point', 'yielding-corner',
