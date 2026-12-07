@@ -10,8 +10,6 @@ const dialTicks = Array.from({ length: 8 }, (_, i) => `<i style="--i:${i}"></i>`
 const bscanBars = Array.from({ length: 4 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
 const bmatDots = [0, 3, 1, 4, 2, 5].map((i) => `<i style="--i:${i}"></i>`).join('');
 
-const every = (fn, ms) => { const t = setInterval(fn, ms); return () => clearInterval(t); };
-
 export const inlineLoadersBatch2 = [
   // A. 几何与折叠
   { id: 'split-square', name: '四象分合', text: '拆解问题', html: '<span class="ld ld-split"><i></i><i></i><i></i><i></i></span>' },
@@ -54,13 +52,7 @@ export const inlineLoadersBatch2 = [
   { id: 'iris-wipe', name: '上下帘幕', text: '填充内容', nativeGeometry: true, html: '<span class="ld ld-wipe"><i><svg class="ld-wipe-outline" aria-hidden="true"><ellipse cx="50%" cy="50%" rx="50%" ry="50%"/></svg></i></span>' },
 
   { id: 'braille-fine', name: '盲文微转', text: '处理请求', nativeGeometry: true,
-    html: '<span class="ld ld-glyph mono pri" data-b2-braille>⠋</span>',
-    init(root, { slow }) {
-      const frames = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
-      const el = root.querySelector('[data-b2-braille]');
-      let i = 0;
-      return every(() => { el.textContent = frames[++i % frames.length]; }, 90 * slow);
-    } },
+    html: '<span class="ld ld-braille"><i></i><i></i><i></i><i></i><i></i><i></i></span>' },
   { id: 'quote-morph', name: '引号交替', text: '引用出处', html: '<span class="ld ld-quote"><i>“</i><i>”</i></span>' },
   { id: 'text-breathe', name: '文字呼吸', html: '', text: '<span class="t-breathe">正在组织语言</span>' },
   { id: 'text-reveal', name: '文字渐显', html: '', text: '<span class="t-reveal">整理回答要点</span>' },

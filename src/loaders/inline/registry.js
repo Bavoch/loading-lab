@@ -5,6 +5,7 @@ import { geometricLoaders } from './geometric.js';
 import { atelierLoaders } from './atelier.js';
 import { chromaticLoaders } from './chromatic.js';
 import { typographyLoaders } from './typography.js';
+import { kineticLoaders } from './kinetic.js';
 
 // 随文字使用的 loading。html 为图标部分（为空表示动效作用在文字本身）；
 // init 可选，接收卡片根节点，返回清理函数。
@@ -239,4 +240,4 @@ const rapidMorphLoaders = [
   },
 ];
 
-export const inlineLoaders = [...baseInlineLoaders, ...rapidMorphLoaders, ...inlineLoadersBatch2, ...inlineLoadersBatch3, ...newInlineLoaders, ...codingLoaders, ...geometricLoaders, ...atelierLoaders, ...chromaticLoaders, ...typographyLoaders];
+export const inlineLoaders = [...baseInlineLoaders, ...rapidMorphLoaders, ...inlineLoadersBatch2, ...inlineLoadersBatch3, ...newInlineLoaders, ...codingLoaders, ...geometricLoaders, ...atelierLoaders, ...chromaticLoaders, ...typographyLoaders, ...kineticLoaders];

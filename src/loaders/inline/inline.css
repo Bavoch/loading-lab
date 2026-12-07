@@ -14,7 +14,23 @@
 /* 符号轮转 */
 /* 字形宽度不一，弹性居中让超宽字形向两侧均分溢出，避免轮转时整行右移 */
 .ld-glyph{display:flex;align-items:center;justify-content:center;font-size:calc(var(--preview-size) * 4 / 3);width:calc(1em * 3 / 4);height:calc(1em * 3 / 4);line-height:calc(1em * 3 / 4)}
-.ld-glyph[data-b2-braille]{font-size:calc(var(--preview-size) * 5 / 3);width:var(--preview-size);height:var(--preview-size);line-height:var(--preview-size)}
+
+/* 盲文微转：手绘 2×3 点阵取代字体盲文字符，点距与圆度不随字体变化 */
+.ld-braille{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,calc(1em * 5 / 24));place-content:center;gap:calc(1em * 3 / 24)}
+.ld-braille i{width:calc(1em * 5 / 24);height:calc(1em * 5 / 24);border-radius:50%;background:currentColor;opacity:.26}
+/* 按盲文点序 1-2-4 / 1-4-5 … 每 200ms 换一帧，仅留 60ms 过渡让点序滑过去而非闪烁 */
+.ld-braille i:nth-child(1){animation:br1 2s linear infinite}
+.ld-braille i:nth-child(2){animation:br2 2s linear infinite}
+.ld-braille i:nth-child(3){animation:br3 2s linear infinite}
+.ld-braille i:nth-child(4){animation:br4 2s linear infinite}
+.ld-braille i:nth-child(5){animation:br5 2s linear infinite}
+.ld-braille i:nth-child(6){animation:br6 2s linear infinite}
+@keyframes br1{0%,27%{opacity:1}30%,67%{opacity:.26}70%,100%{opacity:1}}
+@keyframes br2{0%,7%{opacity:1}10%,57%{opacity:.26}60%,100%{opacity:1}}
+@keyframes br3{0%,37%{opacity:.26}40%,97%{opacity:1}100%{opacity:.26}}
+@keyframes br4{0%,47%{opacity:1}50%,87%{opacity:.26}90%,100%{opacity:1}}
+@keyframes br5{0%,7%{opacity:.26}10%,57%{opacity:1}60%,100%{opacity:.26}}
+@keyframes br6{0%,17%{opacity:.26}20%,77%{opacity:1}80%,100%{opacity:.26}}
 
 /* 双星公转：X 位移与缩放错开 1/4 周期，模拟绕行的前后景深 */
 .ld-pair i{position:absolute;left:50%;top:50%;width:calc(1em / 3);height:calc(1em / 3);margin:calc(-1em / 6);border-radius:50%;background:currentColor}
@@ -34,7 +50,7 @@
 .ld-quad i{border-radius:0;background:currentColor;opacity:.18;animation:quad 1.6s cubic-bezier(.65,0,.35,1) infinite}
 .ld-quad i:nth-child(2){animation-delay:.4s}.ld-quad i:nth-child(4){animation-delay:.8s}.ld-quad i:nth-child(3){animation-delay:1.2s}
 /* 亮度整圈连续升降，四格错开四分之一周期，循环处无静止段 */
-@keyframes quad{0%,100%{opacity:.18}50%{opacity:1}}
+@keyframes quad{0%,100%{opacity:.26}50%{opacity:1}}
 
 /* 点阵涟漪 */
 .ld-rip{display:grid;grid-template-columns:repeat(3,calc(1em * 6 / 24));gap:calc(1em * 2 / 24);padding:calc(1em / 24)}

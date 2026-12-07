@@ -4,7 +4,7 @@ const GROUP_MEMBERS = {
     'quad', 'ripple', 'matrix-snake', 'matrix-diag', 'matrix-corners',
     'coding-vector-matrix', 'coding-matrix-sweep', 'geometric-003',
     'geometric-004', 'geometric-069', 'geometric-107', 'geometric-129',
-    'atelier-hex-pulse', 'index', 'pixel-glyph',
+    'atelier-hex-pulse', 'index', 'pixel-glyph', 'kinetic-origami-tile',
   ],
   ring: [
     'clock-hands', 'coding-reasoning-orbit', 'coding-ring-buffer', 'coding-checksum',
@@ -12,30 +12,35 @@ const GROUP_MEMBERS = {
     'geometric-016', 'geometric-017', 'geometric-033', 'geometric-040',
     'geometric-059', 'geometric-086', 'geometric-090', 'geometric-117',
     'geometric-126', 'geometric-135', 'atelier-ring-wedges',
+    'kinetic-mobius-fold', 'kinetic-gear-mesh', 'kinetic-aperture-blade',
   ],
   bar: [
     'stripe', 'bar-scan', 'coding-token-stream', 'coding-syntax-scan',
     'coding-parallel-tracks', 'coding-synthesis-wave', 'geometric-022',
     'geometric-067', 'geometric-073', 'geometric-079', 'geometric-110',
     'geometric-123', 'atelier-elevator-shaft', 'atelier-step-bars',
+    'kinetic-loom-shuttle', 'kinetic-domino-tilt',
   ],
   disc: [
     'moon', 'eclipse', 'iris-wipe', 'geometric-039',
     'geometric-065', 'geometric-066', 'geometric-072', 'atelier-tide-cup',
-    'geo-cycle', 'tangram-cut',
+    'geo-cycle', 'tangram-cut', 'kinetic-ripple-drop',
   ],
   dots: [
     'braille-fine', 'geometric-026', 'geometric-055', 'geometric-137',
     'atelier-arc-toss', 'atelier-ping-pong', 'atelier-zipper-weave', 'atelier-compass-field',
+    'kinetic-pendulum',
   ],
   frame: [
     'square-dash', 'cube-spin', 'coding-scope-brackets', 'geometric-029',
     'geometric-074', 'geometric-076', 'geometric-112', 'geometric-130',
     'atelier-page-turn', 'brace', 'line-morph',
+    'kinetic-sandglass', 'kinetic-caliper',
   ],
   glyph: [
     'spark', 'glyph', 'infinity', 'geometric-034',
     'atelier-chevron-flow', 'atelier-leaf-drift', 'terminal', 'create', 'firecracker',
+    'kinetic-prism-refract', 'kinetic-balance-scale',
   ],
 };
 
