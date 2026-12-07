@@ -54,8 +54,9 @@
 
 /* 点阵涟漪 */
 .ld-rip{display:grid;grid-template-columns:repeat(3,calc(1em * 6 / 24));gap:calc(1em * 2 / 24);padding:calc(1em / 24)}
-.ld-rip i{border-radius:50%;background:currentColor;opacity:.26;scale:.72;animation:rip 1.4s ease-in-out var(--d) infinite}
-@keyframes rip{0%,55%,100%{opacity:.26;scale:.72}22%{opacity:1;scale:1}}
+.ld-rip i{border-radius:50%;background:currentColor;opacity:.26;animation:rip 1.4s ease-in-out var(--d) infinite}
+/* 点径固定，只用明暗推波，避免涟漪里圆点胀缩 */
+@keyframes rip{0%,55%,100%{opacity:.26}22%{opacity:1}}
 
 /* 月相：实心圆视觉偏重，适度内收做光学补偿 */
 .ld-moon i{position:absolute;inset:calc(1em * 2.5 / 24);border-radius:50%;overflow:hidden;background:color-mix(in srgb,currentColor 16%,transparent)}
