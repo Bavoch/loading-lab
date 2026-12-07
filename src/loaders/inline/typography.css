@@ -115,25 +115,27 @@
 .t4-casewave{color:color-mix(in srgb,var(--foreground) 55%,transparent)}
 .t4-casewave .t4-up{font-weight:400;color:var(--text-highlight)}
 
-/* 17. 立方翻词：四个单词构成正方形截面的 3D 立方体侧面，沿 X 轴棱边逐面翻转 */
+/* 17. 立方翻词：两面沿共享底边铰接，旧词上翻离场，新词从下方转正，两面始终垂直不相叠 */
 .t4-cube{
   --cube-h:1.4em;
-  --cube-r:calc(var(--cube-h) * .5);
+  --cube-t:3s;
+  position:relative;
   display:inline-block;
   height:var(--cube-h);
   width:7.2ch;
-  perspective:160px;
+  perspective:120px;
   vertical-align:bottom;
 }
-.t4-cube-rotor{
-  position:relative;
-  display:block;
-  width:100%;
-  height:100%;
+.t4-flip{
+  position:absolute;
+  inset:0;
   transform-style:preserve-3d;
-  animation:t4-cube-spin 4.4s cubic-bezier(.65,0,.35,1) infinite;
+  transform-origin:50% 100%;
+  visibility:hidden;
+  animation:t4-flip var(--cube-t) cubic-bezier(.65,0,.35,1) infinite;
+  animation-delay:calc((var(--k) - 4) * var(--cube-t) / 4);
 }
-.t4-cube-rotor i{
+.t4-flip i{
   position:absolute;
   inset:0;
   display:flex;
@@ -143,17 +145,12 @@
   color:var(--foreground);
   backface-visibility:hidden;
 }
-.t4-cube-rotor i:nth-child(1){transform:rotateX(0deg) translateZ(var(--cube-r))}
-.t4-cube-rotor i:nth-child(2){transform:rotateX(-90deg) translateZ(var(--cube-r))}
-.t4-cube-rotor i:nth-child(3){transform:rotateX(-180deg) translateZ(var(--cube-r))}
-.t4-cube-rotor i:nth-child(4){transform:rotateX(-270deg) translateZ(var(--cube-r))}
-/* 转体只占 4% 周期，避免两个词同时正对镜头的时段过长 */
-@keyframes t4-cube-spin{
-  0%,21%{transform:rotateX(0deg)}
-  25%,46%{transform:rotateX(90deg)}
-  50%,71%{transform:rotateX(180deg)}
-  75%,96%{transform:rotateX(270deg)}
-  100%{transform:rotateX(360deg)}
+/* 第二面挂在共享底边之下，垂直向后；随整块翻转 90° 后正好落在正面位置 */
+.t4-flip i:last-child{top:100%;bottom:auto;height:100%;transform-origin:top center;transform:rotateX(-90deg)}
+@keyframes t4-flip{
+  0%{transform:none;visibility:visible}
+  8%,24.99%{transform:translateY(-100%) rotateX(90deg)}
+  25%,100%{transform:translateY(-100%) rotateX(90deg);visibility:hidden}
 }
 
 /* 18. 斜杠双态：斜杠轻微摆动，左右双词随倾斜方向交替聚焦 */
@@ -187,6 +184,7 @@
 /* 减少动态时保留完整字形，避免冻结在裁切半截的状态 */
 @media (prefers-reduced-motion:reduce){
   .t4-split::before,.t4-split::after,.t4-aperture::after,.t4-lift::after,.t4-revise::after,.t4-slit::after{clip-path:none!important;transform:none!important}
-  .t4-cube-rotor{transform:none!important}
   .t4-revise::before,.t4-caret-walk b{visibility:hidden}
+  .t4-flip{animation:none!important;visibility:hidden}
+  .t4-flip:first-child{visibility:visible}
 }

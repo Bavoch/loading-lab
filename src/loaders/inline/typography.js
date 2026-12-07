@@ -161,7 +161,7 @@ export const typographyLoaders = [
     id: 'typo-verb-flip',
     name: '立方翻词',
     html: '',
-    text: '<span class="t4-cube"><span class="t4-cube-rotor"><i>Reading</i><i>Sorting</i><i>Merging</i><i>Writing</i></span></span>',
+    text: '<span class="t4-cube"><span class="t4-flip" style="--k:0"><i>Reading</i><i>Sorting</i></span><span class="t4-flip" style="--k:1"><i>Sorting</i><i>Merging</i></span><span class="t4-flip" style="--k:2"><i>Merging</i><i>Writing</i></span><span class="t4-flip" style="--k:3"><i>Writing</i><i>Reading</i></span></span>',
   },
   {
     id: 'typo-slash-divider',
