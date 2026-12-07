@@ -1,0 +1,34 @@
+/* 场景化 loading：keyframes 统一加 s- 前缀，避免与随文字组同名覆盖 */
+@keyframes s-rot{to{transform:rotate(360deg)}}
+@keyframes s-blink{50%{opacity:0}}
+
+/* 光标 */
+.caret{display:inline-block;width:7px;height:15px;background:var(--primary);vertical-align:-3px;margin-left:2px;animation:s-blink 1s steps(1) infinite}
+.caret.block{width:8px;height:15px;margin-left:0}
+
+/* 解析结构：放大字号让花括号高度贴近 20px，匹配相邻图形的光学体量 */
+.l-brace{display:flex;align-items:center;font-size:20px;font-weight:500;line-height:1}
+.l-brace .mid{position:relative;width:2.5px;height:2.5px;animation:s-open 1.8s infinite ease-in-out}
+.l-brace .mid i{position:absolute;left:50%;top:50%;width:2.5px;height:2.5px;margin:-1.25px 0 0 -1.25px;border-radius:50%;background:var(--foreground);animation:s-merge 1.8s infinite ease-in-out}
+.l-brace .mid i:first-child{--x:-4.5px}
+.l-brace .mid i:last-child{--x:4.5px}
+/* 圆点保持原尺寸，只靠位移分合，避免收缩时被裁切 */
+@keyframes s-open{0%,100%{width:2.5px}50%{width:11.5px}}
+@keyframes s-merge{0%,100%{transform:translateX(0)}50%{transform:translateX(var(--x,0px))}}
+
+/* 通用加载 */
+.l-arc{animation:s-rot 1.6s linear infinite}
+.l-arc .t{stroke:currentColor;opacity:.12}
+.l-arc .h{stroke:var(--primary);animation:s-dash 1.4s ease-in-out infinite}
+@keyframes s-dash{0%{stroke-dasharray:1,75;stroke-dashoffset:0}50%{stroke-dasharray:45,75;stroke-dashoffset:-18}100%{stroke-dasharray:45,75;stroke-dashoffset:-62}}
+
+/* 建立索引 */
+.l-grid{display:grid;grid-template-columns:repeat(4,4px);gap:2px}
+.l-grid i{width:4px;height:4px;border-radius:1px;background:currentColor;opacity:.12;animation:s-cell 1.8s infinite;animation-delay:calc(var(--i)*.1s)}
+@keyframes s-cell{0%,40%,100%{opacity:.12}15%{opacity:1;background:var(--primary)}}
+
+/* AI 创作 */
+.l-spark{width:24px;height:24px}
+.l-spark path{fill:var(--primary);transform-box:fill-box;transform-origin:center;animation:s-spark 2s ease-in-out infinite}
+.l-spark .s{fill:currentColor;animation-delay:-1s}
+@keyframes s-spark{0%,100%{transform:scale(.75) rotate(0);opacity:.7}50%{transform:scale(1) rotate(90deg);opacity:1}}
