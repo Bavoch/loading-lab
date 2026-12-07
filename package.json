@@ -1,0 +1,14 @@
+{
+  "name": "loading-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 相关工具 loading 动效实验场：随文字使用的小尺寸动效与场景化动效集中预览、调整。",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}
