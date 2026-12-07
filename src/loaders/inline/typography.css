@@ -142,22 +142,18 @@
   font-style:normal;
   color:var(--foreground);
   backface-visibility:hidden;
-  animation:t4-cube-shade 4.4s cubic-bezier(.65,0,.35,1) infinite;
 }
-.t4-cube-rotor i:nth-child(1){transform:rotateX(0deg) translateZ(var(--cube-r));animation-delay:0s}
-.t4-cube-rotor i:nth-child(2){transform:rotateX(-90deg) translateZ(var(--cube-r));animation-delay:-3.3s}
-.t4-cube-rotor i:nth-child(3){transform:rotateX(-180deg) translateZ(var(--cube-r));animation-delay:-2.2s}
-.t4-cube-rotor i:nth-child(4){transform:rotateX(-270deg) translateZ(var(--cube-r));animation-delay:-1.1s}
+.t4-cube-rotor i:nth-child(1){transform:rotateX(0deg) translateZ(var(--cube-r))}
+.t4-cube-rotor i:nth-child(2){transform:rotateX(-90deg) translateZ(var(--cube-r))}
+.t4-cube-rotor i:nth-child(3){transform:rotateX(-180deg) translateZ(var(--cube-r))}
+.t4-cube-rotor i:nth-child(4){transform:rotateX(-270deg) translateZ(var(--cube-r))}
+/* 转体只占 4% 周期，避免两个词同时正对镜头的时段过长 */
 @keyframes t4-cube-spin{
-  0%,14%{transform:rotateX(0deg)}
-  25%,39%{transform:rotateX(90deg)}
-  50%,64%{transform:rotateX(180deg)}
-  75%,89%{transform:rotateX(270deg)}
+  0%,21%{transform:rotateX(0deg)}
+  25%,46%{transform:rotateX(90deg)}
+  50%,71%{transform:rotateX(180deg)}
+  75%,96%{transform:rotateX(270deg)}
   100%{transform:rotateX(360deg)}
-}
-@keyframes t4-cube-shade{
-  0%,14%,100%{opacity:1;color:var(--text-highlight)}
-  25%,89%{opacity:.14;color:var(--foreground)}
 }
 
 /* 18. 斜杠双态：斜杠轻微摆动，左右双词随倾斜方向交替聚焦 */
