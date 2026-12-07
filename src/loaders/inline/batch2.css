@@ -1,0 +1,146 @@
+/* 随文字组扩展（25 款）：keyframes 统一加 b2- 前缀，避免与基础组冲突 */
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+
+/* A. 几何与折叠 */
+
+/* 四象分合 */
+.ld-split{animation:b2-split-r 2.2s cubic-bezier(.65,0,.35,1) infinite}
+.ld-split i{position:absolute;width:.32em;height:.32em;border-radius:.06em;background:currentColor;left:50%;top:50%;margin:-.16em;animation:b2-split-p 2.2s cubic-bezier(.65,0,.35,1) infinite}
+.ld-split i:nth-child(1){--tx:-.18em;--ty:-.18em;background:var(--primary)}
+.ld-split i:nth-child(2){--tx:.18em;--ty:-.18em}
+.ld-split i:nth-child(3){--tx:.18em;--ty:.18em}
+.ld-split i:nth-child(4){--tx:-.18em;--ty:.18em}
+@keyframes b2-split-r{0%,10%{rotate:0deg}50%,60%{rotate:90deg}100%{rotate:180deg}}
+@keyframes b2-split-p{0%,10%,100%{translate:var(--tx) var(--ty)}35%,65%{translate:calc(var(--tx)*1.35) calc(var(--ty)*1.35)}}
+
+/* 六边轮转 */
+.ld-hex .dot{fill:var(--primary);transform-box:fill-box;transform-origin:center;animation:b2-hex-d 1.8s ease-in-out infinite}
+@keyframes b2-hex-d{0%,100%{scale:.7;opacity:.6}50%{scale:1.15;opacity:1}}
+
+/* 棱镜折射 */
+.ld-prism svg{position:absolute;inset:0;width:100%;height:100%}
+.ld-prism .a{stroke:currentColor;opacity:.45;animation:b2-pa 2s cubic-bezier(.65,0,.35,1) infinite}
+.ld-prism .b{stroke:var(--primary);animation:b2-pb 2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes b2-pa{0%,100%{translate:-.1em 0}50%{translate:.1em 0}}
+@keyframes b2-pb{0%,100%{translate:.1em 0}50%{translate:-.1em 0}}
+
+/* 等轴微方 */
+.ld-cube polygon{fill:currentColor;opacity:.14;animation:b2-cube 1.8s ease-in-out infinite}
+.ld-cube .f2{animation-delay:.6s}.ld-cube .f3{animation-delay:1.2s}
+@keyframes b2-cube{0%,55%,100%{opacity:.14;fill:currentColor}22%{opacity:.9;fill:var(--primary)}}
+
+/* 双杠交错 */
+.ld-twin i{position:absolute;left:.1em;right:.1em;height:.14em;border-radius:1em;background:currentColor}
+.ld-twin i:first-child{top:.26em;background:var(--primary);animation:b2-tw-a 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.ld-twin i:last-child{bottom:.26em;animation:b2-tw-b 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes b2-tw-a{0%,100%{transform:scaleX(.45);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform-origin:right}85%{transform:scaleX(.45);transform-origin:right}}
+@keyframes b2-tw-b{0%,100%{transform:scaleX(.45);transform-origin:right}50%{transform:scaleX(1);transform-origin:right}50.01%{transform-origin:left}85%{transform:scaleX(.45);transform-origin:left}}
+
+/* 四角取景 */
+.ld-frame i{position:absolute;width:.26em;height:.26em;border:1.5px solid currentColor;animation:b2-frm 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.ld-frame i:nth-child(1){left:.1em;top:.1em;border-right:0;border-bottom:0;--dx:.08em;--dy:.08em}
+.ld-frame i:nth-child(2){right:.1em;top:.1em;border-left:0;border-bottom:0;--dx:-.08em;--dy:.08em}
+.ld-frame i:nth-child(3){right:.1em;bottom:.1em;border-left:0;border-top:0;--dx:-.08em;--dy:-.08em}
+.ld-frame i:nth-child(4){left:.1em;bottom:.1em;border-right:0;border-top:0;--dx:.08em;--dy:-.08em}
+.ld-frame b{position:absolute;left:50%;top:50%;width:.18em;height:.18em;margin:-.09em;border-radius:50%;background:var(--primary)}
+@keyframes b2-frm{0%,100%{translate:0 0}50%{translate:var(--dx) var(--dy)}}
+
+/* B. 精密机械与计时 */
+
+/* 双针走时 */
+.ld-clock .m{transform-origin:12px 12px;animation:b2-rot 1.6s linear infinite}
+.ld-clock .h{transform-origin:12px 12px;animation:b2-rot 6.4s linear infinite}
+@keyframes b2-rot{to{rotate:360deg}}
+
+/* 棘轮步进 */
+.ld-dial i{position:absolute;left:50%;top:calc(1em / 24);width:calc(1em / 12);height:calc(1em / 4);margin-left:calc(-1em / 24);border-radius:1em;background:currentColor;opacity:.16;transform-origin:50% calc(1em * 11 / 24);rotate:calc(var(--i)*45deg);animation:b2-dial 1.2s linear infinite;animation-delay:calc(var(--i)*.15s)}
+@keyframes b2-dial{0%{opacity:1;background:var(--primary)}40%,100%{opacity:.16;background:currentColor}}
+
+/* 指南针 */
+.ld-compass .needle{transform-origin:8px 8px;animation:b2-cmp 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes b2-cmp{0%,100%{rotate:-35deg}35%{rotate:48deg}65%{rotate:-14deg}82%{rotate:18deg}}
+
+/* D. 矩阵与像素秩序 */
+
+/* 3x3 通用基底 */
+.ld-m3{display:grid;grid-template-columns:repeat(3,calc(1em * 6 / 24));gap:calc(1em * 2 / 24);padding:calc(1em / 24)}
+.ld-m3 i{border-radius:.08em;background:currentColor;opacity:.15}
+
+/* 蛇形游走 */
+.ld-snake i{animation:b2-snk 1.8s linear infinite;animation-delay:calc(var(--o)*.2s)}
+@keyframes b2-snk{0%{opacity:1;background:var(--primary)}26%,100%{opacity:.15;background:currentColor}}
+
+/* 对角扫描 */
+.ld-diag i{animation:b2-diag 1.5s ease-in-out infinite;animation-delay:calc(var(--d)*.14s)}
+@keyframes b2-diag{0%,55%,100%{opacity:.15;background:currentColor}20%{opacity:1;background:var(--primary)}}
+
+/* 四角呼应 */
+.ld-corners i{border-radius:50%}
+.ld-corners .c{animation:b2-cor-a 1.6s ease-in-out infinite}
+.ld-corners .m{animation:b2-cor-b 1.6s ease-in-out infinite}
+@keyframes b2-cor-a{0%,100%{opacity:1;background:var(--primary)}50%{opacity:.15;background:currentColor}}
+@keyframes b2-cor-b{0%,100%{opacity:.15;background:currentColor}50%{opacity:1;background:var(--primary)}}
+
+/* 十字扫掠 */
+.ld-mcross .h{animation:b2-mc-a 1.6s ease-in-out infinite}
+.ld-mcross .v{animation:b2-mc-b 1.6s ease-in-out infinite}
+.ld-mcross .x{opacity:.85;background:var(--primary)}
+@keyframes b2-mc-a{0%,100%{opacity:.95}50%{opacity:.15}}
+@keyframes b2-mc-b{0%,100%{opacity:.15}50%{opacity:.95}}
+
+/* 三格移位（华容道） */
+.ld-shuf i{position:absolute;left:.12em;top:.12em;width:.34em;height:.34em;border-radius:.08em;background:currentColor;animation:b2-shuf 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.ld-shuf i:nth-child(1){background:var(--primary)}
+.ld-shuf i:nth-child(2){animation-delay:-.8s}
+.ld-shuf i:nth-child(3){animation-delay:-1.6s}
+@keyframes b2-shuf{0%,15%{translate:0 0}25%,40%{translate:.42em 0}50%,65%{translate:.42em .42em}75%,90%{translate:0 .42em}100%{translate:0 0}}
+
+/* 竖栏扫过（静态等高细线，仅横向亮度扫过） */
+.ld-bscan{display:flex;align-items:center;justify-content:space-between;padding:0 calc(1em / 12)}
+.ld-bscan i{width:calc(1em / 12);height:calc(1em * 14 / 24);border-radius:1em;background:currentColor;opacity:.2;animation:b2-bsc 1.4s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
+@keyframes b2-bsc{0%,55%,100%{opacity:.2;background:currentColor}22%{opacity:1;background:var(--primary)}}
+
+/* 盲文微阵 2x3 */
+.ld-bmat{display:grid;grid-template-columns:repeat(2,1fr);gap:.12em;padding:.08em .22em}
+.ld-bmat i{border-radius:50%;background:currentColor;opacity:.16;animation:b2-bmat 1.8s steps(1) infinite;animation-delay:calc(var(--i)*.3s)}
+@keyframes b2-bmat{0%,33%{opacity:1;background:var(--primary)}34%,100%{opacity:.16;background:currentColor}}
+
+/* E. 光学、液体与层次 */
+
+/* 四点轮读：2×2 整数点阵均分四分之一周期顺时针接力点亮并轻张，循环无静止断拍。 */
+.ld-quad-dots{display:grid;grid-template-columns:repeat(2,calc(1em * 6 / 24));gap:calc(1em * 6 / 24);width:1em;height:1em;padding:calc(1em * 3 / 24);box-sizing:border-box}
+.ld-quad-dots i{border-radius:50%;background:currentColor;opacity:.18;transform:scale(.86);animation:b2-quad 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.ld-quad-dots i:nth-child(2){animation-delay:.4s}
+.ld-quad-dots i:nth-child(4){animation-delay:.8s}
+.ld-quad-dots i:nth-child(3){animation-delay:1.2s}
+@keyframes b2-quad{0%,42%,100%{opacity:.18;background:currentColor;transform:scale(.86)}18%{opacity:1;background:var(--primary);transform:scale(1.16)}}
+
+/* 上下帘幕：实心满幅圆内收做光学补偿 */
+.ld-wipe{--wipe-stroke:calc(1em / 12)}
+.ld-wipe i{position:absolute;inset:calc(1em * 2.5 / 24);border-radius:50%;overflow:hidden}
+/* SVG 边框避免 CSS border 的像素取整造成粗细不一。 */
+.ld-wipe-outline{position:absolute;inset:calc(var(--wipe-stroke)*.5);width:calc(100% - var(--wipe-stroke));height:calc(100% - var(--wipe-stroke));overflow:visible;z-index:1}
+.ld-wipe-outline ellipse{fill:none;stroke:color-mix(in srgb,currentColor 25%,transparent);stroke-width:var(--wipe-stroke);vector-effect:non-scaling-stroke}
+.ld-wipe i::after{content:"";position:absolute;inset:0;background:var(--primary);animation:b2-wipe 2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes b2-wipe{0%{transform:translateY(100%)}45%,55%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+
+/* F. 字符、排版与 AI 符号 */
+
+/* 引号交替 */
+.ld-quote{display:inline-flex;align-items:center;justify-content:center;gap:.05em;font-family:Georgia,serif;font-weight:700}
+.ld-quote i{font-style:normal;opacity:.22;animation:b2-qt 1.6s ease-in-out infinite}
+.ld-quote i:last-child{animation-delay:-.8s}
+@keyframes b2-qt{0%,100%{opacity:.22;color:currentColor}50%{opacity:1;color:var(--primary)}}
+
+/* 文字呼吸 */
+.t-breathe{animation:b2-tbr 2.2s ease-in-out infinite}
+@keyframes b2-tbr{0%,100%{opacity:.45;letter-spacing:0}50%{opacity:1;letter-spacing:.03em}}
+
+/* 文字渐显 */
+.t-reveal{background:linear-gradient(90deg,var(--text-highlight) var(--p),var(--muted-foreground) calc(var(--p) + 28%));-webkit-background-clip:text;background-clip:text;color:transparent;animation:b2-trev 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes b2-trev{0%{--p:-28%}65%,80%{--p:100%}100%{--p:-28%}}
+
+/* 双星闪烁 */
+.ld-twins path{fill:var(--primary);transform-box:fill-box;transform-origin:center;animation:b2-ts 1.8s ease-in-out infinite}
+.ld-twins .sml{fill:currentColor;animation-delay:-.9s}
+@keyframes b2-ts{0%,100%{scale:.55;opacity:.45}50%{scale:1;opacity:1}}

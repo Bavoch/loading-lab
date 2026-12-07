@@ -1,0 +1,15 @@
+/* 光学丝带标杆系列（56×56 独立大展示位，4× 超采样高精渲染） */
+.ld-chroma-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+
+.ld-chroma-hero canvas {
+  display: block;
+  width: 56px;
+  height: 56px;
+}

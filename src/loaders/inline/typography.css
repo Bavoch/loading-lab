@@ -1,0 +1,197 @@
+/* 随文字组第四批（20 款）：印刷排版与文字动效，统一 t4- 前缀 */
+
+/* 1. 中缝错位：上下两半沿 50% 中线反向微移再合拢，如错版活字归位 */
+.t4-split{position:relative;display:inline-block;color:transparent;white-space:nowrap}
+.t4-split::before,.t4-split::after{content:attr(data-text);position:absolute;inset:0;color:var(--foreground)}
+.t4-split::before{clip-path:inset(0 0 50% 0);animation:t4-split-top 2.2s cubic-bezier(.65,0,.35,1) infinite}
+.t4-split::after{clip-path:inset(50% 0 0 0);animation:t4-split-bot 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-split-top{0%,16%,84%,100%{transform:translateX(0)}44%,56%{transform:translateX(.14em)}}
+@keyframes t4-split-bot{0%,16%,84%,100%{transform:translateX(0)}44%,56%{transform:translateX(-.14em)}}
+
+/* 2. 中轴展卷：底字常驻淡墨，实墨层从中心向两侧对称展开 */
+.t4-aperture{position:relative;display:inline-block;color:color-mix(in srgb,var(--foreground) 24%,transparent);white-space:nowrap}
+.t4-aperture::after{content:attr(data-text);position:absolute;inset:0;color:var(--text-highlight);animation:t4-aperture 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-aperture{0%,10%{clip-path:inset(0 50% 0 50%)}45%,62%{clip-path:inset(0 0 0 0)}92%,100%{clip-path:inset(0 50% 0 50%)}}
+
+/* 3. 基线涌墨：实墨自底边漫过字身，再自底边向上退回淡墨 */
+.t4-lift{position:relative;display:inline-block;color:color-mix(in srgb,var(--foreground) 22%,transparent);white-space:nowrap}
+.t4-lift::after{content:attr(data-text);position:absolute;inset:0;color:var(--text-highlight);animation:t4-lift 2.4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-lift{0%,8%{clip-path:inset(100% 0 0 0)}42%,58%{clip-path:inset(0 0 0 0)}92%,100%{clip-path:inset(0 0 100% 0)}}
+
+/* 4. 百叶逐字：等宽字母原地水平翻折，零位移抖动 */
+.t4-venetian{display:inline-flex}
+.t4-venetian i{display:inline-block;font-style:normal;animation:t4-venetian 2.2s cubic-bezier(.65,0,.35,1) infinite;animation-delay:calc(var(--i)*.07s)}
+@keyframes t4-venetian{0%,100%{transform:scaleX(1);opacity:1}24%{transform:scaleX(.14);opacity:.28}48%{transform:scaleX(1);opacity:1}}
+
+/* 5. 方括取词：左右方括号向外舒展呼吸，正文不动 */
+.t4-bracket{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap}
+.t4-bracket i{font-style:normal}
+.t4-bracket b{font-weight:400;color:var(--text-highlight);animation:t4-brk-l 2s cubic-bezier(.65,0,.35,1) infinite}
+.t4-bracket b:last-child{animation-name:t4-brk-r}
+@keyframes t4-brk-l{0%,12%,100%{transform:translateX(0);opacity:.45}48%,60%{transform:translateX(-.2em);opacity:1}}
+@keyframes t4-brk-r{0%,12%,100%{transform:translateX(0);opacity:.45}48%,60%{transform:translateX(.2em);opacity:1}}
+
+/* 6. 游标巡字：细竖线光标沿字间步进巡检，文字静止 */
+.t4-caret-walk{position:relative;display:inline-block;padding-inline:.14em;white-space:nowrap}
+.t4-caret-walk b{position:absolute;left:0;top:.14em;bottom:.14em;width:1.5px;background:var(--text-highlight);animation:t4-walk 2.4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-walk{
+  0%,8%{left:0;opacity:.9}
+  20%,26%{left:25%}
+  38%,44%{left:50%}
+  56%,62%{left:75%}
+  74%,84%{left:100%;opacity:.9}
+  100%{left:0;opacity:.9}
+}
+
+/* 7. 四角裁标：四枚极细印刷裁切角标随呼吸收放 */
+.t4-crop{position:relative;display:inline-block;padding:.18em .42em;white-space:nowrap}
+.t4-crop i,.t4-crop b{position:absolute;inset:0;pointer-events:none}
+.t4-crop i::before,.t4-crop i::after,.t4-crop b::before,.t4-crop b::after{content:"";position:absolute;width:.32em;height:.32em;border-color:color-mix(in srgb,var(--primary) 72%,transparent);border-style:solid;animation:t4-crop 2.2s cubic-bezier(.65,0,.35,1) infinite}
+.t4-crop i::before{left:0;top:0;border-width:1.25px 0 0 1.25px;--dx:-.12em;--dy:-.08em}
+.t4-crop i::after{right:0;top:0;border-width:1.25px 1.25px 0 0;--dx:.12em;--dy:-.08em}
+.t4-crop b::before{left:0;bottom:0;border-width:0 0 1.25px 1.25px;--dx:-.12em;--dy:.08em}
+.t4-crop b::after{right:0;bottom:0;border-width:0 1.25px 1.25px 0;--dx:.12em;--dy:.08em}
+@keyframes t4-crop{0%,12%,100%{transform:translate(0,0);opacity:.38}48%,60%{transform:translate(var(--dx),var(--dy));opacity:1}}
+
+/* 8. 双线夹注：上下两条细标尺反向生长收合 */
+.t4-frame{position:relative;display:inline-block;padding-block:.22em;white-space:nowrap}
+.t4-frame::before,.t4-frame::after{content:"";position:absolute;left:0;right:0;height:1px;background:color-mix(in srgb,var(--primary) 65%,transparent);transform:scaleX(0)}
+.t4-frame::before{top:0;animation:t4-frame-t 2.2s cubic-bezier(.65,0,.35,1) infinite}
+.t4-frame::after{bottom:0;animation:t4-frame-b 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-frame-t{0%,8%{transform:scaleX(0);transform-origin:left}44%,56%{transform:scaleX(1);transform-origin:left}56.01%{transform-origin:right}92%,100%{transform:scaleX(0);transform-origin:right}}
+@keyframes t4-frame-b{0%,8%{transform:scaleX(0);transform-origin:right}44%,56%{transform:scaleX(1);transform-origin:right}56.01%{transform-origin:left}92%,100%{transform:scaleX(0);transform-origin:left}}
+
+/* 9. 逐字点墨：字符静止，仅墨色浓淡沿行波峰流动 */
+.t4-ripple{display:inline-flex}
+.t4-ripple i{font-style:normal;opacity:.26;animation:t4-ripple 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*.16s)}
+@keyframes t4-ripple{0%,60%,100%{opacity:.26;color:var(--foreground)}24%{opacity:1;color:var(--text-highlight)}}
+
+/* 10. 字重潮汐：极克制的纵向微浮沉与明暗呼应 */
+.t4-tide{display:inline-flex}
+.t4-tide i{display:inline-block;font-style:normal;animation:t4-tide 2s ease-in-out infinite;animation-delay:calc(var(--i)*.07s)}
+@keyframes t4-tide{0%,65%,100%{transform:translateY(0);opacity:.45;color:var(--foreground)}26%{transform:translateY(-.12em);opacity:1;color:var(--text-highlight)}}
+
+/* 11. 眉线巡行：字顶一条细眉线头伸尾收平滑巡游 */
+.t4-overline{position:relative;display:inline-block;padding-top:.22em;white-space:nowrap}
+.t4-overline::before{content:"";position:absolute;top:0;left:0;right:0;height:1.5px;border-radius:1px;background:var(--text-highlight);animation:t4-over 2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-over{0%,6%{transform:scaleX(0);transform-origin:left}46%,54%{transform:scaleX(1);transform-origin:left}54.01%{transform-origin:right}94%,100%{transform:scaleX(0);transform-origin:right}}
+
+/* 12. 删改定稿：细删除线划过淡墨旧稿，随后从左向右复现清晰定稿 */
+.t4-revise{position:relative;display:inline-block;color:color-mix(in srgb,var(--foreground) 32%,transparent);white-space:nowrap}
+.t4-revise::before{content:"";position:absolute;left:-.06em;right:-.06em;top:52%;height:1px;background:var(--primary);animation:t4-strike 2.6s cubic-bezier(.65,0,.35,1) infinite}
+.t4-revise::after{content:attr(data-text);position:absolute;inset:0;color:var(--text-highlight);animation:t4-clean 2.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-strike{
+  0%,6%{transform:scaleX(0);transform-origin:left;opacity:.9}
+  30%,44%{transform:scaleX(1);transform-origin:left;opacity:.9}
+  56%,100%{transform:scaleX(1);transform-origin:left;opacity:0}
+}
+@keyframes t4-clean{
+  0%,48%{clip-path:inset(0 100% 0 0)}
+  76%,90%{clip-path:inset(0 0 0 0)}
+  100%{clip-path:inset(0 0 0 100%)}
+}
+
+/* 13. 字槽滚动：等宽字母在 1.25em 独立槽内逐一滚回自身 */
+.t4-slots{display:inline-flex}
+.t4-slot{display:inline-flex;flex-direction:column;height:1.25em;line-height:1.25em;overflow:hidden}
+.t4-slot i{display:block;height:1.25em;font-style:normal;animation:t4-slot 2.2s cubic-bezier(.65,0,.35,1) infinite;animation-delay:calc(var(--i)*.11s)}
+@keyframes t4-slot{0%,18%{transform:translateY(0)}52%,100%{transform:translateY(-1.25em)}}
+
+/* 14. 比特洗字：临时变为 0/1 的字符稍降明度保持冷静 */
+.t4-binary .t4-bit{font-weight:400;opacity:.45}
+
+/* 15. 方点递续：三枚 2px 印刷微方点步进点亮，不上下跳动 */
+.t4-dots{display:inline-flex;align-items:baseline;gap:.24em;white-space:nowrap}
+.t4-sq{display:inline-flex;gap:.2em;align-items:center}
+.t4-sq i{width:.16em;height:.16em;background:var(--text-highlight);opacity:.16;animation:t4-sq 1.8s steps(1) infinite}
+.t4-sq i:nth-child(1){animation-name:t4-sq1}
+.t4-sq i:nth-child(2){animation-name:t4-sq2}
+.t4-sq i:nth-child(3){animation-name:t4-sq3}
+@keyframes t4-sq1{0%,19%{opacity:.16}20%,99%{opacity:1}}
+@keyframes t4-sq2{0%,44%{opacity:.16}45%,99%{opacity:1}}
+@keyframes t4-sq3{0%,69%{opacity:.16}70%,99%{opacity:1}}
+
+/* 16. 大小写浪：窗口内字母保持高亮 */
+.t4-casewave{color:color-mix(in srgb,var(--foreground) 55%,transparent)}
+.t4-casewave .t4-up{font-weight:400;color:var(--text-highlight)}
+
+/* 17. 立方翻词：四个单词构成正方形截面的 3D 立方体侧面，沿 X 轴棱边逐面翻转 */
+.t4-cube{
+  --cube-h:1.4em;
+  --cube-r:calc(var(--cube-h) * .5);
+  display:inline-block;
+  height:var(--cube-h);
+  width:7.2ch;
+  perspective:160px;
+  vertical-align:bottom;
+}
+.t4-cube-rotor{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  animation:t4-cube-spin 4.4s cubic-bezier(.65,0,.35,1) infinite;
+}
+.t4-cube-rotor i{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-style:normal;
+  color:var(--foreground);
+  backface-visibility:hidden;
+  animation:t4-cube-shade 4.4s cubic-bezier(.65,0,.35,1) infinite;
+}
+.t4-cube-rotor i:nth-child(1){transform:rotateX(0deg) translateZ(var(--cube-r));animation-delay:0s}
+.t4-cube-rotor i:nth-child(2){transform:rotateX(-90deg) translateZ(var(--cube-r));animation-delay:-3.3s}
+.t4-cube-rotor i:nth-child(3){transform:rotateX(-180deg) translateZ(var(--cube-r));animation-delay:-2.2s}
+.t4-cube-rotor i:nth-child(4){transform:rotateX(-270deg) translateZ(var(--cube-r));animation-delay:-1.1s}
+@keyframes t4-cube-spin{
+  0%,14%{transform:rotateX(0deg)}
+  25%,39%{transform:rotateX(90deg)}
+  50%,64%{transform:rotateX(180deg)}
+  75%,89%{transform:rotateX(270deg)}
+  100%{transform:rotateX(360deg)}
+}
+@keyframes t4-cube-shade{
+  0%,14%,100%{opacity:1;color:var(--text-highlight)}
+  25%,89%{opacity:.14;color:var(--foreground)}
+}
+
+/* 18. 斜杠双态：斜杠轻微摆动，左右双词随倾斜方向交替聚焦 */
+.t4-slash{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap}
+.t4-slash i{font-style:normal;animation:t4-sl-a 2.2s cubic-bezier(.65,0,.35,1) infinite}
+.t4-slash i:last-child{animation-name:t4-sl-b}
+.t4-slash b{display:inline-block;font-weight:400;opacity:.55;animation:t4-sl-bar 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-sl-a{0%,10%,100%{opacity:1;color:var(--text-highlight)}46%,58%{opacity:.3;color:var(--foreground)}}
+@keyframes t4-sl-b{0%,10%,100%{opacity:.3;color:var(--foreground)}46%,58%{opacity:1;color:var(--text-highlight)}}
+@keyframes t4-sl-bar{0%,10%,100%{transform:rotate(-8deg)}46%,58%{transform:rotate(8deg)}}
+
+/* 19. 窄缝聚光：硬边窄窗口沿整行文字平稳往返扫读 */
+.t4-slit{position:relative;display:inline-block;color:color-mix(in srgb,var(--foreground) 25%,transparent);white-space:nowrap}
+.t4-slit::after{content:attr(data-text);position:absolute;inset:0;color:var(--text-highlight);animation:t4-slit 2.4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-slit{
+  0%,100%{clip-path:inset(0 70% 0 0)}
+  50%{clip-path:inset(0 0 0 70%)}
+}
+
+/* 20. 步序标号：等宽两位序号与短词在裁切槽内步进轮换 */
+.t4-steps{display:inline-block;height:1.35em;line-height:1.35em;overflow:hidden;vertical-align:bottom}
+.t4-steps-track{display:flex;flex-direction:column;animation:t4-step-reel 3s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes t4-step-reel{
+  0%,22%{transform:translateY(0)}
+  33%,55%{transform:translateY(-1.35em)}
+  66%,88%{transform:translateY(-2.7em)}
+  100%{transform:translateY(-4.05em)}
+}
+.t4-steps-track i{display:inline-flex;align-items:baseline;gap:.42em;height:1.35em;font-style:normal;white-space:nowrap}
+.t4-steps-track b{font-weight:400;opacity:.55}
+
+/* 减少动态时保留完整字形，避免冻结在裁切半截的状态 */
+@media (prefers-reduced-motion:reduce){
+  .t4-split::before,.t4-split::after,.t4-aperture::after,.t4-lift::after,.t4-revise::after,.t4-slit::after{clip-path:none!important;transform:none!important}
+  .t4-cube-rotor{transform:none!important}
+  .t4-revise::before,.t4-caret-walk b{visibility:hidden}
+}

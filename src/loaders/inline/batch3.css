@@ -1,0 +1,17 @@
+/* 随文字组第三批（4 款）：书写与排版，keyframes 统一 b3- 前缀，避免与已有批次冲突 */
+
+/* 逐字落位：字符 inline-block 平移，不参与换行计算，右侧文字不会跟着抖动 */
+.t-drop{display:inline-flex}
+.t-drop i{display:inline-block;font-style:normal;opacity:0;animation:b3-drop 2.4s cubic-bezier(.65,0,.35,1) infinite;animation-delay:calc(var(--i)*.1s)}
+@keyframes b3-drop{0%{translate:0 -.6em;opacity:0}16%{translate:0 .04em;opacity:1}22%,84%{translate:0 0;opacity:1}96%,100%{translate:0 0;opacity:0}}
+
+/* 高亮标记：铺满后切换原点，从右收走 */
+.t-mark{position:relative;isolation:isolate}
+.t-mark::before{content:"";position:absolute;left:-.12em;right:-.12em;top:.08em;bottom:.02em;z-index:-1;border-radius:.14em;background:color-mix(in srgb,var(--primary) 24%,transparent);animation:b3-mark 2.4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes b3-mark{0%{transform:scaleX(0);transform-origin:left}38%,52%{transform:scaleX(1);transform-origin:left}52.01%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+
+/* 数字滚轮：末尾补一枚与首帧相同的数字，走到 -5em 时与复位帧完全同形 */
+.ld-reel{width:1em;height:1em;overflow:hidden;text-align:center;font-weight:500}
+.ld-reel span{display:block;animation:b3-reel 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.ld-reel b{display:block;height:1em;line-height:1em}
+@keyframes b3-reel{0%,10%{transform:translateY(0)}20%,30%{transform:translateY(-1em)}40%,50%{transform:translateY(-2em)}60%,70%{transform:translateY(-3em)}80%,90%{transform:translateY(-4em)}100%{transform:translateY(-5em)}}

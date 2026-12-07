@@ -1,0 +1,616 @@
+/* 随文字使用的 loading：尺寸统一 1em，跟随所在文字的字号缩放 */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --b{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+.row{display:inline-flex;align-items:center;gap:.5em;color:var(--muted-foreground);line-height:1}
+/* font-size 定在图标上，内部的 em 比例不变，旁边文案不受影响 */
+.ld{display:inline-block;font-size:var(--preview-size);width:1em;height:1em;position:relative;flex:none;color:var(--foreground)}
+.pri{color:var(--primary)}
+
+/* 四角星 */
+.ld-spark{animation:spark 2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes spark{0%{transform:rotate(0) scale(.55)}50%{transform:rotate(90deg) scale(1)}100%{transform:rotate(180deg) scale(.55)}}
+
+/* 符号轮转 */
+/* 字形宽度不一，弹性居中让超宽字形向两侧均分溢出，避免轮转时整行右移 */
+.ld-glyph{display:flex;align-items:center;justify-content:center;font-size:calc(var(--preview-size) * 4 / 3);width:calc(1em * 3 / 4);height:calc(1em * 3 / 4);line-height:calc(1em * 3 / 4)}
+.ld-glyph[data-b2-braille]{font-size:calc(var(--preview-size) * 5 / 3);width:var(--preview-size);height:var(--preview-size);line-height:var(--preview-size)}
+
+/* 双星公转：X 位移与缩放错开 1/4 周期，模拟绕行的前后景深 */
+.ld-pair i{position:absolute;left:50%;top:50%;width:calc(1em / 3);height:calc(1em / 3);margin:calc(-1em / 6);border-radius:50%;background:currentColor}
+.ld-pair i:first-child{background:var(--primary);animation:px .7s ease-in-out infinite alternate,pz .7s ease-in-out -.35s infinite alternate}
+.ld-pair i:last-child{animation:px .7s ease-in-out -.7s infinite alternate,pz .7s ease-in-out -1.05s infinite alternate}
+@keyframes px{from{translate:calc(-1em / 3) 0}to{translate:calc(1em / 3) 0}}
+@keyframes pz{from{scale:1.3}to{scale:.6}}
+
+/* 描边类（方框描边 / 无限循环）：pathLength=100 让虚线比例与图形周长解耦 */
+.ld-inf{width:calc(1em * 28 / 24)}
+.trk{stroke:currentColor;opacity:.16}
+.dash{stroke:var(--primary);animation:dashmv 1.6s linear infinite}
+@keyframes dashmv{to{stroke-dashoffset:-100}}
+
+/* 四格轮转 */
+.ld-quad{display:grid;grid-template-columns:repeat(2,calc(1em * 7 / 24));gap:calc(1em * 3 / 24);padding:calc(1em * 3.5 / 24)}
+.ld-quad i{border-radius:0;background:currentColor;opacity:.18;animation:quad 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.ld-quad i:nth-child(2){animation-delay:.4s}.ld-quad i:nth-child(4){animation-delay:.8s}.ld-quad i:nth-child(3){animation-delay:1.2s}
+/* 亮度整圈连续升降，四格错开四分之一周期，循环处无静止段 */
+@keyframes quad{0%,100%{opacity:.18}50%{opacity:1}}
+
+/* 点阵涟漪 */
+.ld-rip{display:grid;grid-template-columns:repeat(3,calc(1em * 6 / 24));gap:calc(1em * 2 / 24);padding:calc(1em / 24)}
+.ld-rip i{border-radius:50%;background:currentColor;opacity:.26;scale:.72;animation:rip 1.4s ease-in-out var(--d) infinite}
+@keyframes rip{0%,55%,100%{opacity:.26;scale:.72}22%{opacity:1;scale:1}}
+
+/* 月相：实心圆视觉偏重，适度内收做光学补偿 */
+.ld-moon i{position:absolute;inset:calc(1em * 2.5 / 24);border-radius:50%;overflow:hidden;background:color-mix(in srgb,currentColor 16%,transparent)}
+.ld-moon i::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:moon 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes moon{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* 文字流光：高光峰统一使用 --text-highlight，深浅主题下都能拉开清晰光泽对比 */
+.shimmer{background:linear-gradient(90deg,var(--muted-foreground) 30%,var(--foreground) 42%,var(--text-highlight) 48%,var(--text-highlight) 52%,var(--foreground) 58%,var(--muted-foreground) 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 2.2s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+
+/* 扇形计时 */
+.ld-pie i{position:absolute;inset:.1em;border-radius:50%;background:conic-gradient(transparent var(--b),currentColor var(--b) var(--a),transparent var(--a));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 18%,transparent);animation:pie 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes pie{0%{--a:0deg;--b:0deg}50%{--a:360deg;--b:0deg}100%{--a:360deg;--b:360deg}}
+
+/* 条纹进度 */
+.ld-stripe{width:1em;height:calc(1em * 8 / 24);border-radius:0;color:var(--primary);overflow:hidden}
+.ld-stripe::after{content:"";position:absolute;inset:0;background:linear-gradient(-45deg,currentColor 25%,transparent 25% 50%,currentColor 50% 75%,transparent 75%);background-size:calc(1em * 5 / 24) calc(1em * 5 / 24);opacity:.8;animation:stripe .6s linear infinite}
+@keyframes stripe{to{background-position:calc(1em * 5 / 24) 0}}
+
+/* 三角聚合 */
+.ld-tri{animation:tri 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.ld-tri i{position:absolute;left:50%;top:50%;width:.22em;height:.22em;margin:-.11em;border-radius:50%;background:currentColor;animation:triin 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.ld-tri i:first-child{background:var(--primary)}
+@keyframes tri{to{rotate:120deg}}
+@keyframes triin{0%,100%{transform:rotate(var(--r)) translateY(-.28em)}50%{transform:rotate(var(--r)) translateY(-.06em)}}
+
+/* 连珠脆响：仅用点与四向短线，四枚基底圆点常驻，以疏密咬合的节律交替脆响弹散 */
+.ld-cracker{overflow:visible}
+.ld-pop-core{fill:var(--primary);stroke:none;opacity:.38;animation:pop-core 1.35s cubic-bezier(.22,1,.36,1) infinite;animation-delay:var(--d)}
+.ld-pop-ray{stroke:var(--primary);stroke-width:1.8;stroke-dasharray:52 120;stroke-dashoffset:52;opacity:0;animation:pop-ray 1.35s cubic-bezier(.22,1,.36,1) infinite;animation-delay:var(--d)}
+@keyframes pop-core{
+  0%{transform:scale(1);opacity:.62}
+  8%{transform:scale(1.18);opacity:1}
+  26%{transform:scale(.82);opacity:.5}
+  55%,100%{transform:scale(1);opacity:.62}
+}
+@keyframes pop-ray{
+  0%,3%{stroke-dashoffset:52;opacity:0}
+  12%{stroke-dashoffset:6;opacity:1}
+  42%,100%{stroke-dashoffset:-100;opacity:0}
+}
+
+/* 一套字身、笔宽与停顿。SVG 内的支点以 16 格计，不随预览字号漂移。 */
+.ld-study,.ld-phrase{--meter:var(--period,2s) cubic-bezier(.65,0,.35,1) infinite}
+.ld-study :is(path,rect,circle,ellipse,g){transform-box:view-box}
+.ld-study .ld-stroke{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ld-study .ld-accent{color:var(--primary)}
+.ld-study .ld-faint{opacity:.19}
+.ld-phrase{display:inline-block;position:relative;white-space:nowrap}
+.ld-phrase :is(i,b){font-style:normal;font-weight:inherit}
+@keyframes ld4-pose{0%,8%,100%{transform:var(--rest,none)}48%,57%{transform:var(--open)}}
+@keyframes ld4-ink{0%,10%,100%{opacity:var(--first,1)}47%,60%{opacity:var(--second,.2)}}
+@keyframes ld4-cut{0%,9%,96%,100%{clip-path:var(--closed-cut)}47%,59%{clip-path:var(--open-cut)}}
+@keyframes ld4-write{0%,8%,100%{stroke-dashoffset:var(--unwritten,100)}51%,64%{stroke-dashoffset:0}}
+
+/* 方圆呼吸：圆的外径略大，转圆时不会显得突然失重。 */
+.ld-soft-square i{position:absolute;inset:.20em;background:var(--primary);animation:ld4-soften var(--meter)}
+@keyframes ld4-soften{0%,10%,100%{border-radius:15%;transform:rotate(0)}49%,60%{border-radius:50%;transform:rotate(45deg) scale(1.1)}}
+
+/* 星芒换轴：星心不转，两对星尖轮流占据长轴。 */
+.ld-axial-star{--period:2.25s}
+.ld-axial-star path{transform-origin:8px 8px;--rest:scale(.57,1);--open:scale(1,.57);animation:ld4-pose var(--meter)}
+
+/* 游心留白：移动的是穿透方印的字腔，不用背景色冒充白墨。 */
+.ld-wandering-counter i{position:absolute;inset:.17em;border-radius:.08em;background:currentColor;animation:ld4-cut var(--meter);
+  --closed-cut:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,17% 17%,17% 53%,53% 53%,53% 17%,17% 17%,0 0);
+  --open-cut:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,47% 47%,47% 83%,83% 83%,83% 47%,47% 47%,0 0)}
+
+/* 半圆错拍：共用一条弦，两半只在弦的方向上错开。 */
+.ld-half-beat path{--open:translateX(-2.6px);animation:ld4-pose var(--meter)}
+.ld-half-beat path+path{--open:translateX(2.6px)}
+
+/* 棱面张合：三片始终共用下端的一个顶点。 */
+.ld-facet-pleat{--period:2.3s}
+.ld-facet-pleat path:not(:last-child){transform-origin:8px 13.2px;animation:ld4-pose var(--meter)}
+.ld-facet-pleat path:first-child{--rest:rotate(-8deg);--open:rotate(-32deg)}
+.ld-facet-pleat path:nth-child(2){--rest:rotate(8deg);--open:rotate(32deg)}
+
+/* 菱面翻色：色面在最窄的侧影里交换，侧影本身仍有笔宽。 */
+.ld-edge-flip path{transform-origin:8px 8px;animation:ld4-flip var(--meter)}
+@keyframes ld4-flip{0%,8%,96%,100%{transform:none;fill:currentColor}25%,79%{transform:scaleX(.2) skewY(9deg);fill:currentColor}29%,75%{transform:scaleX(.2) skewY(9deg);fill:var(--primary)}47%,57%{transform:scaleX(.96);fill:var(--primary)}}
+
+/* 十字解结：一枚十字从交点拆成两笔相背的直角。 */
+.ld-cross-knot path{transform-origin:8px 8px;--open:translate(-1.6px,-1.6px) rotate(-14deg);animation:ld4-pose var(--meter)}
+.ld-cross-knot path+path{--open:translate(1.6px,1.6px) rotate(-14deg)}
+
+/* 翻角移步：下一边恰好落回基线，不借整颗方块的上下弹跳。 */
+.ld-corner-roll rect{color:var(--primary);transform-origin:8px 11.6px;--open:rotate(90deg);animation:ld4-pose var(--meter)}
+
+/* 三星换列：中星恒定，外侧两点反向穿过它所在的行。 */
+.ld-three-in-line circle:not(:nth-child(2)){--open:translateY(7.2px);animation:ld4-pose var(--meter)}
+.ld-three-in-line circle:last-child{--open:translateY(-7.2px)}
+
+/* 四向散点：散开时偏转半个方位，收起时外点仍不与中心粘连。 */
+.ld-cardinal-dots{--period:2.2s}
+.ld-cardinal-dots g{transform-origin:8px 8px;--rest:rotate(-22deg) scale(.68);--open:rotate(22deg);animation:ld4-pose var(--meter)}
+.ld-cardinal-dots>circle{transform-origin:8px 8px;--open:scale(.74);animation:ld4-pose var(--meter)}
+
+/* 棋格反相：两组交错格交换墨量，格距始终不变。 */
+.ld-checker-ink g{animation:ld4-ink var(--meter)}
+.ld-checker-ink g+g{--first:.2;--second:1}
+
+/* 点划易位：两端的圆帽不动，缩到笔宽时长划就变成了点。 */
+.ld-morse-space .ld-stroke{stroke-width:2.65;animation:ld4-morse var(--meter);--short:1;--long:48}
+.ld-morse-space path+path{--short:48;--long:1}
+@keyframes ld4-morse{0%,10%,100%{stroke-dasharray:var(--short) 115}47%,59%{stroke-dasharray:var(--long) 115}}
+
+/* 点列错半：只错开半格，始终保留同一个两行字身。 */
+.ld-offset-rows g{--rest:translateX(-1.05px);--open:translateX(1.05px);animation:ld4-pose var(--meter)}
+.ld-offset-rows g+g{--rest:translateX(1.05px);--open:translateX(-1.05px)}
+
+/* 像素换笔：三块构成字根，第四块借相邻格把 T 改写成折形。 */
+.ld-pixel-type rect:last-child{color:var(--primary);animation:ld4-pixel var(--meter)}
+@keyframes ld4-pixel{0%,12%,100%{transform:none}29%,78%{transform:translate(.8px,2.25px)}48%,61%{transform:translateY(4.5px)}}
+
+/* 环心换墨：环壁加厚时内点退小，外轮廓始终静止。 */
+.ld-core-weight .ld-stroke{animation:ld4-rim var(--meter)}
+.ld-core-weight circle+circle{transform-origin:8px 8px;--open:scale(.45);animation:ld4-pose var(--meter)}
+@keyframes ld4-rim{0%,8%,100%{stroke-width:1.5}48%,57%{stroke-width:3.1}}
+
+/* 双位进位：低位每两拍归零一次，高位只在进位时落墨。 */
+.ld-binary-carry{--period:2.4s}
+.ld-binary-carry rect:first-child{animation:ld4-high-bit var(--meter)}
+.ld-binary-carry rect+rect{animation:ld4-low-bit var(--meter)}
+@keyframes ld4-high-bit{0%,36%,100%{opacity:.26}47%,84%{opacity:1}}
+@keyframes ld4-low-bit{0%,8%,46%,56%,100%{opacity:.26}21%,36%,69%,84%{opacity:1}}
+
+/* 由点成划：左端起笔、右端收笔，两个端点从不同时移动。 */
+.ld-long-point i{position:absolute;top:.40em;height:.2em;border-radius:1em;background:currentColor;animation:ld4-length var(--meter)}
+@keyframes ld4-length{0%,8%,100%{left:.09em;width:.2em}30%,74%{left:.09em;width:.82em}48%,56%{left:.71em;width:.2em}}
+
+/* 弯角舒展：端点钉在行列上，直角与弧角的区别只在转弯处。 */
+.ld-yielding-corner i{position:absolute;inset:.18em;border:0 solid currentColor;border-width:.105em 0 0 .105em;animation:ld4-bend var(--meter)}
+@keyframes ld4-bend{0%,12%,100%{border-top-left-radius:8%}50%,63%{border-top-left-radius:100%}}
+
+/* 弧上游点：用极短的圆帽笔段作游点，位移直接服从弧长。 */
+.ld-arch-bead .ld-accent{stroke-width:3.1;stroke-dasharray:.2 120;animation:ld4-arch var(--meter)}
+@keyframes ld4-arch{0%,7%,100%{stroke-dashoffset:-4}48%,55%{stroke-dashoffset:-95}}
+
+/* 回纹寻心：先放长笔段，再把外端收进中心，不沿方框匀速转圈。 */
+.ld-inward-line{--period:2.4s}
+.ld-inward-line path+path{color:var(--primary);animation:ld4-inward var(--meter)}
+@keyframes ld4-inward{0%,7%,100%{stroke-dasharray:16 125;stroke-dashoffset:0}30%,78%{stroke-dasharray:72 125;stroke-dashoffset:-12}49%,57%{stroke-dasharray:16 125;stroke-dashoffset:-84}}
+
+/* 弦心起伏：左右半弦斜切同一角度，中心点始终在交点上。 */
+.ld-string-joint path:first-child{transform-origin:2px 8px;--rest:skewY(-25deg);--open:skewY(25deg)}
+.ld-string-joint path:nth-child(2){transform-origin:14px 8px;--rest:skewY(25deg);--open:skewY(-25deg)}
+.ld-string-joint circle{--rest:translateY(-2.8px);--open:translateY(2.8px)}
+.ld-string-joint>*{animation:ld4-pose var(--meter)}
+
+/* 游隙折行：让缺口而不是光点经过折角，线的两端留在原地。 */
+.ld-walking-gap .ld-stroke{stroke-width:1.85;stroke-dasharray:108 25;animation:ld4-gap var(--meter)}
+@keyframes ld4-gap{0%,8%,100%{stroke-dashoffset:104}49%,59%{stroke-dashoffset:38}}
+
+/* 折锋递进：走过一个字距后两端的折锋刚好互换，复位不可见。 */
+.ld-marching-fold{--period:1.55s}
+.ld-marching-fold path{animation:ld4-advance var(--meter)}
+@keyframes ld4-advance{0%,12%{transform:none}85%,100%{transform:translateX(6px)}}
+
+/* 虚实易线：统一点距，只交换上下两行的着墨长度。 */
+.ld-broken-unison path{--first-dash:23 27;--next-dash:49 1;animation:ld4-dashes var(--meter)}
+.ld-broken-unison path+path{--first-dash:49 1;--next-dash:23 27}
+@keyframes ld4-dashes{0%,9%,100%{stroke-dasharray:var(--first-dash)}49%,62%{stroke-dasharray:var(--next-dash)}}
+
+/* 双圆套印：一层淡墨和一层色墨相穿，交集自然比两侧重。 */
+.ld-overprint circle{opacity:.36;--open:translateX(5.6px);animation:ld4-pose var(--meter)}
+.ld-overprint circle+circle{opacity:.80;--open:translateX(-5.6px)}
+
+/* 圆窗过栅：三个有实宽的栅条经过圆窗，弦长由窗口自然截出。 */
+.ld-round-window i{position:absolute;inset:.1em;border-radius:50%;overflow:hidden;background:color-mix(in srgb,currentColor 14%,transparent)}
+.ld-round-window b{position:absolute;left:.06em;top:-.22em;width:.68em;height:1.25em;border-inline:.115em solid currentColor;--rest:rotate(17deg) translateX(-.13em);--open:rotate(17deg) translateX(.13em);animation:ld4-pose var(--meter)}
+.ld-round-window b::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:.115em;translate:-50% 0;background:currentColor}
+
+/* 等距叠面：只描顶面，其余两层只保留前缘，收拢时不积成一团。 */
+.ld-isometric-lines{--period:2.25s}
+.ld-isometric-lines .ld-stroke{stroke-width:1.4}
+.ld-isometric-lines path:first-child{opacity:.42;--rest:translateY(1.15px);--open:translateY(3.15px);animation:ld4-pose var(--meter)}
+.ld-isometric-lines path:last-child{--rest:translateY(-1.15px);--open:translateY(-3.15px);animation:ld4-pose var(--meter)}
+
+/* 菱片错相：中段固定，尖角沿切缝先后错开。 */
+.ld-sliced-lozenge path:not(:nth-child(2)){--open:translateX(2.6px);animation:ld4-pose var(--meter)}
+.ld-sliced-lozenge path:last-child{--open:translateX(-2.6px);animation-delay:-.13s}
+
+/* 共焦双椭：只变短轴而不缩放笔宽，合拢处才显出同一个圆。 */
+.ld-confocal{--period:2.3s}
+.ld-confocal ellipse{animation:ld4-ellipse var(--meter)}
+.ld-confocal ellipse:first-child{opacity:.48}
+.ld-confocal ellipse+ellipse{transform-origin:8px 8px;transform:rotate(90deg)}
+@keyframes ld4-ellipse{0%,8%,100%{rx:2.5px}49%,59%{rx:5.8px}}
+
+/* 斜隙换向：上下墨面的切口同时变坡，白隙保持一笔宽。 */
+.ld-shear-cut i{position:absolute;inset:.17em;border-radius:.08em;background:currentColor;animation:ld4-cut var(--meter)}
+.ld-shear-cut i:first-child{--closed-cut:polygon(0 0,100% 0,100% 22%,0 61%);--open-cut:polygon(0 0,100% 0,100% 61%,0 22%)}
+.ld-shear-cut i+i{--closed-cut:polygon(0 79%,100% 40%,100% 100%,0 100%);--open-cut:polygon(0 40%,100% 79%,100% 100%,0 100%)}
+
+/* 内方贴角：小方在角上短停，而非沿着边框作连续描边。 */
+.ld-inside-corner{--period:2.4s}
+.ld-inside-corner rect+rect{color:var(--primary);animation:ld4-corners var(--meter)}
+@keyframes ld4-corners{0%,6%,100%{transform:none}22%,30%{transform:translateX(4.7px)}47%,55%{transform:translate(4.7px,4.7px)}72%,80%{transform:translateY(4.7px)}}
+
+/* 切角移边：一对倒角长出时另一对收回，中途经过八边形。 */
+.ld-changing-bevel i{position:absolute;inset:.16em;background:var(--primary);animation:ld4-cut var(--meter);
+  --closed-cut:polygon(38% 0,100% 0,100% 0,100% 62%,62% 100%,0 100%,0 100%,0 38%);
+  --open-cut:polygon(0 0,62% 0,100% 38%,100% 100%,100% 100%,38% 100%,0 62%,0 0)}
+
+/* 长音短拍：横划先撑足一拍，下面的单点再应两下。 */
+.ld-two-beat{--period:2.35s}
+.ld-two-beat path{transform-origin:8px 5.7px;animation:ld4-tenuto var(--meter)}
+.ld-two-beat circle{transform-origin:8px 10.9px;animation:ld4-short-beat var(--meter)}
+@keyframes ld4-tenuto{0%,45%,100%{transform:scaleX(.55);opacity:.48}15%,32%{transform:none;opacity:1}}
+@keyframes ld4-short-beat{0%,38%,68%,100%{transform:scale(.72);opacity:.4}54%,83%{transform:scale(1.16);opacity:1}}
+
+/* 零一转写：零的字腔收窄时，下一笔已站在同一根竖轴上。 */
+.ld-binary-nib{--period:2.25s}
+.ld-binary-nib rect{transform-origin:8px 8px;animation:ld4-zero var(--meter)}
+.ld-binary-nib path{--first:0;--second:1;animation:ld4-ink var(--meter)}
+@keyframes ld4-zero{0%,10%,100%{transform:none;opacity:1}47%,60%{transform:scaleX(.24);opacity:0}}
+
+/* 过轴变调：点过中线时才换墨，回程在同一位置还原。 */
+.ld-threshold circle{transform-origin:3.6px 8px;animation:ld4-crossing var(--meter)}
+@keyframes ld4-crossing{0%,8%,100%{transform:none;fill:currentColor}27%,78%{transform:translateX(4.4px) scale(.8);fill:currentColor}47%,59%{transform:translateX(8.8px);fill:var(--primary)}}
+
+/* 圆括留隙：括号不变形，只把中间那个尚未写出的字位让开。 */
+.ld-paren-space path{--open:translateX(-2.4px);animation:ld4-pose var(--meter)}
+.ld-paren-space path+path{--open:translateX(2.4px)}
+
+/* 冒号垂尾：下点为逗尾的笔头，收回时仍是一枚完整的冒号。 */
+.ld-colon-tail path{stroke-dasharray:100 110;animation:ld4-write var(--meter)}
+
+/* 等号添笔：等号两横不动，只补上贯穿它的斜笔。 */
+.ld-not-equal .ld-accent{stroke-dasharray:100 110;animation:ld4-write var(--meter)}
+
+/* 斜杠合字：双斜杠重合时上下相差半个笔尖，留下连写感。 */
+.ld-slash-pair path{--open:translate(1.8px,1px);animation:ld4-pose var(--meter)}
+.ld-slash-pair path:first-child{opacity:.56}
+.ld-slash-pair path+path{--open:translate(-2px,-1px)}
+
+/* 问笔续点：问点始终可见，上方曲笔从点上方倒写展开。 */
+.ld-question-dot circle{color:var(--primary)}
+.ld-question-dot path{--unwritten:74;stroke-dasharray:100 110;animation:ld4-write var(--meter)}
+
+/* 井字错行：两条斜竖是固定的字骨，两横在交点两侧错位。 */
+.ld-hash-weave path:first-child{opacity:.55}
+.ld-hash-weave path:not(:first-child){--rest:translateX(1.1px);--open:translateX(-1.3px);animation:ld4-pose var(--meter)}
+.ld-hash-weave path:last-child{--rest:translateX(-1.1px);--open:translateX(1.3px)}
+
+/* 根号延笔：长横从折点继续写出，笔尖不脱离字身。 */
+.ld-root-sign .ld-accent{stroke-dasharray:100 110;animation:ld4-write var(--meter)}
+
+/* 百分易墨：保住两个小圆的轮廓，只交换字腔内的墨。 */
+.ld-percent-ink path{opacity:.56}
+.ld-percent-ink circle{stroke:currentColor;stroke-width:1.4;animation:ld4-counterfill var(--meter);--in:1;--out:0}
+.ld-percent-ink circle:last-child{--in:0;--out:1}
+@keyframes ld4-counterfill{0%,10%,100%{fill-opacity:var(--in)}48%,60%{fill-opacity:var(--out)}}
+
+/* 字偶合排：A 与 V 在固定字身内借用对方斜边的留白。 */
+.ld-kern-pair i{position:absolute;top:50%;margin-top:-.5em;font-size:.68em;line-height:1;font-weight:600;font-style:normal;animation:ld4-pose var(--meter)}
+.ld-kern-pair i:first-child{left:.02em;--open:translateX(.21em)}
+.ld-kern-pair i+i{right:.02em;color:var(--primary);--open:translateX(-.21em)}
+
+/* 提示符候字：静止的折笔旁，只有基线上的光标逐渐醒来。 */
+.ld-prompt-mark .ld-accent{--first:.22;--second:1;animation:ld4-ink var(--meter)}
+
+/* 末字续写：字位提前留好，细光标只在最后一个字的笔画上行进。 */
+.ld-last-cell>span{position:relative;display:inline-block}
+.ld-last-cell i{display:inline-block;--closed-cut:inset(0 100% 0 0);--open-cut:inset(0);animation:ld4-cut var(--meter)}
+.ld-last-cell b{position:absolute;left:0;bottom:.04em;width:.10em;height:.91em;background:var(--primary);--open:translateX(.89em);animation:ld4-pen-caret var(--meter)}
+@keyframes ld4-pen-caret{0%,9%,100%{transform:none;opacity:1}47%,59%{transform:var(--open);opacity:0}}
+
+/* 词间递墨：阅读重心以词为单位交接，未被强调的一半仍可读。 */
+.ld-word-stress i{--first:1;--second:.62;animation:ld4-ink var(--meter)}
+.ld-word-stress i+i{--first:.62;--second:1}
+
+/* 词界开合：字间的小点有独立的预留位，不把后面的文字挤走。 */
+.ld-word-space{display:inline-flex;align-items:center}
+.ld-word-space i{--rest:translateX(.23em);--open:translateX(0);animation:ld4-pose var(--meter)}
+.ld-word-space i:last-child{--rest:translateX(-.23em)}
+.ld-word-space b{position:relative;width:.48em;height:.18em}
+.ld-word-space b::after{content:"";position:absolute;inset:0;margin:auto;width:.18em;border-radius:50%;background:var(--primary);--first:0;--second:1;animation:ld4-ink var(--meter)}
+
+/* 双字连底：先连成一条通线，再从另一头收回到双字宽。 */
+.ld-word-rule{padding-bottom:.20em}
+.ld-word-rule i{position:absolute;bottom:0;height:.105em;border-radius:1em;background:var(--primary);animation:ld4-rule var(--meter)}
+@keyframes ld4-rule{0%,8%,100%{left:0;right:52%}29%,77%{left:0;right:0}49%,57%{left:52%;right:0}}
+
+/* 字距吐纳：以中间的 s 为锚，外侧字母只在两端预留的边距内移动。 */
+.ld-tracking-type{padding-inline:.29em;--period:2.35s}
+.ld-tracking-type i{display:inline-block;--open:translateX(calc(var(--place)*.085em));animation:ld4-pose var(--meter)}
+
+/* 首字换体：大小写共用同一字位，切线通过后露出另一套字形。 */
+.ld-casefold-type>span{display:inline-grid;width:1ch;color:var(--primary)}
+.ld-casefold-type>span>*{grid-area:1/1;animation:ld4-cut var(--meter)}
+.ld-casefold-type>span i{--closed-cut:inset(0);--open-cut:inset(0 0 100% 0)}
+.ld-casefold-type b{--closed-cut:inset(100% 0 0 0);--open-cut:inset(0)}
+
+/* 文字不宜冻结在半笔；保留完整字形，由整行的明暗变化提示仍在处理。 */
+@media (prefers-reduced-motion:reduce){
+  .ld-last-cell :is(i,b),.ld-casefold-type>span>*{animation:none}
+  .ld-last-cell b,.ld-casefold-type b{visibility:hidden}
+}
+
+/* 附件 36 款保留原有相位和节奏；色阶跟随宿主，不引入附件的全页样式。 */
+.ld-code{
+  --code-ink:currentColor;
+  --code-mid:color-mix(in srgb,currentColor 55%,transparent);
+  --code-track:color-mix(in srgb,currentColor 19%,transparent);
+  --code-ease-io:cubic-bezier(.65,0,.35,1);
+  --code-ease-out:cubic-bezier(.22,1,.36,1);
+  --code-ease-sine:cubic-bezier(.45,0,.55,1);
+  overflow:visible;
+  shape-rendering:geometricPrecision;
+}
+.ld-code :where(line,path,rect,circle,ellipse,polygon,g){transform-box:view-box}
+
+/* 词元流送：各词元在自己的短停之后消隐，复位留在透明阶段。 */
+.ld-code-a01-d{animation:ld-code-a01-glide 2.2s var(--code-ease-out) infinite}
+@keyframes ld-code-a01-glide{0%{transform:translateX(-3px);opacity:0}22%{transform:translateX(0);opacity:1}68%{transform:translateX(0);opacity:1}88%,100%{transform:translateX(1.5px);opacity:0}}
+/* 上下文游窗：窗口位移与刻度着墨错开相位。 */
+.ld-code-a02-win{animation:ld-code-a02-slide 2.8s var(--code-ease-io) infinite}
+.ld-code-a02-t{animation:ld-code-a02-tick 2.8s var(--code-ease-io) infinite}
+@keyframes ld-code-a02-slide{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@keyframes ld-code-a02-tick{0%,100%{stroke:var(--code-track)}20%,35%{stroke:var(--code-ink)}55%{stroke:var(--code-track)}}
+/* 双轨推理：两条轨道保留不同周期，避免同步回转。 */
+.ld-code-a03-trk{stroke-width:1.25}
+.ld-code-a03-outer-g{transform-origin:12px 12px;animation:ld-code-a03-cw 2.6s linear infinite}
+.ld-code-a03-outer-c{animation:ld-code-a03-dash-o 2.6s var(--code-ease-io) infinite;stroke-width:1.75}
+.ld-code-a03-inner-g{transform-origin:12px 12px}
+.ld-code-a03-inner-c{animation:ld-code-a03-fill 2.1s var(--code-ease-io) infinite;stroke-width:2.8;transform-box:fill-box;transform-origin:center}
+@keyframes ld-code-a03-cw{to{transform:rotate(360deg)}}
+@keyframes ld-code-a03-dash-o{0%,100%{stroke-dasharray:12 58;stroke-dashoffset:0}50%{stroke-dasharray:34 36;stroke-dashoffset:-14}}
+@keyframes ld-code-a03-fill{0%,100%{transform:scale(.94);opacity:.5}50%{transform:scale(1);opacity:1}}
+/* 语法树分流：流线归零时先隐去，节点继续保持可见。 */
+.ld-code-a04-p{stroke-dasharray:10 36;animation:ld-code-a04-flow 2.2s var(--code-ease-io) infinite}
+.ld-code-a04-n1{animation:ld-code-a04-node 2.2s var(--code-ease-io) infinite 0s}
+.ld-code-a04-n2{animation:ld-code-a04-node 2.2s var(--code-ease-io) infinite 0.7s}
+@keyframes ld-code-a04-flow{0%{stroke-dashoffset:10;opacity:0}15%{opacity:1}80%{opacity:1}100%{stroke-dashoffset:-36;opacity:0}}
+@keyframes ld-code-a04-node{0%,100%{fill:var(--code-mid)}25%{fill:var(--code-ink)}55%{fill:var(--code-mid)}}
+/* 差异归并：中线只在两条分支重合时落墨。 */
+.ld-code-a05-top{animation:ld-code-a05-t 2.4s var(--code-ease-io) infinite}
+.ld-code-a05-bot{animation:ld-code-a05-b 2.4s var(--code-ease-io) infinite}
+.ld-code-a05-mid{animation:ld-code-a05-m 2.4s var(--code-ease-io) infinite}
+@keyframes ld-code-a05-t{0%,12%,88%,100%{transform:translateY(-4.5px);opacity:0.55}42%,58%{transform:translateY(0);opacity:1}}
+@keyframes ld-code-a05-b{0%,12%,88%,100%{transform:translateY(4.5px);opacity:0.55}42%,58%{transform:translateY(0);opacity:1}}
+@keyframes ld-code-a05-m{0%,38%,62%,100%{opacity:0;transform:scaleX(0.8)}50%{opacity:1;transform:scaleX(1.06)}}
+/* 语法逐行扫描：点阵本身波动，不再画扫描线。 */
+.ld-code-a06-d{transform-box:fill-box;transform-origin:center;animation:ld-code-a06-hit 2.4s var(--code-ease-io) infinite}
+/* 被扫到的点顶一下再回弹，静息时回到原位。 */
+/* 被扫到的点涨一下再回弹，只缩放不改位置，间距始终等距。 */
+@keyframes ld-code-a06-hit{0%,15%{transform:scale(1);fill:var(--code-track)}20%{transform:scale(1.45);fill:var(--code-ink)}27%{transform:scale(0.88);fill:var(--code-mid)}33%,100%{transform:scale(1);fill:var(--code-track)}}
+/* 重构换序：保留三种行长，换序后仍能辨认各自位置。 */
+.ld-code-a07-1{animation:ld-code-a07-s1 3s var(--code-ease-io) infinite}
+.ld-code-a07-2{animation:ld-code-a07-s2 3s var(--code-ease-io) infinite}
+.ld-code-a07-3{animation:ld-code-a07-s3 3s var(--code-ease-io) infinite}
+@keyframes ld-code-a07-s1{0%,18%{transform:translateY(0);opacity:1}33%,51%{transform:translateY(5.5px);opacity:0.65}66%,84%{transform:translateY(11px);opacity:0.45}100%{transform:translateY(0);opacity:1}}
+@keyframes ld-code-a07-s2{0%,18%{transform:translateY(0);opacity:0.65}33%,51%{transform:translateY(5.5px);opacity:0.45}66%,84%{transform:translateY(-5.5px);opacity:1}100%{transform:translateY(0);opacity:0.65}}
+@keyframes ld-code-a07-s3{0%,18%{transform:translateY(0);opacity:0.45}33%,51%{transform:translateY(-11px);opacity:1}66%,84%{transform:translateY(-5.5px);opacity:0.65}100%{transform:translateY(0);opacity:0.45}}
+/* 编译合锁：四角向内时核心才变重。 */
+.ld-code-a08-tl{animation:ld-code-a08-tl 2.2s var(--code-ease-io) infinite}
+.ld-code-a08-tr{animation:ld-code-a08-tr 2.2s var(--code-ease-io) infinite}
+.ld-code-a08-br{animation:ld-code-a08-br 2.2s var(--code-ease-io) infinite}
+.ld-code-a08-bl{animation:ld-code-a08-bl 2.2s var(--code-ease-io) infinite}
+.ld-code-a08-core{transform-origin:16px 16px;animation:ld-code-a08-c 2.2s var(--code-ease-io) infinite}
+@keyframes ld-code-a08-tl{0%,100%{transform:translate(0,0);opacity:0.5}45%,58%{transform:translate(2.5px,2.5px);opacity:1}}
+@keyframes ld-code-a08-tr{0%,100%{transform:translate(0,0);opacity:0.5}45%,58%{transform:translate(-2.5px,2.5px);opacity:1}}
+@keyframes ld-code-a08-br{0%,100%{transform:translate(0,0);opacity:0.5}45%,58%{transform:translate(-2.5px,-2.5px);opacity:1}}
+@keyframes ld-code-a08-bl{0%,100%{transform:translate(0,0);opacity:0.5}45%,58%{transform:translate(2.5px,-2.5px);opacity:1}}
+@keyframes ld-code-a08-c{0%,100%{transform:scale(0.85);opacity:0.45}45%,58%{transform:scale(1.1);opacity:1}}
+/* 向量索引阵：点以自身中心缩放，不带动格位。 */
+.ld-code-a09-d{transform-box:fill-box;transform-origin:center;animation:ld-code-a09-wave 2s var(--code-ease-sine) infinite}
+@keyframes ld-code-a09-wave{0%,100%{opacity:0.22;transform:scale(0.8)}40%{opacity:1;transform:scale(1.32)}80%{opacity:0.22;transform:scale(0.8)}}
+/* 光标回声：主光标留在原处，回声消失后复位。 */
+.ld-code-a10-main{animation:ld-code-a10-m 1.8s var(--code-ease-io) infinite}
+.ld-code-a10-e1{animation:ld-code-a10-e 1.8s var(--code-ease-out) infinite 0s}
+.ld-code-a10-e2{animation:ld-code-a10-e 1.8s var(--code-ease-out) infinite 0.28s}
+@keyframes ld-code-a10-m{0%,100%{opacity:1}50%{opacity:0.55}}
+@keyframes ld-code-a10-e{0%{transform:translateX(0);opacity:0}10%{opacity:0.65}75%,100%{transform:translateX(11px);opacity:0}}
+/* 代码收行：四行落在同一条基线上，闭合时只剩一笔。 */
+.ld-code-a11-1{animation:ld-code-a11-l1 2.4s var(--code-ease-io) infinite}
+.ld-code-a11-2{animation:ld-code-a11-l2 2.4s var(--code-ease-io) infinite}
+.ld-code-a11-3{animation:ld-code-a11-l3 2.4s var(--code-ease-io) infinite}
+.ld-code-a11-4{animation:ld-code-a11-l4 2.4s var(--code-ease-io) infinite}
+@keyframes ld-code-a11-l1{0%,14%,86%,100%{transform:translateY(0);opacity:0.55}44%,58%{transform:translateY(6.75px);opacity:1}}
+@keyframes ld-code-a11-l2{0%,14%,86%,100%{transform:translateY(0);opacity:0.55}44%,58%{transform:translateY(2.25px);opacity:1}}
+@keyframes ld-code-a11-l3{0%,14%,86%,100%{transform:translateY(0);opacity:0.55}44%,58%{transform:translateY(-2.25px);opacity:1}}
+@keyframes ld-code-a11-l4{0%,14%,86%,100%{transform:translateY(0);opacity:0.55}44%,58%{transform:translateY(-6.75px);opacity:1}}
+/* 分支回汇：虚线移动量恰好等于一个节距。 */
+.ld-code-a12-trace{stroke-dasharray:12 42;animation:ld-code-a12-run 2.4s var(--code-ease-io) infinite}
+@keyframes ld-code-a12-run{0%{stroke-dashoffset:12}100%{stroke-dashoffset:-42}}
+/* 注意力准心：外围刻线不动，焦圈收向中心点。 */
+.ld-code-a13-ring{transform-origin:16px 16px;animation:ld-code-a13-focus 2.2s var(--code-ease-io) infinite}
+.ld-code-a13-dot{animation:ld-code-a13-dot 2.2s var(--code-ease-io) infinite}
+@keyframes ld-code-a13-focus{0%,100%{transform:scale(1.15);opacity:0.25}50%{transform:scale(0.42);opacity:1}}
+@keyframes ld-code-a13-dot{0%,100%{opacity:0.45}50%{opacity:1}}
+/* 环形缓冲：保留附件逐格亮起的相位差。 */
+.ld-code-a14-t{animation:ld-code-a14-fade 1.2s linear infinite}
+@keyframes ld-code-a14-fade{0%,100%{opacity:0.14}12%{opacity:1}}
+/* 补全浮现：淡墨先给出候选，实墨再跟上。 */
+.ld-code-a15-ghost{transform-origin:12px 16px;animation:ld-code-a15-g 2.6s var(--code-ease-out) infinite}
+.ld-code-a15-fill{transform-origin:12px 16px;animation:ld-code-a15-f 2.6s var(--code-ease-io) infinite}
+@keyframes ld-code-a15-g{0%,10%{transform:scaleX(0);opacity:0}32%,82%{transform:scaleX(1);opacity:1}95%,100%{transform:scaleX(1);opacity:0}}
+@keyframes ld-code-a15-f{0%,38%{transform:scaleX(0);opacity:0}42%{opacity:1}72%,82%{transform:scaleX(1);opacity:1}95%,100%{transform:scaleX(1);opacity:0}}
+/* 沙箱对位：方形转过直角后回到等价姿态。 */
+.ld-code-a16-in{transform-origin:16px 16px;animation:ld-code-a16-rot 2.4s var(--code-ease-io) infinite}
+@keyframes ld-code-a16-rot{0%,15%{transform:rotate(0deg) scale(1);opacity:0.65}50%,65%{transform:rotate(45deg) scale(0.82);opacity:1}100%{transform:rotate(90deg) scale(1);opacity:0.65}}
+/* 代码齐行：不同缩进量同时归齐，行长保持不变。 */
+.ld-code-a17-1{animation:ld-code-a17-1 2.6s var(--code-ease-io) infinite}
+.ld-code-a17-2{animation:ld-code-a17-2 2.6s var(--code-ease-io) infinite}
+.ld-code-a17-3{animation:ld-code-a17-3 2.6s var(--code-ease-io) infinite}
+.ld-code-a17-4{animation:ld-code-a17-4 2.6s var(--code-ease-io) infinite}
+@keyframes ld-code-a17-1{0%,100%{transform:translateX(4px);opacity:0.5}42%,62%{transform:translateX(0);opacity:1}}
+@keyframes ld-code-a17-2{0%,100%{transform:translateX(7px);opacity:0.5}42%,62%{transform:translateX(0);opacity:1}}
+@keyframes ld-code-a17-3{0%,100%{transform:translateX(2.5px);opacity:0.5}42%,62%{transform:translateX(0);opacity:1}}
+@keyframes ld-code-a17-4{0%,100%{transform:translateX(6px);opacity:0.5}42%,62%{transform:translateX(0);opacity:1}}
+/* 潜形轮换：缩小的菱形过渡到下一次方形。 */
+.ld-code-a18-poly{transform-origin:16px 16px;animation:ld-code-a18-morph 2.4s var(--code-ease-io) infinite}
+@keyframes ld-code-a18-morph{0%,15%{transform:rotate(0deg) scale(1,1);opacity:0.7}50%,62%{transform:rotate(45deg) scale(0.84,0.84);opacity:1}100%{transform:rotate(90deg) scale(1,1);opacity:0.7}}
+/* 异步传拍：左右两端相差半拍，中心只充当交接位。 */
+.ld-code-a19-l{animation:ld-code-a19-l 1.5s var(--code-ease-io) infinite}
+.ld-code-a19-r{animation:ld-code-a19-r 1.5s var(--code-ease-io) infinite}
+@keyframes ld-code-a19-l{0%,50%,100%{transform:translateX(0);opacity:0.65}25%{transform:translateX(-5px);opacity:1}}
+@keyframes ld-code-a19-r{0%,50%,100%{transform:translateX(0);opacity:0.65}75%{transform:translateX(5px);opacity:1}}
+/* 检索扩散：命中点晚于扩散环亮起。 */
+.ld-code-a20-wave{transform-origin:16px 16px;animation:ld-code-a20-ping 2.4s var(--code-ease-out) infinite}
+.ld-code-a20-p1{animation:ld-code-a20-hit 2.4s var(--code-ease-out) infinite 0.55s}
+.ld-code-a20-p2{animation:ld-code-a20-hit 2.4s var(--code-ease-out) infinite 0.85s}
+@keyframes ld-code-a20-ping{0%{transform:scale(0.18);opacity:0.85}85%,100%{transform:scale(1.25);opacity:0}}
+@keyframes ld-code-a20-hit{0%,100%{opacity:0.25}14%{opacity:1}38%{opacity:0.25}}
+/* 位块轮移：留一格空位，让每一步的目的地清楚可见。 */
+.ld-code-a21-1{animation:ld-code-a21-m1 3.2s var(--code-ease-io) infinite}
+.ld-code-a21-2{animation:ld-code-a21-m2 3.2s var(--code-ease-io) infinite}
+.ld-code-a21-3{animation:ld-code-a21-m3 3.2s var(--code-ease-io) infinite}
+@keyframes ld-code-a21-m1{0%,18%{transform:translate(0,0)}25%,43%{transform:translate(9.5px,0)}50%,68%{transform:translate(9.5px,9.5px)}75%,93%{transform:translate(0,9.5px)}100%{transform:translate(0,0)}}
+@keyframes ld-code-a21-m2{0%,18%{transform:translate(0,9.5px)}25%,43%{transform:translate(0,0)}50%,68%{transform:translate(9.5px,0)}75%,93%{transform:translate(9.5px,9.5px)}100%{transform:translate(0,9.5px)}}
+@keyframes ld-code-a21-m3{0%,18%{transform:translate(9.5px,9.5px)}25%,43%{transform:translate(0,9.5px)}50%,68%{transform:translate(0,0)}75%,93%{transform:translate(9.5px,0)}100%{transform:translate(9.5px,9.5px)}}
+/* 并行游轨：各轨周期互不相同，不合成统一的波峰。 */
+.ld-code-a22-1{animation:ld-code-a22-y 1.8s var(--code-ease-sine) infinite}
+.ld-code-a22-2{animation:ld-code-a22-y 2.3s var(--code-ease-sine) infinite -0.7s}
+.ld-code-a22-3{animation:ld-code-a22-y 1.6s var(--code-ease-sine) infinite -0.35s}
+@keyframes ld-code-a22-y{0%,100%{transform:translateY(-7px)}50%{transform:translateY(7px)}}
+/* 依赖巡迹：沿闭合边连续推进，节点依次回应。 */
+.ld-code-a23-path{stroke-dasharray:16 42;animation:ld-code-a23-trace 2.4s linear infinite}
+.ld-code-a23-v1{animation:ld-code-a23-v 2.4s ease-out infinite 0s}
+.ld-code-a23-v2{animation:ld-code-a23-v 2.4s ease-out infinite 0.8s}
+.ld-code-a23-v3{animation:ld-code-a23-v 2.4s ease-out infinite 1.6s}
+@keyframes ld-code-a23-trace{from{stroke-dashoffset:58}to{stroke-dashoffset:0}}
+@keyframes ld-code-a23-v{0%,100%{fill:var(--code-mid)}12%{fill:var(--code-ink)}35%{fill:var(--code-mid)}}
+/* 词元压合：外条移动更多，中心条保持锚定。 */
+.ld-code-a24-1{animation:ld-code-a24-b1 2.2s var(--code-ease-io) infinite}
+.ld-code-a24-2{animation:ld-code-a24-b2 2.2s var(--code-ease-io) infinite}
+.ld-code-a24-3{animation:ld-code-a24-b3 2.2s var(--code-ease-io) infinite}
+.ld-code-a24-4{animation:ld-code-a24-b4 2.2s var(--code-ease-io) infinite}
+.ld-code-a24-5{animation:ld-code-a24-b5 2.2s var(--code-ease-io) infinite}
+@keyframes ld-code-a24-b1{0%,100%{transform:translateX(0);opacity:0.45}45%,58%{transform:translateX(5.5px);opacity:1}}
+@keyframes ld-code-a24-b2{0%,100%{transform:translateX(0);opacity:0.55}45%,58%{transform:translateX(2.75px);opacity:1}}
+@keyframes ld-code-a24-b3{0%,100%{opacity:0.65}45%,58%{opacity:1}}
+@keyframes ld-code-a24-b4{0%,100%{transform:translateX(0);opacity:0.55}45%,58%{transform:translateX(-2.75px);opacity:1}}
+@keyframes ld-code-a24-b5{0%,100%{transform:translateX(0);opacity:0.45}45%,58%{transform:translateX(-5.5px);opacity:1}}
+/* 合成连波：保留附件同频错相的伸缩节奏。 */
+.ld-code-a25-b{transform-origin:center 12px;animation:ld-code-a25-mod 1.6s var(--code-ease-sine) infinite}
+@keyframes ld-code-a25-mod{0%,100%{transform:scaleY(0.32);opacity:0.4}50%{transform:scaleY(1);opacity:1}}
+/* 刻度步进：每一象限都留出明确的短停。 */
+.ld-code-a26-hand{transform-origin:16px 16px;animation:ld-code-a26-step 3.2s var(--code-ease-io) infinite}
+@keyframes ld-code-a26-step{0%,14%{transform:rotate(0deg)}25%,39%{transform:rotate(90deg)}50%,64%{transform:rotate(180deg)}75%,89%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+/* 作用域开合：括号平移，不拉伸符号本身。 */
+.ld-code-a27-l{animation:ld-code-a27-l 2.2s var(--code-ease-io) infinite}
+.ld-code-a27-r{animation:ld-code-a27-r 2.2s var(--code-ease-io) infinite}
+.ld-code-a27-dot{animation:ld-code-a27-d 2.2s var(--code-ease-io) infinite}
+@keyframes ld-code-a27-l{0%,100%{transform:translateX(0);opacity:0.6}45%,58%{transform:translateX(-3px);opacity:1}}
+@keyframes ld-code-a27-r{0%,100%{transform:translateX(0);opacity:0.6}45%,58%{transform:translateX(3px);opacity:1}}
+@keyframes ld-code-a27-d{0%,100%{opacity:0.3}50%{opacity:1}}
+/* 四阶阵扫描：横纵相位差构成斜向扫描。 */
+.ld-code-a28-d{animation:ld-code-a28-lit 2.4s var(--code-ease-sine) infinite}
+@keyframes ld-code-a28-lit{0%,100%{opacity:0.2}25%{opacity:1}55%{opacity:0.2}}
+/* 双头注意力：交会时一大一小，保留前后层次。 */
+.ld-code-a29-a{transform-box:fill-box;transform-origin:center;animation:ld-code-a29-orbA 2.2s var(--code-ease-sine) infinite}
+.ld-code-a29-b{transform-box:fill-box;transform-origin:center;animation:ld-code-a29-orbB 2.2s var(--code-ease-sine) infinite}
+@keyframes ld-code-a29-orbA{0%,100%{transform:translateX(-8.5px) scale(0.9);opacity:0.65}25%{transform:translateX(0) scale(1.22);opacity:1}50%{transform:translateX(8.5px) scale(0.9);opacity:0.65}75%{transform:translateX(0) scale(0.66);opacity:0.3}}
+@keyframes ld-code-a29-orbB{0%,100%{transform:translateX(8.5px) scale(0.9);opacity:0.65}25%{transform:translateX(0) scale(0.66);opacity:0.3}50%{transform:translateX(-8.5px) scale(0.9);opacity:0.65}75%{transform:translateX(0) scale(1.22);opacity:1}}
+/* 迭代回路：一次位移对应一个完整虚线节距。 */
+.ld-code-a30-flow{stroke-dasharray:18 46;animation:ld-code-a30-inf 2.2s linear infinite}
+@keyframes ld-code-a30-inf{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+/* 调用栈递进：等距错相保证至少一层处于完整姿态。 */
+.ld-code-a31-p{animation:ld-code-a31-rise 2.4s linear infinite}
+@keyframes ld-code-a31-rise{0%{transform:translateY(7px);opacity:0}22%{opacity:0.9}75%{opacity:0.9}100%{transform:translateY(-7px);opacity:0}}
+/* 分片归一：分离动作与整体微转使用同一支点。 */
+.ld-code-a32-wrap{transform-origin:16px 16px;animation:ld-code-a32-rot 2.6s var(--code-ease-io) infinite}
+.ld-code-a32-tl{animation:ld-code-a32-tl 2.6s var(--code-ease-io) infinite}
+.ld-code-a32-tr{animation:ld-code-a32-tr 2.6s var(--code-ease-io) infinite}
+.ld-code-a32-br{animation:ld-code-a32-br 2.6s var(--code-ease-io) infinite}
+.ld-code-a32-bl{animation:ld-code-a32-bl 2.6s var(--code-ease-io) infinite}
+@keyframes ld-code-a32-rot{0%,18%{transform:rotate(0deg)}50%{transform:rotate(22.5deg)}82%,100%{transform:rotate(0deg)}}
+@keyframes ld-code-a32-tl{0%,18%,82%,100%{transform:translate(0,0)}45%,55%{transform:translate(-2.6px,-2.6px)}}
+@keyframes ld-code-a32-tr{0%,18%,82%,100%{transform:translate(0,0)}45%,55%{transform:translate(2.6px,-2.6px)}}
+@keyframes ld-code-a32-br{0%,18%,82%,100%{transform:translate(0,0)}45%,55%{transform:translate(2.6px,2.6px)}}
+@keyframes ld-code-a32-bl{0%,18%,82%,100%{transform:translate(0,0)}45%,55%{transform:translate(-2.6px,2.6px)}}
+/* 校验成弧：画满后继续擦除，中心点只在闭合时回应。 */
+.ld-code-a33-arc{transform-origin:12px 12px;transform:rotate(-90deg);stroke-dasharray:62.83;animation:ld-code-a33-draw 2.4s var(--code-ease-io) infinite}
+.ld-code-a33-dot{transform-origin:12px 12px;animation:ld-code-a33-flash 2.4s var(--code-ease-io) infinite}
+@keyframes ld-code-a33-draw{0%{stroke-dashoffset:62.83}46%,56%{stroke-dashoffset:0}100%{stroke-dashoffset:-62.83}}
+@keyframes ld-code-a33-flash{0%,40%,64%,100%{opacity:0.2;transform:scale(0.75)}50%{opacity:1;transform:scale(1.25)}}
+/* 双面交叠：两面互换位置与墨量，不增加第三层。 */
+.ld-code-a34-a{animation:ld-code-a34-a 2.4s var(--code-ease-io) infinite}
+.ld-code-a34-b{animation:ld-code-a34-b 2.4s var(--code-ease-io) infinite}
+@keyframes ld-code-a34-a{0%,100%{transform:translate(-2.8px,-2.8px);opacity:0.95}50%{transform:translate(2.8px,2.8px);opacity:0.4}}
+@keyframes ld-code-a34-b{0%,100%{transform:translate(2.8px,2.8px);opacity:0.4}50%{transform:translate(-2.8px,-2.8px);opacity:0.95}}
+/* 曲线插值：两个端点固定，曲线绕共同基线翻面。 */
+.ld-code-a35-w{transform-origin:16px 16px;animation:ld-code-a35-undulate 2.2s var(--code-ease-sine) infinite}
+@keyframes ld-code-a35-undulate{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
+/* 光圈合焦：四片的内收与整体微转共同指向中心留白。 */
+.ld-code-a36-wrap{transform-origin:16px 16px;animation:ld-code-a36-rot 2.2s var(--code-ease-io) infinite}
+.ld-code-a36-b1{animation:ld-code-a36-in1 2.2s var(--code-ease-io) infinite}
+.ld-code-a36-b2{animation:ld-code-a36-in2 2.2s var(--code-ease-io) infinite}
+.ld-code-a36-b3{animation:ld-code-a36-in3 2.2s var(--code-ease-io) infinite}
+.ld-code-a36-b4{animation:ld-code-a36-in4 2.2s var(--code-ease-io) infinite}
+@keyframes ld-code-a36-rot{0%,100%{transform:rotate(0deg)}50%{transform:rotate(18deg)}}
+@keyframes ld-code-a36-in1{0%,100%{transform:translate(0,0);opacity:0.6}50%{transform:translate(2px,2px);opacity:1}}
+@keyframes ld-code-a36-in2{0%,100%{transform:translate(0,0);opacity:0.6}50%{transform:translate(-2px,2px);opacity:1}}
+@keyframes ld-code-a36-in3{0%,100%{transform:translate(0,0);opacity:0.6}50%{transform:translate(-2px,-2px);opacity:1}}
+@keyframes ld-code-a36-in4{0%,100%{transform:translate(0,0);opacity:0.6}50%{transform:translate(2px,-2px);opacity:1}}
+
+
+/* 几何附件的构造保留 48 格坐标；墨量跟随宿主，裁剪只作用于各自实例。 */
+.ld-geometric{
+  --geo-mid:color-mix(in srgb,currentColor 35%,transparent);
+  --geo-track:color-mix(in srgb,currentColor 14%,transparent);
+  shape-rendering:geometricPrecision;
+}
+.ld-geometric [class]{animation-play-state:var(--geo-play,running)}
+
+/* 变弧精旋：末帧偏移对齐虚线节距，避免跨周期时弧段跳位；保底弧长避免缩成极细暗点。 */
+@keyframes ld-geo-spinLinear{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ld-geo-variableArcDash{0%{stroke-dasharray:18 82;stroke-dashoffset:0}50%{stroke-dasharray:64 36;stroke-dashoffset:-18}100%{stroke-dasharray:18 82;stroke-dashoffset:-100}}
+.ld-geo-l13-spin{transform-origin:12px 12px;animation:ld-geo-spinLinear 2s linear infinite}
+.ld-geo-l13-arc{animation:ld-geo-variableArcDash 1.6s cubic-bezier(.65,0,.35,1) infinite}
+
+/* 双弧对转：两个周期保持附件的 2:3 关系。 */
+@keyframes ld-geo-spinCCW{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+.ld-geo-l14-outer{transform-origin:24px 24px;animation:ld-geo-spinLinear 2.4s linear infinite}
+.ld-geo-l14-inner{transform-origin:24px 24px;animation:ld-geo-spinCCW 1.6s linear infinite}
+
+/* 三重扩环：中段保留更高墨量，确保扩散至外径时仍可读。 */
+@keyframes ld-geo-rippleExpand{0%{r:2px;opacity:.95;stroke-width:2px}60%{opacity:.55}100%{r:11px;opacity:0;stroke-width:1.4px}}
+.ld-geo-l15-ring{animation:ld-geo-rippleExpand 2.4s cubic-bezier(.22,.61,.36,1) infinite}
+
+/* 立方巡边：一周期正好走过一个虚线节距。 */
+@keyframes ld-geo-hexTrace{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-90}}
+.ld-geo-l21-trace{stroke-dasharray:34 56;animation:ld-geo-hexTrace 2.2s linear infinite}
+
+/* 四象限递折：各片绕自己的中心收合，不改变整个字身尺寸。 */
+@keyframes ld-geo-quadFold{0%,100%{transform:scale(1);opacity:1}22%{transform:scale(.46);opacity:.16}48%{transform:scale(1);opacity:1}}
+.ld-geo-l23-q{animation:ld-geo-quadFold 1.8s cubic-bezier(.65,0,.35,1) infinite}
+
+/* 星芒双层：内外层反向扭动，但共享同一中心。 */
+@keyframes ld-geo-astroidOuter{0%,100%{transform:rotate(0deg) scale(1);opacity:.35}50%{transform:rotate(90deg) scale(1.12);opacity:.85}}
+@keyframes ld-geo-astroidInner{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(-90deg) scale(.74)}}
+.ld-geo-l28-outer{transform-origin:24px 24px;animation:ld-geo-astroidOuter 2.6s cubic-bezier(.65,0,.35,1) infinite}
+.ld-geo-l28-inner{transform-origin:24px 24px;animation:ld-geo-astroidInner 2.6s cubic-bezier(.65,0,.35,1) infinite}
+
+/* 游鱼：垂直起伏与俯仰角错开 1/4 周期贴合正弦切线，尾鳍滞后摆动形成流体推进感。 */
+.ld-fish :is(g,path){transform-box:view-box}
+.ld-fish-rig{transform-origin:13.5px 12px;animation:ld-fish-heave 1.8s ease-in-out infinite,ld-fish-pitch 1.8s ease-in-out -.45s infinite}
+.ld-fish-tail{transform-origin:9.2px 12px;animation:ld-fish-wag 1.8s ease-in-out -.9s infinite}
+.ld-fish-wave{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:34 100;animation:ld-fish-flow 1.8s linear infinite}
+.ld-fish-wave-b{animation-delay:-.9s}
+@keyframes ld-fish-heave{0%,100%{translate:0 -1.5px}50%{translate:0 1.5px}}
+@keyframes ld-fish-pitch{0%,100%{rotate:-7deg}50%{rotate:7deg}}
+@keyframes ld-fish-wag{0%,100%{rotate:16deg;scale:.94 1}25%,75%{scale:1 1}50%{rotate:-16deg;scale:.94 1}}
+@keyframes ld-fish-flow{0%{stroke-dashoffset:34;opacity:0}18%,78%{opacity:.22}100%{stroke-dashoffset:-100;opacity:0}}
+
+/* 几何快变系列（几何快切 / 线框快变 / 切面重组 / 方格幻形）：
+   模仿符号轮转的离散快切节拍，仅切换预置 SVG 帧层或格位墨量，避免逐帧重绘与布局抖动。 */
+.ld-morph{shape-rendering:geometricPrecision}
+.ld-morph [data-frame]{display:none}
+.ld-morph [data-frame].is-on{display:inline}
