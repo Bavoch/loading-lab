@@ -1,0 +1,105 @@
+:root{
+  --background:#0b0d0e;
+  --card:var(--background);
+  --border:#1b1e21;
+  --foreground:#aeb3b8;
+  --muted-foreground:#555c64;
+  --primary:var(--foreground);
+  --text-highlight:CanvasText;
+  --accent:#252a30;
+  --preview-size:24px;
+  --loader-stroke:2px;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+
+.muted{color:var(--muted-foreground)}
+.ac{color:var(--primary)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.hstack{display:flex;align-items:center}
+.vstack{display:flex;flex-direction:column;align-items:center}
+
+.page{
+  inline-size:min(1040px,calc(100% - 48px));
+  margin:40px auto;
+}
+.page-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  margin-block-end:24px;
+}
+.page-head h1{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:500;letter-spacing:-.05em;color:var(--primary)}
+.page-head .title-shine{background:linear-gradient(90deg,var(--muted-foreground) 30%,var(--foreground) 42%,var(--text-highlight) 48%,var(--text-highlight) 52%,var(--foreground) 58%,var(--muted-foreground) 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShine 2.8s linear infinite}
+@keyframes titleShine{from{background-position:100% 0}to{background-position:0 0}}
+.page-count{margin:0;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.8}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(50%,200px),1fr));
+  border-inline-start:1px solid var(--border);
+  border-block-start:1px solid var(--border);
+}
+.card{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-inline-size:0;
+  aspect-ratio:1;
+  background:var(--card);
+  border-inline-end:1px solid var(--border);
+  border-block-end:1px solid var(--border);
+}
+.card-number{
+  position:absolute;
+  inset-block-start:12px;
+  inset-inline-start:14px;
+  color:var(--foreground);
+  opacity:.7;
+  font-size:11px;
+  line-height:1;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.card .sample{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  inline-size:var(--preview-size);
+  block-size:var(--preview-size);
+  color:var(--foreground);
+}
+.loader-preview{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  inline-size:max-content;
+  white-space:nowrap;
+}
+.card.is-text{
+  container-type:inline-size;
+}
+.card.is-text .sample{
+  inline-size:calc(100% - 28px);
+  block-size:auto;
+  min-block-size:var(--preview-size);
+}
+.card.is-text .loader-preview{
+  max-inline-size:100%;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.4;
+  letter-spacing:.01em;
+}
+
+/* 减少动态时保留完整中间帧，仅以整体明暗提示仍在进行。 */
+@keyframes rmFade{50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){
+  .page-head .title-shine{background:none;color:var(--primary);animation:none}
+  .sample *,.sample *::before,.sample *::after{animation-delay:-.6s!important;animation-play-state:paused!important}
+  .sample{animation:rmFade 2.4s ease-in-out infinite}
+}
