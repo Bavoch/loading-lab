@@ -177,7 +177,7 @@
   50%{clip-path:inset(0 0 0 70%)}
 }
 
-/* 20. 步序标号：等宽两位序号与短词在裁切槽内步进轮换 */
+/* 20. 步骤轮换：短词在裁切槽内步进轮换 */
 .t4-steps{display:inline-block;height:1.35em;line-height:1.35em;overflow:hidden;vertical-align:bottom}
 .t4-steps-track{display:flex;flex-direction:column;animation:t4-step-reel 3s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes t4-step-reel{
@@ -187,7 +187,6 @@
   100%{transform:translateY(-4.05em)}
 }
 .t4-steps-track i{display:inline-flex;align-items:baseline;gap:.42em;height:1.35em;font-style:normal;white-space:nowrap}
-.t4-steps-track b{font-weight:400;opacity:.55}
 
 /* 减少动态时保留完整字形，避免冻结在裁切半截的状态 */
 @media (prefers-reduced-motion:reduce){

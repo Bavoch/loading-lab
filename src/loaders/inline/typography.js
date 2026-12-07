@@ -177,8 +177,8 @@ export const typographyLoaders = [
   },
   {
     id: 'typo-step-counter',
-    name: '步序标号',
+    name: '步骤轮换',
     html: '',
-    text: '<span class="t4-steps"><span class="t4-steps-track"><i><b>01</b>Plan</i><i><b>02</b>Test</i><i><b>03</b>Ship</i><i><b>01</b>Plan</i></span></span>',
+    text: '<span class="t4-steps"><span class="t4-steps-track"><i>Plan</i><i>Test</i><i>Ship</i><i>Plan</i></span></span>',
   },
 ];
