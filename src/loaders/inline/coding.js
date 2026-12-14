@@ -18,7 +18,14 @@ const infinity = 'M16 16 C12.5 11,6.5 11,6.5 16 C6.5 21,12.5 21,16 16 C19.5 11,2
 
 export const codingLoaders = [
   loader24('token-stream', '词元流送', '接收词元',
-    [[4,6.5],[10.75,13.25],[17.5,20]].map(([a,b],i)=>[9,15].map((y)=>line('a01-d',a,y,b,y,'main',delay(i*.14))).join('')).join('')),
+    // 两行结构完全一致，每拍右移一个完整步距（7px）；第一行领先第二行 0.26s 形成错落时差。
+    [9,15].map((y,row)=>{
+      const d = row ? '' : delay(-.26);
+      return line('a01-in',-3,y,-1,y,'main',d)+
+        line('a01-mid',4,y,6,y,'main',d)+
+        line('a01-mid',11,y,13,y,'main',d)+
+        line('a01-out',18,y,20,y,'main',d);
+    }).join('')),
   loader24('context-window', '上下文游窗', '读取上下文',
     [4,8,12,16,20].map((x,i)=>line('a02-t',x,8,x,16,'track',delay((i-2)*.25))).join('') +
     group('a02-win',path('', 'M4 6 H2 V18 H4')+path('', 'M8 6 H10 V18 H8'))),

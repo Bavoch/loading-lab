@@ -371,9 +371,26 @@
 }
 .ld-code :where(line,path,rect,circle,ellipse,polygon,g){transform-box:view-box}
 
-/* 词元流送：各词元在自己的短停之后消隐，复位留在透明阶段。 */
-.ld-code-a01-d{animation:ld-code-a01-glide 2.2s var(--code-ease-out) infinite}
-@keyframes ld-code-a01-glide{0%{transform:translateX(-3px);opacity:0}22%{transform:translateX(0);opacity:1}68%{transform:translateX(0);opacity:1}88%,100%{transform:translateX(1.5px);opacity:0}}
+/* 词元流送：整队按步距 7px 向右推进并在整数槽位短停；右侧词元先完全淡出，左侧新词元再淡入，每行始终不超过 3 段。 */
+.ld-code-a01-in{animation:ld-code-a01-in 1.3s var(--code-ease-io) infinite}
+.ld-code-a01-mid{animation:ld-code-a01-mid 1.3s var(--code-ease-io) infinite}
+.ld-code-a01-out{animation:ld-code-a01-out 1.3s var(--code-ease-io) infinite}
+@keyframes ld-code-a01-in{
+  0%,16%{transform:translateX(0);opacity:0}
+  52%{opacity:0}
+  82%{opacity:1}
+  84%,100%{transform:translateX(7px);opacity:1}
+}
+@keyframes ld-code-a01-mid{
+  0%,16%{transform:translateX(0)}
+  84%,100%{transform:translateX(7px)}
+}
+@keyframes ld-code-a01-out{
+  0%,16%{transform:translateX(0);opacity:1}
+  18%{opacity:1}
+  48%{opacity:0}
+  84%,100%{transform:translateX(7px);opacity:0}
+}
 /* 上下文游窗：窗口位移与刻度着墨错开相位。 */
 .ld-code-a02-win{animation:ld-code-a02-slide 2.8s var(--code-ease-io) infinite}
 .ld-code-a02-t{animation:ld-code-a02-tick 2.8s var(--code-ease-io) infinite}

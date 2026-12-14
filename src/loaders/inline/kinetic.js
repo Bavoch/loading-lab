@@ -1,3 +1,4 @@
+import { studies } from './studies.js';
 import { clockFor } from './geometric.js';
 
 const INK = 'currentColor';
@@ -120,7 +121,7 @@ const specs = [
   }],
 ];
 
-export const kineticLoaders = specs.map(([id, name, text, build]) => ({
+export const kineticLoaders = [...specs, ...studies].map(([id, name, text, build]) => ({
   id: `kinetic-${id}`,
   name,
   text,

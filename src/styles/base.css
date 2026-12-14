@@ -27,14 +27,12 @@ body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5
 }
 .page-head{
   display:flex;
-  align-items:baseline;
+  align-items:center;
   justify-content:space-between;
   gap:16px;
   margin-block-end:24px;
 }
-.page-head h1{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:500;letter-spacing:-.05em;color:var(--primary)}
-.page-head .title-shine{background:linear-gradient(90deg,var(--muted-foreground) 30%,var(--foreground) 42%,var(--text-highlight) 48%,var(--text-highlight) 52%,var(--foreground) 58%,var(--muted-foreground) 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShine 2.8s linear infinite}
-@keyframes titleShine{from{background-position:100% 0}to{background-position:0 0}}
+.page-head h1{display:flex;align-items:center;gap:10px;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:600;letter-spacing:-.05em;color:var(--primary)}
 .page-count{margin:0;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.8}
 .grid{
   display:grid;
@@ -99,7 +97,6 @@ body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5
 /* 减少动态时保留完整中间帧，仅以整体明暗提示仍在进行。 */
 @keyframes rmFade{50%{opacity:.45}}
 @media (prefers-reduced-motion: reduce){
-  .page-head .title-shine{background:none;color:var(--primary);animation:none}
   .sample *,.sample *::before,.sample *::after{animation-delay:-.6s!important;animation-play-state:paused!important}
   .sample{animation:rmFade 2.4s ease-in-out infinite}
 }

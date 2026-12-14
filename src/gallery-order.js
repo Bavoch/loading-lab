@@ -1,12 +1,14 @@
 // 按视觉形态归类，避免同类图形或文字卡片在网格中左右、上下相邻。
 const GROUP_MEMBERS = {
   matrix: [
+    'kinetic-torsion', 'kinetic-vacancy',
     'quad', 'ripple', 'matrix-snake', 'matrix-diag', 'matrix-corners',
     'coding-vector-matrix', 'coding-matrix-sweep', 'geometric-003',
     'geometric-004', 'geometric-069', 'geometric-107', 'geometric-129',
     'atelier-hex-pulse', 'index', 'pixel-glyph', 'kinetic-origami-tile',
   ],
   ring: [
+    'kinetic-delta', 'kinetic-clover',
     'clock-hands', 'coding-reasoning-orbit', 'coding-ring-buffer', 'coding-checksum',
     'geometric-008', 'geometric-011', 'geometric-013', 'geometric-015',
     'geometric-016', 'geometric-017', 'geometric-033', 'geometric-040',
@@ -14,26 +16,31 @@ const GROUP_MEMBERS = {
     'geometric-126', 'geometric-135', 'atelier-ring-wedges',
   ],
   bar: [
+    'kinetic-switchback', 'kinetic-ruled', 'kinetic-selvedge',
     'stripe', 'bar-scan', 'coding-token-stream', 'coding-syntax-scan',
     'coding-parallel-tracks', 'coding-synthesis-wave', 'geometric-022',
     'geometric-067', 'geometric-073', 'geometric-079', 'geometric-110',
     'geometric-123', 'atelier-elevator-shaft', 'atelier-step-bars',
   ],
   disc: [
+    'kinetic-rill',
     'moon', 'eclipse', 'iris-wipe', 'geometric-039',
     'geometric-065', 'geometric-066', 'geometric-072', 'atelier-tide-cup',
     'geo-cycle', 'tangram-cut',
   ],
   dots: [
+    'kinetic-mitosis', 'kinetic-exchange',
     'braille-fine', 'geometric-026', 'geometric-055', 'geometric-137',
     'atelier-arc-toss', 'atelier-ping-pong', 'atelier-zipper-weave', 'atelier-compass-field',
   ],
   frame: [
+    'kinetic-elbows', 'kinetic-facet',
     'square-dash', 'cube-spin', 'coding-scope-brackets', 'geometric-029',
     'geometric-074', 'geometric-076', 'geometric-112', 'geometric-130',
     'atelier-page-turn', 'brace', 'line-morph',
   ],
   glyph: [
+    'kinetic-quill', 'kinetic-coil', 'kinetic-plait',
     'spark', 'glyph', 'infinity', 'geometric-034',
     'atelier-chevron-flow', 'atelier-leaf-drift', 'terminal', 'create', 'firecracker',
   ],
