@@ -19,20 +19,15 @@ function study(id, name, text, period, build) {
         group.append(shape);
         return shape;
       }
-      const path = (width, attrs) =>
-        node(
-          'path',
-          width
-            ? {
-                fill: 'none',
-                stroke: 'currentColor',
-                'stroke-width': width,
-                'stroke-linejoin': 'round',
-                'stroke-linecap': 'round',
-                ...attrs,
-              }
-            : attrs,
-        );
+      const path = (attrs) =>
+        node('path', {
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': 2,
+          'stroke-linejoin': 'round',
+          'stroke-linecap': 'round',
+          ...attrs,
+        });
       const draw = build(path, node);
       updates.push((seconds) => draw((seconds / period) % 1));
     },
@@ -52,7 +47,7 @@ function dash(mark, x, y, half, angle = 0) {
 export const studies = [
   // 两端总宽恒定；长笔缩到一点的同时，对侧圆点接成长笔。
   study('quill', '双行易位', '交换上下文', 2, (path) => {
-    const rows = repeat(2, () => path(4));
+    const rows = repeat(2, () => path());
     return (t) =>
       rows.forEach((row, i) => {
         const gap = 4.5 * cos(tau * t + i * Math.PI);
@@ -80,29 +75,47 @@ export const studies = [
     };
   }),
 
-  // 斜笔沿行进方向收短，换向经过直立位置时只有一粒圆点。
-  study('plait', '斜笔轮替', '解析语句', 2.4, (path) => {
-    const nibs = repeat(3, () => path(3.3));
-    return (t) =>
-      nibs.forEach((nib, i) => {
-        const u = phase(t - i * 0.114);
-        const s = 1 - 2 * (sweep(u / 0.27) - sweep((u - 0.5) / 0.27));
-        dash(nib, (i - 1) * 6.6, 0, 5.8 * Math.abs(s), tau / 4 + s * 0.3);
-      });
+  // 星号、花形和点冠共用径向坐标，按帧更换整枚字形。
+  study('plait', '星符变奏', '构思创意', 1.2, (path) => {
+    const glyph = path();
+    const frames = [
+      [4, 0, 6, 0],
+      [4, 0, 7, 45],
+      [6, 0, 9, 0],
+      [8, 1, 9, 0],
+      [10, 3, 10, 0],
+      [12, 6, 10, 0],
+      [12, 8, 9, 0],
+      [8, 6, 6, 0],
+    ].map(([count, inner, outer, tilt]) =>
+      repeat(count, (i) => {
+        const a = tau * (i / count + tilt / 360);
+        if (count === 8 && inner === 1) {
+          return `M${polar(inner, a)}Q${polar(outer + 1, a - 0.36)} ${polar(outer, a)}Q${polar(outer + 1, a + 0.36)} ${polar(inner, a)}Z`;
+        }
+        return `M${polar(inner, a)}L${polar(outer, a)}`;
+      }).join(''),
+    );
+    let previous = -1;
+    return (t) => {
+      const index = Math.floor(t * frames.length);
+      if (index !== previous) glyph.setAttribute('d', frames[index]);
+      previous = index;
+    };
   }),
 
-  // 对角的两道直角同时转移，中间的点保持原位。
-  study('facet', '对角游标', '定位片段', 2.4, (path, node) => {
-    node('circle', { r: 2.1 });
-    const pair = repeat(2, () => path(2.6));
-    return (t) =>
-      pair.forEach((mark, i) => {
-        const u = phase(t * 2);
-        const r = 8 - 1.1 * wave(u);
-        const length = 6.5 - 2.3 * wave(u);
-        mark.setAttribute('d', `M${length - r} ${-r}H${-r}v${length}`);
-        mark.setAttribute('transform', `rotate(${180 * i + 90 * (Math.floor(2 * t) + ease(u))})`);
+  // 双回纹各自沿同一折径收放，笔尾略迟于笔尖起动。
+  study('facet', '回纹递笔', '检索脉络', 2.4, (path) => {
+    const d = 'M-8 -8H6Q8 -8 8 -6V1Q8 3 6 3H4Q2.6 3 2.6 1V-2.8';
+    const pens = repeat(2, (i) => path({ d, pathLength: 1, transform: `rotate(${180 * i})` }));
+    return (t) => {
+      const head = 0.59 + 0.41 * wave(t);
+      const tail = 0.38 * wave(t - 0.21);
+      pens.forEach((pen) => {
+        pen.setAttribute('stroke-dasharray', [head - tail, 2]);
+        pen.setAttribute('stroke-dashoffset', -tail);
       });
+    };
   }),
 
   // 六点沿两列弧线散开；上下两对先移，中间一对后到。
@@ -121,7 +134,7 @@ export const studies = [
 
   // 三笔的中心沿内切圆平移，各自从切线转到径向。
   study('delta', '三向换轴', '分解任务', 2.4, (path) => {
-    const pens = repeat(3, () => path(3.2));
+    const pens = repeat(3, () => path());
     return (t) =>
       pens.forEach((pen, i) => {
         const u = wave(t);
@@ -151,7 +164,7 @@ export const studies = [
 
   // 每隔一根刻线相互接替，四个短点与四个长笔交换位置。
   study('coil', '星刻交替', '生成灵感', 2, (path) => {
-    const ticks = repeat(8, () => path(2.6));
+    const ticks = repeat(8, () => path());
     return (t) =>
       ticks.forEach((tick, i) => {
         const u = wave(t + i / 2);
@@ -172,7 +185,7 @@ export const studies = [
       [-3.5, 6],
       [3.5, 6],
     ];
-    const marks = rows.map(() => path(3.4));
+    const marks = rows.map(() => path());
     return (t) =>
       marks.forEach((mark, i) => {
         const [x, y] = rows[i];
@@ -185,7 +198,7 @@ export const studies = [
 
   // 三行三列沿同一对角依次换向，中心始终留一方空白。
   study('vacancy', '织纹换向', '编排数据', 2.4, (path) => {
-    const marks = repeat(8, () => path(2.6, { d: 'M-1.9 0H1.9' }));
+    const marks = repeat(8, () => path({ 'stroke-width': 2.6, d: 'M-1.9 0H1.9' }));
     return (t) =>
       marks.forEach((mark, i) => {
         const index = i < 4 ? i : i + 1;
@@ -200,7 +213,7 @@ export const studies = [
 
   // 同一条基线上，前后两笔之间始终只留一个等宽空隙。
   study('switchback', '行间留白', '整理段落', 2.4, (path) => {
-    const rows = repeat(3, () => path(2.8));
+    const rows = repeat(3, () => path());
     return (t) =>
       rows.forEach((row, i) => {
         const y = (i - 1) * 6;
@@ -209,22 +222,29 @@ export const studies = [
       });
   }),
 
-  // 两条折线以相同的曲率传递折点，彼此保持平行。
-  study('ruled', '折线移心', '拟合曲线', 2, (path) => {
-    const lines = repeat(2, () => path(2.7));
-    return (t) =>
-      lines.forEach((line, i) => {
-        const a = tau * t;
-        const y = i ? 3.4 : -3.4;
-        const dy = 3.25 * cos(a);
-        const x = 2.8 * sin(a);
-        line.setAttribute('d', `M-8 ${y + dy}L${x} ${y - dy}L8 ${y + dy}`);
+  // 四条竖棱只计算一次，相邻纸面共享同一条折痕。
+  study('ruled', '折页舒展', '整理内容', 2.4, (_, node) => {
+    const panels = repeat(3, () => node('path'));
+    return (t) => {
+      const angle = tau * t;
+      const width = 5.1 + 1.5 * cos(2 * angle);
+      const edges = repeat(4, (i) => {
+        const y = (i % 2 ? -1 : 1) * 2.7 * sin(angle - (i - 1.5) * 0.42);
+        const x = (i - 1.5) * width;
+        const lean = 1.1 * cos(angle);
+        return { top: [x + lean, y - 6.8], bottom: [x - lean, y + 6.8] };
       });
+      panels.forEach((panel, i) => {
+        const a = edges[i], b = edges[i + 1];
+        panel.setAttribute('d', `M${a.top}L${b.top}L${b.bottom}L${a.bottom}Z`);
+        panel.setAttribute('opacity', 0.64 + 0.36 * sin(angle - (i - 1) * 0.65) * (i % 2 ? -1 : 1));
+      });
+    };
   }),
 
   // 四个笔段缩成点后沿方形四角滑过，再在相邻边舒展开来。
   study('clover', '四边接笔', '遍历区域', 2, (path) => {
-    const edges = repeat(4, () => path(3));
+    const edges = repeat(4, () => path());
     return (t) =>
       edges.forEach((edge, i) => {
         const u = sweep((t - 0.12) / 0.76);
@@ -240,7 +260,7 @@ export const studies = [
     return (t) =>
       dots.forEach((dot, i) => {
         const u = t - (i % 2) * 0.135;
-        const x = 7 * (sweep(u / 0.36) - 1);
+        const x = 7 * sweep(u / 0.36);
         const y = -7 + 7 * sweep((u - 0.41) / 0.36);
         dot.setAttribute('transform', `rotate(${90 * i}) translate(${x} ${y})`);
       });
@@ -248,7 +268,7 @@ export const studies = [
 
   // 斜对角的短笔成对翻向，四笔同时水平和同时竖直之间出现风车形。
   study('selvedge', '短笔成对', '对齐片段', 2.4, (path) => {
-    const strokes = repeat(4, () => path(3.2));
+    const strokes = repeat(4, () => path());
     return (t) =>
       strokes.forEach((stroke, i) => {
         const x = i % 2 ? 5 : -5,

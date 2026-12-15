@@ -519,38 +519,25 @@ export const geometricShapes = [
     }));
           
   },
-  // 022 · Dual Opposing Pill Sliders
+  // 022 · 笔锋沿斜轴起伏，墨量和弯曲的峰值错开移动。
   (svg, updaters, el) => {
-    
-    svg.appendChild(el('line', {
-      x1: 2, y1: 7, x2: 22, y2: 7,
-      stroke: INK_14, 'stroke-width': 2, 'stroke-linecap': 'round'
+    const ink = el('path', { fill: INK });
+    svg.append(ink);
+    const samples = Array.from({ length: 33 }, (_, i) => ({
+      x: 1 + i * 22 / 32, angle: i * TAU / 32, envelope: Math.sin(i * Math.PI / 32),
     }));
-    svg.appendChild(el('line', {
-      x1: 2, y1: 17, x2: 22, y2: 17,
-      stroke: INK_14, 'stroke-width': 2, 'stroke-linecap': 'round'
-    }));
-    const p1 = el('line', {
-      x1: 3, y1: 7, x2: 11, y2: 7,
-      stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round'
+    updaters.push(t => {
+      const phase = TAU * t / 2;
+      const upper = [], lower = [];
+      for (const { x, angle, envelope } of samples) {
+        const a = angle - phase;
+        const y = 12 + 5.7 * Math.sin(a) - 0.23 * (x - 12);
+        const width = envelope ** 0.6 * (2.1 + 1.25 * Math.sin(2 * a + 0.8));
+        upper.push(`${x} ${(y - width).toFixed(2)}`);
+        lower.push(`${x} ${(y + width).toFixed(2)}`);
+      }
+      ink.setAttribute('d', 'M' + upper.join('L') + 'L' + lower.reverse().join('L') + 'Z');
     });
-    const p2 = el('line', {
-      x1: 13, y1: 17, x2: 21, y2: 17,
-      stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round'
-    });
-    svg.appendChild(p1);
-    svg.appendChild(p2);
-    updaters.push((t) => {
-      const s = Math.sin(t * 2.8);
-      const halfLen = 4 + (1 - Math.abs(s)) * 2;
-      const cx1 = 12 + s * 6;
-      const cx2 = 12 - s * 6;
-      p1.setAttribute('x1', (cx1 - halfLen).toFixed(2));
-      p1.setAttribute('x2', (cx1 + halfLen).toFixed(2));
-      p2.setAttribute('x1', (cx2 - halfLen).toFixed(2));
-      p2.setAttribute('x2', (cx2 + halfLen).toFixed(2));
-    });
-          
   },
   // 023 · 4-Quadrant Sequential Fold
   (svg, updaters, el) => {
@@ -1573,36 +1560,20 @@ export const geometricShapes = [
     });
           
   },
-  // 059 · Detached Hexagonal Halo
+  // 059 · 五点沿八字轨迹错相穿行，以大小和明暗区分交叉处的前后关系。
   (svg, updaters, el) => {
-    
-    const segs = [0, 1, 2, 3, 4, 5].map(() => {
-      const l = el('line', {
-        stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round'
+    const dots = Array.from({ length: 5 }, () => el('circle', { fill: INK }));
+    svg.append(...dots);
+    updaters.push(t => {
+      dots.forEach((dot, i) => {
+        const angle = TAU * (i / dots.length + t / 2.4);
+        const depth = Math.cos(angle);
+        dot.setAttribute('cx', 12 + 8.7 * Math.sin(angle));
+        dot.setAttribute('cy', 12 + 5.3 * Math.sin(2 * angle));
+        dot.setAttribute('r', 1.82 + 0.42 * depth);
+        dot.setAttribute('opacity', 0.73 + 0.27 * depth);
       });
-      svg.appendChild(l);
-      return l;
     });
-    updaters.push((t) => {
-      const period = 1.9;
-      const step = Math.floor(t / period);
-      const p = (t % period) / period;
-      const rot = (step + easeInOutCubic(p)) * (Math.PI / 3);
-      const breath = Math.sin(p * Math.PI);
-      const r = 10.5 - breath * 2.5;
-      const halfSpan = 4.4 - breath * 0.8;
-      for (let i = 0; i < 6; i++) {
-        const a = rot + i * (TAU / 6);
-        const nx = Math.cos(a), ny = Math.sin(a);
-        const tx = -ny, ty = nx;
-        const cx = 12 + nx * r, cy = 12 + ny * r;
-        segs[i].setAttribute('x1', (cx - tx * halfSpan).toFixed(2));
-        segs[i].setAttribute('y1', (cy - ty * halfSpan).toFixed(2));
-        segs[i].setAttribute('x2', (cx + tx * halfSpan).toFixed(2));
-        segs[i].setAttribute('y2', (cy + ty * halfSpan).toFixed(2));
-      }
-    });
-          
   },
   // 060 · Geometric Momentum Cradle
   (svg, updaters, el) => {
@@ -1971,29 +1942,33 @@ export const geometricShapes = [
     });
           
   },
-  // 074 · Streaming Cursor & Line
+  // 074 · 半幅位图左右镜像。保留四列之间的空隙，换帧时大小与重心不变。
   (svg, updaters, el) => {
-    
-    const bar = el('line', {
-      x1: 2, y1: 12, x2: 8, y2: 12,
-      stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round'
+    const frames = [
+      ['01', '11', '11', '01'],
+      ['01', '10', '10', '01'],
+      ['10', '01', '01', '10'],
+      ['11', '01', '01', '11'],
+      ['10', '11', '11', '10'],
+      ['11', '10', '10', '11'],
+      ['10', '10', '10', '10'],
+      ['00', '11', '11', '00'],
+    ];
+    const cells = Array.from({ length: 16 }, (_, i) => el('rect', {
+      x: 3 + i % 4 * 5, y: 3 + Math.floor(i / 4) * 5, width: 3, height: 3, rx: 0.7, fill: INK,
+    }));
+    svg.append(...cells);
+    let previous = -1;
+    updaters.push(t => {
+      const frame = Math.floor(t / 0.15) % frames.length;
+      if (frame === previous) return;
+      previous = frame;
+      cells.forEach((cell, i) => {
+        const col = i % 4;
+        const on = frames[frame][Math.floor(i / 4)][Math.min(col, 3 - col)] === '1';
+        cell.setAttribute('opacity', on ? 1 : 0.14);
+      });
     });
-    const cursor = el('line', {
-      x1: 10, y1: 5, x2: 10, y2: 19,
-      stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round'
-    });
-    svg.append(bar, cursor);
-    updaters.push((t) => {
-      const w = easeInOutSine((Math.sin(t * 2.4) + 1) * 0.5);
-      const x2 = 4 + w * 14;
-      bar.setAttribute('x2', x2.toFixed(2));
-      const cx = x2 + 3;
-      cursor.setAttribute('x1', cx.toFixed(2));
-      cursor.setAttribute('x2', cx.toFixed(2));
-      const blink = 0.25 + ((Math.sin(t * 5.2) + 1) * 0.5) * 0.75;
-      cursor.setAttribute('opacity', blink.toFixed(3));
-    });
-          
   },
   // 075 · Reasoning Prism Rotation
   (svg, updaters, el) => {
