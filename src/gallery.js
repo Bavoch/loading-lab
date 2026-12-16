@@ -61,10 +61,31 @@ const removedLoaders = new Set([
   'coding-reasoning-orbit', 'coding-checksum', 'coding-syntax-scan', 'geometric-029',
   'eclipse', 'firecracker', 'coding-parallel-tracks', 'geometric-137',
   'atelier-zipper-weave', 'geometric-039', 'geometric-040', 'atelier-elevator-shaft',
+  'kinetic-selvedge', 'kinetic-vacancy',
 ]);
-export const gallery = spreadGalleryOrder(
-  [
-    ...inlineLoaders.map((item) => ({ ...item, kind: 'inline' })),
-    ...sceneLoaders.map((item) => ({ ...item, kind: 'scene' })),
-  ].filter((item) => !removedLoaders.has(item.id)),
-);
+
+// 排序后再移除，避免其余作品重新混排。
+const hiddenAfterSort = new Set([
+  'kinetic-elbows', 'kinetic-ruled', 'atelier-compass-field', 'geometric-066', 'kinetic-exchange',
+  'atelier-page-turn', 'geometric-033',
+  'geometric-008', 'geometric-022', 'atelier-ping-pong', 'geometric-015', 'geometric-065',
+  'coding-vector-matrix', 'coding-matrix-sweep', 'geometric-017', 'kinetic-mitosis',
+  'geometric-079', 'geometric-110', 'geometric-059', 'geometric-069', 'kinetic-facet',
+  'geometric-086', 'geometric-107', 'geometric-129', 'index', 'sphere-poles',
+  'atelier-hex-pulse', 'sphere-bands', 'sphere-helix',
+  'kinetic-quill', 'geometric-123',
+]);
+
+const available = [
+  ...inlineLoaders.map((item) => ({ ...item, kind: 'inline' })),
+  ...sceneLoaders.map((item) => ({ ...item, kind: 'scene' })),
+].filter(item => !removedLoaders.has(item.id));
+
+// 球面系列与新追加作品集中放在末尾，保留已有作品的编号。
+const isSphere = item => item.id.startsWith('sphere-');
+const isTrailing = item => item.id === 'pixel-face' || item.id === 'chroma-film' || item.id === 'chroma-nacre';
+export const gallery = [
+  ...spreadGalleryOrder(available.filter(item => !isSphere(item) && !isTrailing(item))),
+  ...available.filter(isSphere),
+  ...available.filter(isTrailing),
+].filter(({ id }) => !hiddenAfterSort.has(id));

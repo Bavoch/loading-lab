@@ -5,6 +5,7 @@ import { geometricLoaders } from './geometric.js';
 import { atelierLoaders } from './atelier.js';
 import { chromaticLoaders } from './chromatic.js';
 import { typographyLoaders } from './typography.js';
+import { sphereLoaders } from './spheres.js';
 import { kineticLoaders } from './kinetic.js';
 
 // 随文字使用的 loading。html 为图标部分（为空表示动效作用在文字本身）；
@@ -74,7 +75,7 @@ const piece = (id, name, text, body) => ({ id, name, text,
 const phrase = (id, name, body) => ({ id, name, html: '', text: `<span class="ld-phrase ld-${id}">${body}</span>` });
 const pen = (d, cls = '') => `<path class="ld-stroke ${cls}" d="${d}" pathLength="100"/>`;
 const dot = (x, y, r, cls = '') => `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`;
-const cell = (x, y) => `<rect x="${x}" y="${y}" width="3.5" height="3.5" rx=".65"/>`;
+const cell = (x, y) => `<rect x="${x}" y="${y}" width="3.5" height="3.5"/>`;
 const arch = 'M2.1 10.8Q8 .6 13.9 10.8';
 const meander = 'M2.5 13.2V3h10.7v8.9H6V6.5h3.7';
 const facet = 'M8 13.2 5.7 2.8h4.6Z';
@@ -82,14 +83,14 @@ const terrace = 'M2 8 8 5.2 14 8l-6 2.8Z';
 
 const newInlineLoaders = [
   // 形体：只改变轮廓的一项性质，让变形前后的字重相近。
-  piece('soft-square', '方圆呼吸', '构思回答', '<i></i>'),
+  piece('soft-square', '方块呼吸', '构思回答', '<i></i>'),
   vector('axial-star', '星芒换轴', '提炼主旨', '<path d="M8 1.1Q8.9 7.1 14.9 8 8.9 8.9 8 14.9 7.1 8.9 1.1 8 7.1 7.1 8 1.1Z"/>'),
   piece('wandering-counter', '游心留白', '定位段落', '<i></i>'),
   vector('half-beat', '半圆错拍', '对比答案', '<path d="M3.1 7.6a4.9 4.9 0 0 1 9.8 0Z"/><path class="ld-accent" d="M3.1 8.4a4.9 4.9 0 0 0 9.8 0Z"/>'),
   vector('facet-pleat', '棱面张合', '展开论点', `<path class="ld-accent" d="${facet}"/><path opacity=".38" d="${facet}"/><path d="${facet}"/>`),
   vector('edge-flip', '菱面翻色', '转换视角', '<path d="M8 1.8 13.6 8 8 14.2 2.4 8Z"/>'),
   vector('cross-knot', '十字解结', '拆分语义', pen('M8 2.6V8H2.6') + pen('M13.4 8H8v5.4', 'ld-accent')),
-  vector('corner-roll', '翻角移步', '推进任务', pen('M1.8 12.3h12.4', 'ld-faint') + '<rect x="2.4" y="6" width="5.6" height="5.6" rx=".85"/>'),
+  vector('corner-roll', '翻角移步', '推进任务', pen('M1.8 12.3h12.4', 'ld-faint') + '<rect x="2.4" y="6" width="5.6" height="5.6"/>'),
 
   // 点阵：区分空间上的换列、格位中的留白，以及时间上的进位。
   vector('three-in-line', '三星换列', '排列候选', dot(3.5, 4.4, 1.65) + dot(8, 8, 1.85, 'ld-accent') + dot(12.5, 11.6, 1.65)),
@@ -99,7 +100,7 @@ const newInlineLoaders = [
   vector('offset-rows', '点列错半', '聚类样本', [5.5, 10.5].map(y => `<g>${[3.4, 8, 12.6].map(x => dot(x, y, 1.45)).join('')}</g>`).join('')),
   vector('pixel-type', '像素换笔', '重组字形', cell(1.75, 4) + cell(6.25, 4) + cell(6.25, 8.5) + cell(10.75, 4)),
   vector('core-weight', '环心换墨', '提取特征', '<circle class="ld-stroke" cx="8" cy="8" r="5.2"/>' + dot(8, 8, 2.65, 'ld-accent')),
-  vector('binary-carry', '双位进位', '统计词频', '<rect x="2.2" y="5.6" width="4.5" height="4.8" rx=".9"/><rect class="ld-accent" x="9.3" y="5.6" width="4.5" height="4.8" rx=".9"/>'),
+  vector('binary-carry', '双位进位', '统计词频', '<rect x="2.2" y="5.6" width="4.5" height="4.8"/><rect class="ld-accent" x="9.3" y="5.6" width="4.5" height="4.8"/>'),
 
   // 线：让笔的起止、断口或弦心承担运动，而不是把同一条虚线套在不同边框上。
   piece('long-point', '由点成划', '撰写草稿', '<i></i>'),
@@ -118,7 +119,7 @@ const newInlineLoaders = [
   vector('sliced-lozenge', '菱片错相', '重排特征', '<path d="m8 1.7 3.8 3.8H4.2Z"/><path d="M3.6 6.3h8.8L14.1 8l-1.7 1.7H3.6L1.9 8Z"/><path d="M4.2 10.5h7.6L8 14.3Z"/>'),
   vector('confocal', '共焦双椭', '调整焦距', '<ellipse class="ld-stroke" cx="8" cy="8" rx="5.8" ry="5.8"/><ellipse class="ld-stroke ld-accent" cx="8" cy="8" rx="5.8" ry="5.8"/>'),
   piece('shear-cut', '斜隙换向', '辨析边界', '<i></i><i></i>'),
-  vector('inside-corner', '内方贴角', '遍历节点', '<rect class="ld-stroke ld-faint" x="2" y="2" width="12" height="12" rx="1.6"/><rect x="3.5" y="3.5" width="4.3" height="4.3" rx=".8"/>'),
+  vector('inside-corner', '内方贴角', '遍历节点', '<rect class="ld-stroke ld-faint" x="2" y="2" width="12" height="12"/><rect x="3.5" y="3.5" width="4.3" height="4.3"/>'),
   piece('changing-bevel', '切角移边', '简化轮廓', '<i></i>'),
 
   // 两种时值、两种字形、两侧的虚实，各自只在交接的瞬间换相。
@@ -185,13 +186,13 @@ const pixelGlyphCells = Array.from({ length: 9 }, (_, idx) => {
   const x = 3 + (idx % 3) * 7;
   const y = 3 + Math.floor(idx / 3) * 7;
   const on = pixelGlyphPatterns[0].includes(idx);
-  return `<rect data-cell="${idx}" x="${x}" y="${y}" width="4" height="4" rx="1" opacity="${on ? 1 : 0.16}"/>`;
+  return `<rect data-cell="${idx}" x="${x}" y="${y}" width="4" height="4" opacity="${on ? 1 : 0.16}"/>`;
 }).join('');
 
 const rapidMorphLoaders = [
   frameMorph('geo-cycle', '几何快切', '切换视角', [
     '<circle cx="12" cy="12" r="7.5"/>',
-    '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+    '<rect x="5" y="5" width="14" height="14"/>',
     '<polygon points="12,3 21,12 12,21 3,12"/>',
     '<polygon points="12,3.5 21,18.5 3,18.5"/>',
     '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5Z"/>',
@@ -201,23 +202,22 @@ const rapidMorphLoaders = [
   ], 150),
   frameMorph('line-morph', '线框快变', '推导结构', [
     '<circle cx="12" cy="12" r="8"/>',
-    '<rect x="4" y="4" width="16" height="16" rx="2"/>',
+    '<rect x="4" y="4" width="16" height="16" stroke-linejoin="miter"/>',
     '<polygon points="12,3 21,12 12,21 3,12"/>',
     '<polygon points="12,4 20.5,19 3.5,19"/>',
     '<polygon points="5,4 19,4 5,20 19,20"/>',
     '<polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/>',
     '<path d="M5 5L19 19M19 5L5 19"/>',
-    '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/>',
   ], 150, strokeAttrs),
   frameMorph('tangram-cut', '切面重组', '重组方案', [
     '<polygon points="4,4 20,4 4,20"/><polygon opacity=".32" points="20,4 20,20 4,20"/>',
     '<path d="M12 4A8 8 0 0 0 12 20Z"/><path opacity=".32" d="M12 4A8 8 0 0 1 12 20Z"/>',
-    '<rect x="4" y="4" width="8" height="8" rx="1"/><rect opacity=".32" x="12" y="12" width="8" height="8" rx="1"/>',
+    '<rect x="4" y="4" width="8" height="8"/><rect opacity=".32" x="12" y="12" width="8" height="8"/>',
     '<rect x="4" y="5" width="16" height="6" rx="1.5"/><rect opacity=".32" x="4" y="13" width="16" height="6" rx="1.5"/>',
     '<circle opacity=".32" cx="12" cy="12" r="8"/><polygon points="12,5 19,12 12,19 5,12"/>',
     '<rect opacity=".32" x="5" y="4" width="6" height="16" rx="1.5"/><rect x="13" y="4" width="6" height="16" rx="1.5"/>',
     '<polygon points="4,4 20,4 12,12"/><polygon opacity=".32" points="12,12 20,20 4,20"/>',
-    '<rect opacity=".32" x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="5"/>',
+    '<rect opacity=".32" x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="5"/>',
   ], 160),
   {
     id: 'pixel-glyph',
@@ -238,6 +238,13 @@ const rapidMorphLoaders = [
       return () => clearInterval(t);
     },
   },
+  {
+    id: 'pixel-face',
+    name: '像素表情',
+    text: '构思创意',
+    nativeGeometry: true,
+    html: '<svg class="ld ld-pixel-face" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 3h10v2H7zM5 5h2v2H5zM17 5h2v2h-2zM3 7h2v10H3zM19 7h2v10h-2zM5 17h2v2H5zM17 17h2v2h-2zM7 19h10v2H7z"/><rect class="ld-pf-eye-l" x="9" y="9" width="2" height="2"/><rect class="ld-pf-eye-r" x="13" y="9" width="2" height="2"/><path class="ld-pf-m-smile" d="M7 13h2v2H7zM9 15h6v2H9zM15 13h2v2h-2z"/><rect class="ld-pf-m-flat" x="9" y="15" width="6" height="2"/><rect class="ld-pf-m-o" x="11" y="13" width="2" height="2"/><path class="ld-pf-m-wink" d="M9 15h6v2H9zM15 13h2v2h-2z"/></svg>',
+  },
 ];
 
-export const inlineLoaders = [...baseInlineLoaders, ...rapidMorphLoaders, ...inlineLoadersBatch2, ...inlineLoadersBatch3, ...newInlineLoaders, ...codingLoaders, ...geometricLoaders, ...atelierLoaders, ...chromaticLoaders, ...typographyLoaders, ...kineticLoaders];
+export const inlineLoaders = [...baseInlineLoaders, ...rapidMorphLoaders, ...inlineLoadersBatch2, ...inlineLoadersBatch3, ...newInlineLoaders, ...codingLoaders, ...geometricLoaders, ...atelierLoaders, ...chromaticLoaders, ...typographyLoaders, ...kineticLoaders, ...sphereLoaders];

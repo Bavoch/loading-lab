@@ -24,7 +24,7 @@
 
 /* 建立索引 */
 .l-grid{display:grid;grid-template-columns:repeat(4,4px);gap:2px}
-.l-grid i{width:4px;height:4px;border-radius:1px;background:currentColor;opacity:.12;animation:s-cell 1.8s infinite;animation-delay:calc(var(--i)*.1s)}
+.l-grid i{width:4px;height:4px;background:currentColor;opacity:.12;animation:s-cell 1.8s infinite;animation-delay:calc(var(--i)*.1s)}
 @keyframes s-cell{0%,40%,100%{opacity:.12}15%{opacity:1;background:var(--primary)}}
 
 /* AI 创作 */

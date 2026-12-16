@@ -59,7 +59,7 @@ export const studies = [
   // 角点收进中环，边点越过中环；两个点组在不同半径上完成换轴。
   study('torsion', '方阵换轨', '归类信息', 2, (_, node) => {
     const dots = repeat(8, () => node('circle'));
-    const core = node('rect', { x: -2, y: -2, width: 4, height: 4, rx: 0.8 });
+    const core = node('rect', { x: -2, y: -2, width: 4, height: 4 });
     return (t) => {
       const a = 0.16 * t + 0.84 * ease(t);
       core.setAttribute('transform', `rotate(${-180 * a})`);
@@ -144,9 +144,8 @@ export const studies = [
       });
   }),
 
-  // 两组小方块沿不同轴线分合，短边始终保持同一圆角。
   study('elbows', '四方呼吸', '组合模块', 2.4, (_, node) => {
-    const tiles = repeat(4, () => node('rect', { rx: 1.25 }));
+    const tiles = repeat(4, () => node('rect', {}));
     return (t) =>
       tiles.forEach((tile, i) => {
         const x = i % 2 ? 1 : -1,

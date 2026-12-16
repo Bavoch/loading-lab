@@ -53,9 +53,8 @@
 @keyframes quad{0%,100%{opacity:.26}50%{opacity:1}}
 
 /* 点阵涟漪 */
-.ld-rip{display:grid;grid-template-columns:repeat(3,calc(1em * 6 / 24));gap:calc(1em * 2 / 24);padding:calc(1em / 24)}
-.ld-rip i{border-radius:50%;background:currentColor;opacity:.26;animation:rip 1.4s ease-in-out var(--d) infinite}
-/* 点径固定，只用明暗推波，避免涟漪里圆点胀缩 */
+.ld-rip{display:grid;grid-template-columns:repeat(3,1fr);gap:.125em;padding:.125em}
+.ld-rip i{background:currentColor;opacity:.26;animation:rip 1.4s ease-in-out var(--d) infinite}
 @keyframes rip{0%,55%,100%{opacity:.26}22%{opacity:1}}
 
 /* 月相：实心圆视觉偏重，适度内收做光学补偿 */
@@ -102,6 +101,7 @@
 /* 一套字身、笔宽与停顿。SVG 内的支点以 16 格计，不随预览字号漂移。 */
 .ld-study,.ld-phrase{--meter:var(--period,2s) cubic-bezier(.65,0,.35,1) infinite}
 .ld-study :is(path,rect,circle,ellipse,g){transform-box:view-box}
+.ld-study rect.ld-stroke{stroke-linejoin:miter}
 .ld-study .ld-stroke{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ld-study .ld-accent{color:var(--primary)}
 .ld-study .ld-faint{opacity:.19}
@@ -112,16 +112,15 @@
 @keyframes ld4-cut{0%,9%,96%,100%{clip-path:var(--closed-cut)}47%,59%{clip-path:var(--open-cut)}}
 @keyframes ld4-write{0%,8%,100%{stroke-dashoffset:var(--unwritten,100)}51%,64%{stroke-dashoffset:0}}
 
-/* 方圆呼吸：圆的外径略大，转圆时不会显得突然失重。 */
 .ld-soft-square i{position:absolute;inset:.20em;background:var(--primary);animation:ld4-soften var(--meter)}
-@keyframes ld4-soften{0%,10%,100%{border-radius:15%;transform:rotate(0)}49%,60%{border-radius:50%;transform:rotate(45deg) scale(1.1)}}
+@keyframes ld4-soften{0%,10%,100%{transform:rotate(0)}49%,60%{transform:rotate(45deg) scale(1.1)}}
 
 /* 星芒换轴：星心不转，两对星尖轮流占据长轴。 */
 .ld-axial-star{--period:2.25s}
 .ld-axial-star path{transform-origin:8px 8px;--rest:scale(.57,1);--open:scale(1,.57);animation:ld4-pose var(--meter)}
 
 /* 游心留白：移动的是穿透方印的字腔，不用背景色冒充白墨。 */
-.ld-wandering-counter i{position:absolute;inset:.17em;border-radius:.08em;background:currentColor;animation:ld4-cut var(--meter);
+.ld-wandering-counter i{position:absolute;inset:.17em;background:currentColor;animation:ld4-cut var(--meter);
   --closed-cut:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,17% 17%,17% 53%,53% 53%,53% 17%,17% 17%,0 0);
   --open-cut:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,47% 47%,47% 83%,83% 83%,83% 47%,47% 47%,0 0)}
 
@@ -248,7 +247,7 @@
 @keyframes ld4-ellipse{0%,8%,100%{rx:2.5px}49%,59%{rx:5.8px}}
 
 /* 斜隙换向：上下墨面的切口同时变坡，白隙保持一笔宽。 */
-.ld-shear-cut i{position:absolute;inset:.17em;border-radius:.08em;background:currentColor;animation:ld4-cut var(--meter)}
+.ld-shear-cut i{position:absolute;inset:.17em;background:currentColor;animation:ld4-cut var(--meter)}
 .ld-shear-cut i:first-child{--closed-cut:polygon(0 0,100% 0,100% 22%,0 61%);--open-cut:polygon(0 0,100% 0,100% 61%,0 22%)}
 .ld-shear-cut i+i{--closed-cut:polygon(0 79%,100% 40%,100% 100%,0 100%);--open-cut:polygon(0 40%,100% 79%,100% 100%,0 100%)}
 
@@ -648,3 +647,52 @@
 .ld-morph{shape-rendering:geometricPrecision}
 .ld-morph [data-frame]{display:none}
 .ld-morph [data-frame].is-on{display:inline}
+
+/* 点阵球面：固定点阵仅改变透明度，球面涟漪保留三维投影。 */
+.ld-sphere{fill:currentColor}
+
+/* 像素表情：外框完全静止，眼睛与嘴巴按 9×9 整数像素格做离散表情步进（微笑→眨眼→右看→左看→小口→眨右眼→微笑）。 */
+.ld-pixel-face{shape-rendering:crispEdges}
+.ld-pixel-face :is(rect,path){transform-box:view-box}
+.ld-pf-eye-l{transform-origin:10px 11px;animation:ld-pf-eye-l 3.2s steps(1,end) infinite}
+.ld-pf-eye-r{transform-origin:14px 11px;animation:ld-pf-eye-r 3.2s steps(1,end) infinite}
+.ld-pf-m-smile{animation:ld-pf-m-smile 3.2s steps(1,end) infinite}
+.ld-pf-m-flat{opacity:0;animation:ld-pf-m-flat 3.2s steps(1,end) infinite}
+.ld-pf-m-o{opacity:0;animation:ld-pf-m-o 3.2s steps(1,end) infinite}
+.ld-pf-m-wink{opacity:0;animation:ld-pf-m-wink 3.2s steps(1,end) infinite}
+@keyframes ld-pf-eye-l{
+  0%,100%{transform:none}
+  24%{transform:scaleY(.5)}
+  30%{transform:translateX(2px)}
+  46%{transform:translateX(-2px)}
+  62%{transform:none}
+}
+@keyframes ld-pf-eye-r{
+  0%,100%{transform:none}
+  24%{transform:scaleY(.5)}
+  30%{transform:translateX(2px)}
+  46%{transform:translateX(-2px)}
+  62%{transform:none}
+  76%{transform:scaleY(.5)}
+  88%{transform:none}
+}
+@keyframes ld-pf-m-smile{
+  0%,100%{opacity:1}
+  30%{opacity:0}
+  88%{opacity:1}
+}
+@keyframes ld-pf-m-flat{
+  0%,100%{opacity:0}
+  30%{opacity:1}
+  62%{opacity:0}
+}
+@keyframes ld-pf-m-o{
+  0%,100%{opacity:0}
+  62%{opacity:1}
+  76%{opacity:0}
+}
+@keyframes ld-pf-m-wink{
+  0%,100%{opacity:0}
+  76%{opacity:1}
+  88%{opacity:0}
+}

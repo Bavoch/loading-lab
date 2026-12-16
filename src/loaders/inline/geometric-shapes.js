@@ -32,7 +32,7 @@ export const geometricShapes = [
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 3; c++) {
         const rect = el('rect', {
-          x: -2, y: -2, width: 4, height: 4, rx: 1, fill: INK
+          x: -2, y: -2, width: 4, height: 4, fill: INK
         });
         svg.appendChild(rect);
         items.push({ el: rect, cx: coords[c], cy: coords[r], diag: r + c });
@@ -61,7 +61,7 @@ export const geometricShapes = [
     const ops = [1, 0.35, 1, 0.35];
     const rects = corners.map((c, i) => {
       const r = el('rect', {
-        x: c.x, y: c.y, width: 9, height: 9, rx: 2.2, fill: INK, opacity: ops[i]
+        x: c.x, y: c.y, width: 9, height: 9, fill: INK, opacity: ops[i]
       });
       svg.appendChild(r);
       return r;
@@ -104,15 +104,15 @@ export const geometricShapes = [
   // 004 · 3x3 Perimeter Chase
   (svg, updaters, el) => {
     
-    svg.appendChild(el('circle', { cx: 12, cy: 12, r: 2, fill: INK_14 }));
+    svg.appendChild(el('rect', { x: 10, y: 10, width: 4, height: 4, fill: INK_14 }));
     const ring = [
-      { x: 3, y: 3 }, { x: 12, y: 3 }, { x: 21, y: 3 },
-      { x: 21, y: 12 }, { x: 21, y: 21 }, { x: 12, y: 21 },
-      { x: 3, y: 21 }, { x: 3, y: 12 }
+      { x: 5, y: 5 }, { x: 12, y: 5 }, { x: 19, y: 5 },
+      { x: 19, y: 12 }, { x: 19, y: 19 }, { x: 12, y: 19 },
+      { x: 5, y: 19 }, { x: 5, y: 12 }
     ];
     const squares = ring.map((p) => {
       const r = el('rect', {
-        x: -2, y: -2, width: 4, height: 4, rx: 1, fill: INK
+        x: -2, y: -2, width: 4, height: 4, fill: INK
       });
       svg.appendChild(r);
       return { el: r, x: p.x, y: p.y };
@@ -139,7 +139,7 @@ export const geometricShapes = [
     ];
     const rects = centers.map((c) => {
       const r = el('rect', {
-        x: -4.5, y: -4.5, width: 9, height: 9, rx: 1, fill: INK
+        x: -4.5, y: -4.5, width: 9, height: 9, fill: INK
       });
       svg.appendChild(r);
       return { el: r, ...c };
@@ -148,9 +148,7 @@ export const geometricShapes = [
       const base = t * 2.8;
       for (const item of rects) {
         const w = (Math.sin(base - item.phase) + 1) * 0.5;
-        const rx = 0.8 + w * 3.7;
         const s = 0.86 + w * 0.16;
-        item.el.setAttribute('rx', rx.toFixed(2));
         item.el.setAttribute('transform', `translate(${item.x} ${item.y}) scale(${s.toFixed(3)})`);
         item.el.setAttribute('opacity', (0.45 + w * 0.55).toFixed(3));
       }
@@ -460,7 +458,7 @@ export const geometricShapes = [
     const rects = specs.map((sp) => {
       const p = 24 - sp.s / 2;
       const r = el('rect', {
-        x: p, y: p, width: sp.s, height: sp.s, rx: 2.2,
+        x: p, y: p, width: sp.s, height: sp.s,
         stroke: sp.stroke, 'stroke-width': 1.75
       });
       svg.appendChild(r);
@@ -478,11 +476,11 @@ export const geometricShapes = [
   (svg, updaters, el) => {
     
     const outer = el('rect', {
-      x: 13, y: 13, width: 22, height: 22, rx: 2.4,
+      x: 13, y: 13, width: 22, height: 22,
       stroke: INK, 'stroke-width': 1.85
     });
     const inner = el('rect', {
-      x: 17.5, y: 17.5, width: 13, height: 13, rx: 1.8,
+      x: 17.5, y: 17.5, width: 13, height: 13,
       fill: INK
     });
     svg.appendChild(outer);
@@ -550,7 +548,7 @@ export const geometricShapes = [
     ];
     quads.forEach((q) => {
       const r = el('rect', {
-        x: q.x, y: q.y, width: 10, height: 10, rx: 2,
+        x: q.x, y: q.y, width: 10, height: 10,
         fill: INK, class: 'ld-geo-l23-q'
       });
       r.style.transformOrigin = `${q.x + 5}px ${q.y + 5}px`;
@@ -617,10 +615,9 @@ export const geometricShapes = [
     });
           
   },
-  // 026 · 4-Dot Traveling Wave
+  // 026 · 3-Dot Traveling Wave
   (svg, updaters, el) => {
-    
-    const xs = [3, 9, 15, 21];
+    const xs = [4, 12, 20];
     const dots = xs.map((x) => {
       const c = el('circle', { cx: x, cy: 12, r: 2, fill: INK });
       svg.appendChild(c);
@@ -628,7 +625,7 @@ export const geometricShapes = [
     });
     updaters.push((t) => {
       const phase = t * 4.4;
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < dots.length; i++) {
         const s = Math.sin(phase - i * 0.8);
         dots[i].setAttribute('cy', (12 - s * 6).toFixed(2));
         dots[i].setAttribute('opacity', (0.35 + ((s + 1) * 0.5) * 0.65).toFixed(3));
@@ -677,7 +674,7 @@ export const geometricShapes = [
   (svg, updaters, el) => {
     
     const centerSq = el('rect', {
-      x: -2, y: -2, width: 4, height: 4, rx: 1, fill: INK
+      x: -2, y: -2, width: 4, height: 4, fill: INK
     });
     svg.appendChild(centerSq);
     const dirs = [
@@ -873,7 +870,7 @@ export const geometricShapes = [
     
     const squares = [0, 1, 2, 3, 4].map(() => {
       const r = el('rect', {
-        x: 24, y: 24, width: 0, height: 0, rx: 1.8,
+        x: 24, y: 24, width: 0, height: 0,
         stroke: INK, 'stroke-width': 1.6
       });
       svg.appendChild(r);
@@ -889,7 +886,6 @@ export const geometricShapes = [
         squares[i].setAttribute('y', pos.toFixed(2));
         squares[i].setAttribute('width', s.toFixed(2));
         squares[i].setAttribute('height', s.toFixed(2));
-        squares[i].setAttribute('rx', (0.6 + p * 2.6).toFixed(2));
         squares[i].setAttribute('opacity', op.toFixed(3));
       }
     });
@@ -1178,11 +1174,11 @@ export const geometricShapes = [
     ];
     
     svg.appendChild(el('rect', {
-      x: 20.5, y: 20.5, width: 7, height: 7, rx: 1.5, fill: INK, opacity: 0.22
+      x: 20.5, y: 20.5, width: 7, height: 7, fill: INK, opacity: 0.22
     }));
     const tiles = [];
     for (let i = 0; i < 7; i++) {
-      const r = el('rect', { width: 7, height: 7, rx: 1.5, fill: INK });
+      const r = el('rect', { width: 7, height: 7, fill: INK });
       svg.appendChild(r);
       tiles.push(r);
     }
@@ -1457,7 +1453,7 @@ export const geometricShapes = [
   (svg, updaters, el) => {
     
     const track = el('rect', {
-      x: 3, y: 3, width: 18, height: 18, rx: 3,
+      x: 3, y: 3, width: 18, height: 18,
       stroke: INK_14, 'stroke-width': 2
     });
     svg.appendChild(track);
@@ -1825,7 +1821,7 @@ export const geometricShapes = [
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 3; c++) {
         const sq = el('rect', {
-          x: -2, y: -2, width: 4, height: 4, rx: 1, fill: INK
+          x: -2, y: -2, width: 4, height: 4, fill: INK
         });
         svg.appendChild(sq);
         cells.push({ el: sq, x: coords[c], y: coords[r], idx: r + c });
@@ -1955,7 +1951,7 @@ export const geometricShapes = [
       ['00', '11', '11', '00'],
     ];
     const cells = Array.from({ length: 16 }, (_, i) => el('rect', {
-      x: 3 + i % 4 * 5, y: 3 + Math.floor(i / 4) * 5, width: 3, height: 3, rx: 0.7, fill: INK,
+      x: 3 + i % 4 * 5, y: 3 + Math.floor(i / 4) * 5, width: 3, height: 3, fill: INK,
     }));
     svg.append(...cells);
     let previous = -1;
@@ -1981,7 +1977,7 @@ export const geometricShapes = [
     const rects = specs.map((sp) => {
       const p = 24 - sp.s / 2;
       const r = el('rect', {
-        x: p, y: p, width: sp.s, height: sp.s, rx: 2.4,
+        x: p, y: p, width: sp.s, height: sp.s,
         stroke: INK, 'stroke-width': 1.55, opacity: sp.op
       });
       svg.appendChild(r);
@@ -2248,7 +2244,7 @@ export const geometricShapes = [
   (svg, updaters, el) => {
     
     const diamond = el('rect', {
-      x: 21.5, y: 21.5, width: 5, height: 5, rx: 0.9, fill: INK
+      x: 21.5, y: 21.5, width: 5, height: 5, fill: INK
     });
     svg.appendChild(diamond);
     const dirs = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
@@ -2587,7 +2583,7 @@ export const geometricShapes = [
     ];
     const rects = quads.map((q) => {
       const r = el('rect', {
-        x: q.x, y: q.y, width: 10, height: 10, rx: 1.6, fill: INK
+        x: q.x, y: q.y, width: 10, height: 10, fill: INK
       });
       svg.appendChild(r);
       return { el: r, ...q };
@@ -2818,7 +2814,7 @@ export const geometricShapes = [
   (svg, updaters, el) => {
     
     const squares = [0, 1, 2, 3, 4, 5, 6].map(() => {
-      const r = el('rect', { rx: 1.4, stroke: INK, 'stroke-width': 1.35 });
+      const r = el('rect', { stroke: INK, 'stroke-width': 1.35 });
       svg.appendChild(r);
       return r;
     });
@@ -2847,7 +2843,7 @@ export const geometricShapes = [
     for (let r = 0; r < 4; r++) {
       for (let c = 0; c < 4; c++) {
         if ((r + c) % 2 === 0) {
-          const sq = el('rect', { x: -2, y: -2, width: 4, height: 4, rx: 1, fill: INK });
+          const sq = el('rect', { x: -2, y: -2, width: 4, height: 4, fill: INK });
           svg.appendChild(sq);
           items.push({ el: sq, x: coords[c], y: coords[r], diag: r + c });
         }
@@ -3284,7 +3280,7 @@ export const geometricShapes = [
     
     const defs = el('defs');
     const clip = el('clipPath', { id: 'ld-geo-l123-clip' });
-    clip.appendChild(el('rect', { x: 2, y: 2, width: 20, height: 20, rx: 3 }));
+    clip.appendChild(el('rect', { x: 2, y: 2, width: 20, height: 20 }));
     defs.appendChild(clip);
     svg.appendChild(defs);
     const wrap = el('g', { 'clip-path': 'url(#ld-geo-l123-clip)' });
@@ -3403,7 +3399,7 @@ export const geometricShapes = [
   // 127 · Sliding Split-Frame Grid
   (svg, updaters, el) => {
     
-    svg.appendChild(el('rect', { x: 10, y: 10, width: 28, height: 28, rx: 3, stroke: INK, 'stroke-width': 1.65 }));
+    svg.appendChild(el('rect', { x: 10, y: 10, width: 28, height: 28, stroke: INK, 'stroke-width': 1.65 }));
     const vLine = el('line', { y1: 10, y2: 38, stroke: INK, 'stroke-width': 1.5 });
     const hLine = el('line', { x1: 10, x2: 38, stroke: INK, 'stroke-width': 1.5 });
     const dot = el('circle', { r: 2.1, fill: INK });

@@ -219,21 +219,184 @@ function buildPrismWeave(canvas) {
   };
 }
 
+// 固定正圆的亮边半径，内部色带和边缘色散共用同一相位。
+function buildDisc(canvas, renderer) {
+  const win = canvas.ownerDocument.defaultView;
+  let draw;
+  let time = .6;
+  const resize = () => {
+    const cssSize = canvas.getBoundingClientRect().width;
+    if (!cssSize) return;
+    const size = Math.min(144, Math.max(1, Math.round(cssSize * win.devicePixelRatio)));
+    canvas.width = canvas.height = size;
+    draw = renderer(canvas.getContext('2d'), size, cssSize);
+    draw(time);
+  };
+  const observer = new win.ResizeObserver(resize);
+  observer.observe(canvas);
+  win.addEventListener('resize', resize);
+  const update = next => {
+    time = next;
+    draw?.(time);
+  };
+  update.dispose = () => {
+    observer.disconnect();
+    win.removeEventListener('resize', resize);
+  };
+  return update;
+}
+
+// 每行依次控制青光中心、粉光中心、两条光带的倾斜和聚焦程度。
+const filmPoses = [
+  [-.52, -.16,  .38,  .46,  .68, -.22, .22],
+  [-.48,  .08,  .47,  .40,  .18, -.68, .40],
+  [-.06,  .37,  .40,  .14, -.78, -.84, .95],
+  [ .54,  .24,  .04, -.38, -.98,  .18, .65],
+  [ .56, -.12, -.28, -.46, -.24,  .84, .18],
+  [ .28, -.48, -.54, -.12,  .65,  .42, .35],
+  [-.15, -.43, -.34,  .34,  .92, -.44, .85],
+  [-.22,  .05,  .08,  .16, -.08, -.78, .96],
+  [ .16,  .44,  .42, -.34, -.86, -.24, .30],
+  [ .32,  .38,  .35, -.54, -.22,  .64, .15],
+  [ .02,  .02,  .02, -.26,  .87,  .92, .72],
+  [-.38, -.24,  .06,  .22,  .98,  .48, .64],
+];
+
+// 闭合三次 B 样条让位置、速度和加速度跨控制点及循环接缝保持连续。
+function filmPose(phase) {
+  const n = filmPoses.length;
+  const index = Math.floor(phase);
+  const u = phase - index;
+  const v = 1 - u;
+  const a = filmPoses[(index + n - 1) % n];
+  const b = filmPoses[index % n];
+  const c = filmPoses[(index + 1) % n];
+  const d = filmPoses[(index + 2) % n];
+  return b.map((value, i) => (v**3 * a[i] + (4 - 6*u*u + 3*u**3) * value
+    + (4 - 6*v*v + 3*v**3) * c[i] + u**3 * d[i]) / 6);
+}
+
+function discGeometry(size, cssSize) {
+  const grid = Math.max(1, Math.ceil(96 / Math.max(size, 12)));
+  const count = grid ** 2;
+  const coverage = new Float32Array(size * size);
+  const rim = new Float32Array(size * size);
+  const thickness = Math.max(.028, 1.22 / Math.max(14, cssSize));
+  // 圆形不变，预先积分每个像素的覆盖率和亮边权重，避免缩小时出现断边。
+  for (let i = 0; i < coverage.length * count; i++) {
+    const pixel = Math.floor(i / count);
+    const x = pixel % size + (i % grid + .5) / grid - size / 2;
+    const y = Math.floor(pixel / size) + (Math.floor(i % count / grid) + .5) / grid - size / 2;
+    const d = 10 / 12 - Math.hypot(x, y) * 2 / size;
+    const edge = Math.exp(-((d / thickness) ** 2));
+    coverage[pixel] += (d > 0 ? 1 : edge) / count;
+    rim[pixel] += edge / count;
+  }
+  return { coverage, rim };
+}
+
+function filmRenderer(ctx, size, cssSize) {
+  const image = ctx.createImageData(size, size);
+  const pixels = image.data;
+  const { coverage, rim } = discGeometry(size, cssSize);
+  const { sin, cos, exp } = Math;
+  return time => {
+    const phase = (time % 4.8) / 4.8 * filmPoses.length;
+    const [cx, cy, wx, wy] = filmPose(phase);
+    // 弯曲和收束稍晚于光心转向，保留光带尾部的惯性。
+    const [, , , , tilt, lean, focus] = filmPose(phase + filmPoses.length - .38);
+    const [tailX, tailY, trailX, trailY] = filmPose(phase + filmPoses.length - .85);
+    const curl = .28 * (tailY - cy) + .22 * lean;
+    const fold = .28 * (trailX - wx) - .22 * tilt;
+    for (let i = 0; i < coverage.length; i++) {
+      if (!coverage[i]) continue;
+      const x = (i % size + .5) * 2 / size - 1;
+      const y = (Math.floor(i / size) + .5) * 2 / size - 1;
+
+      // 两道弯曲的光带独立起伏，交汇处叠出接近白色的高光。
+      const dx = x - cx, dy = y - wy;
+      const u = y - cy - tilt * dx - curl * (1 - cos(4.2*dx));
+      const v = x - wx - lean * dy - fold * (1 - cos(4.2*dy));
+      const cool = exp(-((u / (.42 - .19*focus)) ** 2) - 2.1*dx*dx);
+      const warm = exp(-((v / (.23 + .18*focus)) ** 2) - 2.1*dy*dy);
+      const flare = .82 * (cool**7 + warm**7) + .24 * cool*warm;
+      const base = .5 + .5 * cos(3*x - 2*y + tilt + lean);
+      const red = .09 + .22*base + .9*warm + .64*flare;
+      const green = .06 + .78*cool + .12*warm + .52*flare;
+      const blue = .44 + .26*base + .64*cool + .32*warm + .38*flare;
+      const edge = rim[i] / coverage[i] * (.46 + .43 * (.5 + .5*sin(4*u + 3*v)));
+      const k = i * 4;
+      pixels[k] = 255 * (red + (1 - red)*edge);
+      pixels[k+1] = 255 * (green + (1 - green)*edge);
+      pixels[k+2] = 255 * (blue + (1 - blue)*edge);
+      pixels[k+3] = 255 * coverage[i];
+    }
+    ctx.putImageData(image, 0, 0);
+  };
+}
+
+// 珠光共用一个连续亮面，冷暖色只改变局部反射。
+function nacreRenderer(ctx, size, cssSize) {
+  const image = ctx.createImageData(size, size);
+  const pixels = image.data;
+  const { coverage, rim } = discGeometry(size, cssSize);
+  const { exp, cos, sin } = Math;
+  const bell = x => exp(-x*x);
+  return time => {
+    const t = TAU * (time % 4.4) / 4.4;
+    const phase = t - .19*sin(2*t);
+    const cx = .56*cos(phase) + .09*sin(2*phase);
+    const cy = -.37*sin(2*phase + .4) + .15*cos(phase);
+    const swell = .5 - .5*cos(phase - .65);
+    const bend = .34*sin(phase - .48);
+    const width = .61 + .38*swell;
+    const height = .55 + .23*swell;
+    for (let i = 0; i < coverage.length; i++) {
+      if (!coverage[i]) continue;
+      const x = ((i % size + .5) / size - .5) * 2.4;
+      const y = ((Math.floor(i / size) + .5) / size - .5) * 2.4;
+      const depth = 1 - Math.hypot(x, y);
+      const u = (x - cx) / width;
+      const v = (y - cy + bend*u + .19*u*u) / height;
+      const distance = u*u + v*v;
+      const body = exp(-distance * (.92 + .45*v*v));
+      const sheen = exp(-3.4*distance);
+      const warmth = .5 + .5*sin(2*u - v + phase);
+      const edge = rim[i] / coverage[i] * (.24 * (1 - body));
+      const halo = bell(depth/.21) * (.13 * (1 - body));
+      const k = i * 4;
+      pixels[k] = 255 * (.035 + body*(.66 + .46*warmth) + .34*sheen + .58*edge);
+      pixels[k+1] = 255 * (.042 + body*(.83 + .14*warmth) + .29*sheen + .78*edge + .28*halo);
+      pixels[k+2] = 255 * (.09 + body*(1.19 - .56*warmth) + .32*sheen + edge + halo);
+      pixels[k+3] = 255 * coverage[i];
+    }
+    ctx.putImageData(image, 0, 0);
+  };
+}
+
 const specs = [
+  ['film', '流光薄膜', '构思画面', filmRenderer, 24],
+  ['nacre', '珠光浮动', '生成画面', nacreRenderer, 24],
   ['aurora-ribbon', '极光丝环', '正在思考', buildAuroraRibbon],
   ['prism-weave', '棱镜涡带', '深度推理', buildPrismWeave],
 ];
 
-export const chromaticLoaders = specs.map(([id, name, text, build]) => ({
+export const chromaticLoaders = specs.map(([id, name, text, build, inlineSize]) => ({
   id: `chroma-${id}`,
   name,
   text,
   nativeGeometry: true,
-  html: `<span class="ld ld-chroma-hero" aria-hidden="true"><canvas data-chroma="${id}" width="${RES}" height="${RES}" style="width:${CSS_SIZE}px;height:${CSS_SIZE}px"></canvas></span>`,
+  html: inlineSize
+    ? `<canvas class="ld" data-chroma="${id}" aria-hidden="true" width="${inlineSize}" height="${inlineSize}"></canvas>`
+    : `<span class="ld ld-chroma-hero" aria-hidden="true"><canvas data-chroma="${id}" width="${RES}" height="${RES}" style="width:${CSS_SIZE}px;height:${CSS_SIZE}px"></canvas></span>`,
   init(root, { slow }) {
     const canvas = root.querySelector('[data-chroma]');
-    const update = build(canvas);
+    const update = inlineSize ? buildDisc(canvas, build) : build(canvas);
     update(0.6);
-    return clockFor(canvas.ownerDocument).add(canvas, update, slow);
+    const stop = clockFor(canvas.ownerDocument).add(canvas, update, slow);
+    return () => {
+      stop();
+      update.dispose?.();
+    };
   },
 }));

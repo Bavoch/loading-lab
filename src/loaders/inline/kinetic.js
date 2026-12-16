@@ -22,19 +22,18 @@ const specs = [
     ];
     const ghosts = cells.map(([x, y]) => {
       const r = el('rect', {
-        x, y, width: 7.2, height: 7.2, rx: 0.9,
+        x, y, width: 7.2, height: 7.2,
         fill: MID,
       });
       svg.appendChild(r);
       return r;
     });
-    // 翻折片路径内缩 0.6px 配合 1.2px 圆角描边：落位时与底格像素级重合，立起 90° 时自然形成纸边厚度
+    // 翻折片路径内缩 0.6px 配合 1.2px 直角描边：落位时与底格像素级重合，立起 90° 时自然形成纸边厚度
     const flap = el('path', {
       fill: INK,
       stroke: INK,
       'stroke-width': 1.2,
-      'stroke-linejoin': 'round',
-      'stroke-linecap': 'round',
+      'stroke-linejoin': 'miter',
     });
     svg.appendChild(flap);
 

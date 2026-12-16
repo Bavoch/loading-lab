@@ -1,10 +1,10 @@
 // 附件的 32 格坐标保留不变；适度加粗笔画，让缩到 1em 后仍能辨认。
 const inks = { main: 'currentColor', mid: 'var(--code-mid)', track: 'var(--code-track)' };
-const shape = (tag, cls, attrs, ink = 'main', solid = false) => `<${tag}${cls ? ` class="ld-code-${cls}"` : ''} ${attrs} ${solid ? 'fill' : 'stroke'}="${inks[ink]}"${solid ? '' : ' stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'}/>`;
+const shape = (tag, cls, attrs, ink = 'main', solid = false) => `<${tag}${cls ? ` class="ld-code-${cls}"` : ''} ${attrs} ${solid ? 'fill' : 'stroke'}="${inks[ink]}"${solid ? '' : ` stroke-width="2.4" stroke-linecap="round" stroke-linejoin="${tag === 'rect' ? 'miter' : 'round'}"`}/>`;
 const line = (cls, x1, y1, x2, y2, ink = 'main', extra = '') => shape('line', cls, `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}`, ink);
 const path = (cls, d, ink = 'main', extra = '') => shape('path', cls, `d="${d}" ${extra}`, ink);
 const circle = (cls, cx, cy, r, ink = 'main', solid = false, extra = '') => shape('circle', cls, `cx="${cx}" cy="${cy}" r="${r}" ${extra}`, ink, solid);
-const rect = (cls, x, y, width, height, rx, ink = 'main', solid = false) => shape('rect', cls, `x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}"`, ink, solid);
+const rect = (cls, x, y, width, height, ink = 'main', solid = false) => shape('rect', cls, `x="${x}" y="${y}" width="${width}" height="${height}"`, ink, solid);
 const group = (cls, body, extra = '') => `<g${cls ? ` class="ld-code-${cls}"` : ''} ${extra}>${body}</g>`;
 const delay = seconds => `style="animation-delay:${seconds}s"`;
 const loader = (id, name, text, body) => ({ id: `coding-${id}`, name, text,
@@ -43,7 +43,7 @@ export const codingLoaders = [
   loader('refactor-swap', '重构换序', '重构代码',
     [[10.5,25],[16,19],[21.5,22]].map(([y,x],i)=>line(`a07-${i+1}`,7,y,x,y)).join('')),
   loader('compile-lock', '编译合锁', '编译模块',
-    ['M7 11.5 V7 H11.5','M20.5 7 H25 V11.5','M25 20.5 V25 H20.5','M11.5 25 H7 V20.5'].map((d,i)=>path(`a08-${['tl','tr','br','bl'][i]}`,d)).join('')+rect('a08-core',14.25,14.25,3.5,3.5,.6,'main',true)),
+    ['M7 11.5 V7 H11.5','M20.5 7 H25 V11.5','M25 20.5 V25 H20.5','M11.5 25 H7 V20.5'].map((d,i)=>path(`a08-${['tl','tr','br','bl'][i]}`,d)).join('')+rect('a08-core',14.25,14.25,3.5,3.5,'main',true)),
   loader24('vector-matrix', '向量索引阵', '构建向量索引',
     [4,12,20].flatMap((y,r)=>[4,12,20].map((x,c)=>circle('a09-d',x,y,2,'main',true,delay((r+c)*.16)))).join('')),
   loader('caret-echo', '光标回声', '接续提示',
@@ -59,7 +59,7 @@ export const codingLoaders = [
   loader('autocomplete', '补全浮现', '补全代码',
     line('',6,16,11.5,16)+line('a15-ghost',12,16,26,16,'track')+line('a15-fill',12,16,26,16)),
   loader('sandbox-align', '沙箱对位', '准备沙箱',
-    rect('',6.5,6.5,19,19,2,'track')+rect('a16-in',11.5,11.5,9,9,1.2)),
+    rect('',6.5,6.5,19,19,'track')+rect('a16-in',11.5,11.5,9,9)),
   loader('lint-align', '代码齐行', '整理缩进',
     [[9.25,18],[13.75,15],[18.25,22],[22.75,17]].map(([y,x],i)=>line(`a17-${i+1}`,7,y,x,y)).join('')),
   loader('latent-morph', '潜形轮换', '推演结构',
@@ -69,7 +69,7 @@ export const codingLoaders = [
   loader('retrieval-pulse', '检索扩散', '检索知识库',
     circle('a20-wave',16,16,9.5,'mid')+circle('',16,16,1.3,'main',true)+circle('a20-p1',21.5,11.5,1.4,'main',true)+circle('a20-p2',10.5,21,1.4,'main',true)),
   loader('bit-shift', '位块轮移', '搬移数据',
-    rect('a21-1',7.5,7.5,7.5,7.5,1.2)+rect('a21-2',7.5,7.5,7.5,7.5,1.2,'mid')+rect('a21-3',7.5,7.5,7.5,7.5,1.2,'main',true)),
+    rect('a21-1',7.5,7.5,7.5,7.5)+rect('a21-2',7.5,7.5,7.5,7.5,'mid')+rect('a21-3',7.5,7.5,7.5,7.5,'main',true)),
   loader24('parallel-tracks', '并行游轨', '并行执行',
     [5,12,19].map(x=>line('',x,2,x,22,'track')).join('')+[5,12,19].map((x,i)=>line(`a22-${i+1}`,x,10,x,14)).join('')),
   loader('dependency-trace', '依赖巡迹', '解析依赖',
@@ -91,11 +91,11 @@ export const codingLoaders = [
   loader('call-stack', '调用栈递进', '执行调用栈',
     [0,-.8,-1.6].map(t=>path('a31-p','M16 12.5 L25 16 L16 19.5 L7 16 Z','main',delay(t))).join('')),
   loader('shard-unify', '分片归一', '汇集分片',
-    group('a32-wrap',[[10.5,10.5,'tl'],[16,10.5,'tr'],[16,16,'br'],[10.5,16,'bl']].map(([x,y,c])=>rect(`a32-${c}`,x,y,5.5,5.5,.8)).join(''))),
+    group('a32-wrap',[[10.5,10.5,'tl'],[16,10.5,'tr'],[16,16,'br'],[10.5,16,'bl']].map(([x,y,c])=>rect(`a32-${c}`,x,y,5.5,5.5)).join(''))),
   loader24('checksum', '校验成弧', '校验数据',
     circle('',12,12,10,'track')+circle('a33-arc',12,12,10)+circle('a33-dot',12,12,2,'main',true)),
   loader('plane-glide', '双面交叠', '对照版本',
-    rect('a34-a',10,10,12,12,1.6)+rect('a34-b',10,10,12,12,1.6)),
+    rect('a34-a',10,10,12,12)+rect('a34-b',10,10,12,12)),
   loader('bezier', '曲线插值', '插值计算',
     path('a35-w','M7 16 C11.5 9.5,20.5 22.5,25 16')+circle('',7,16,1.6,'main',true)+circle('',25,16,1.6,'main',true)),
   loader('aperture', '光圈合焦', '捕获画面',

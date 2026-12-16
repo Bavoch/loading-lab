@@ -5,7 +5,7 @@
 
 /* 四象分合 */
 .ld-split{animation:b2-split-r 2.2s cubic-bezier(.65,0,.35,1) infinite}
-.ld-split i{position:absolute;width:.32em;height:.32em;border-radius:.06em;background:currentColor;left:50%;top:50%;margin:-.16em;animation:b2-split-p 2.2s cubic-bezier(.65,0,.35,1) infinite}
+.ld-split i{position:absolute;width:.32em;height:.32em;background:currentColor;left:50%;top:50%;margin:-.16em;animation:b2-split-p 2.2s cubic-bezier(.65,0,.35,1) infinite}
 .ld-split i:nth-child(1){--tx:-.18em;--ty:-.18em;background:var(--primary)}
 .ld-split i:nth-child(2){--tx:.18em;--ty:-.18em}
 .ld-split i:nth-child(3){--tx:.18em;--ty:.18em}
@@ -64,7 +64,8 @@
 
 /* 3x3 通用基底 */
 .ld-m3{display:grid;grid-template-columns:repeat(3,calc(1em * 6 / 24));gap:calc(1em * 2 / 24);padding:calc(1em / 24)}
-.ld-m3 i{border-radius:.08em;background:currentColor;opacity:.15}
+.ld-snake,.ld-diag,.ld-corners{grid-template-columns:repeat(3,1fr);gap:.125em;padding:.125em}
+.ld-m3 i{background:currentColor;opacity:.15}
 
 /* 蛇形游走 */
 .ld-snake i{animation:b2-snk 1.8s linear infinite;animation-delay:calc(var(--o)*.2s)}
@@ -75,7 +76,6 @@
 @keyframes b2-diag{0%,55%,100%{opacity:.15;background:currentColor}20%{opacity:1;background:var(--primary)}}
 
 /* 四角呼应 */
-.ld-corners i{border-radius:50%}
 .ld-corners .c{animation:b2-cor-a 1.6s ease-in-out infinite}
 .ld-corners .m{animation:b2-cor-b 1.6s ease-in-out infinite}
 @keyframes b2-cor-a{0%,100%{opacity:1;background:var(--primary)}50%{opacity:.15;background:currentColor}}
@@ -89,7 +89,7 @@
 @keyframes b2-mc-b{0%,100%{opacity:.15}50%{opacity:.95}}
 
 /* 三格移位（华容道） */
-.ld-shuf i{position:absolute;left:.12em;top:.12em;width:.34em;height:.34em;border-radius:.08em;background:currentColor;animation:b2-shuf 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.ld-shuf i{position:absolute;left:.12em;top:.12em;width:.34em;height:.34em;background:currentColor;animation:b2-shuf 2.4s cubic-bezier(.65,0,.35,1) infinite}
 .ld-shuf i:nth-child(1){background:var(--primary)}
 .ld-shuf i:nth-child(2){animation-delay:-.8s}
 .ld-shuf i:nth-child(3){animation-delay:-1.6s}

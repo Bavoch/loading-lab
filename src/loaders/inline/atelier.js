@@ -323,7 +323,7 @@ const specs = [
   ['step-roll', '阶梯跃珠', '逐步推进', (svg, updaters, el) => {
     const defs = el('defs');
     const cp = el('clipPath', { id: 'step-clip' });
-    cp.appendChild(el('rect', { x: 2, y: 2, width: 20, height: 20, rx: 2 }));
+    cp.appendChild(el('rect', { x: 2, y: 2, width: 20, height: 20 }));
     defs.appendChild(cp);
     svg.appendChild(defs);
 
@@ -514,14 +514,14 @@ const specs = [
     });
   }],
 
-  // 85 · 嵌套方韵：内外两重圆角方框反相交替旋转 90° 并配合同步缩放呼吸，庄重极简
+  // 85 · 嵌套方韵：内外两重方框反相交替旋转 90° 并配合同步缩放呼吸，庄重极简
   ['nested-squares', '嵌套方韵', '收敛结构', (svg, updaters, el) => {
     const outer = el('rect', {
-      x: -7.6, y: -7.6, width: 15.2, height: 15.2, rx: 2.6,
+      x: -7.6, y: -7.6, width: 15.2, height: 15.2,
       stroke: MID, 'stroke-width': 1.9,
     });
     const inner = el('rect', {
-      x: -3.8, y: -3.8, width: 7.6, height: 7.6, rx: 1.5,
+      x: -3.8, y: -3.8, width: 7.6, height: 7.6,
       stroke: INK, 'stroke-width': 1.9,
     });
     svg.append(outer, inner);
@@ -758,9 +758,9 @@ const specs = [
     });
   }],
 
-  // 95 · 巡角双珠：圆角方框微轨上对角双珠齐步干脆滑向下一角点并短暂停驻
+  // 95 · 巡角双珠：方框微轨上对角双珠齐步干脆滑向下一角点并短暂停驻
   ['corner-orbit', '巡角双珠', '遍历边界', (svg, updaters, el) => {
-    svg.appendChild(el('rect', { x: 4.5, y: 4.5, width: 15, height: 15, rx: 2.5, stroke: TRACK, 'stroke-width': 1.7 }));
+    svg.appendChild(el('rect', { x: 4.5, y: 4.5, width: 15, height: 15, stroke: TRACK, 'stroke-width': 1.7 }));
     const d1 = el('circle', { r: 2.15, fill: INK });
     const d2 = el('circle', { r: 2.15, fill: INK, opacity: 0.55 });
     svg.append(d2, d1);
