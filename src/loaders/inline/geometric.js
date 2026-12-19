@@ -20,7 +20,7 @@ export function clockFor(doc) {
     for (const entry of entries.values()) {
       if (entry.visible && entry.update) {
         entry.time += dt / entry.slow;
-        entry.update(entry.time);
+        entry.update(entry.time, now);
       }
     }
     frame = win.requestAnimationFrame(tick);

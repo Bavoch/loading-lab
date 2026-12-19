@@ -22,43 +22,60 @@ body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5
 .vstack{display:flex;flex-direction:column;align-items:center}
 
 .page{
-  inline-size:min(1040px,calc(100% - 48px));
-  margin:40px auto;
+  display:grid;
+  block-size:100vh;
+  block-size:100dvh;
+  grid-template-rows:clamp(40px,7dvh,60px) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr);
 }
 .page-head{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  margin-block-end:24px;
+  gap:clamp(8px,1.5vw,22px);
+  padding-inline:clamp(10px,2vw,32px);
+  border-bottom:1px solid var(--border);
 }
 .page-head h1{display:flex;align-items:center;gap:10px;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:600;letter-spacing:-.05em;color:var(--primary)}
 .page-count{margin:0;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.8}
+#open-settings{
+  margin-inline-start:auto;display:flex;align-items:center;gap:6px;
+  color:inherit;background:none;border:1px solid var(--accent);border-radius:6px;
+  padding:6px 10px;font:inherit;font-size:12px;white-space:nowrap;cursor:pointer;
+}
+#open-settings:hover{background:var(--accent);color:var(--text-highlight)}
+@media(max-width:420px){
+  .page-head h1{font-size:14px;gap:5px}
+  .page-head img{width:18px;height:18px}
+  .page-count{font-size:11px}
+  #open-settings{padding:5px 6px}
+}
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(50%,200px),1fr));
-  border-inline-start:1px solid var(--border);
-  border-block-start:1px solid var(--border);
+  overflow:clip;
+  grid-template-columns:repeat(15,minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);
+  gap:1px;
+  background:var(--border);
 }
 .card{
   position:relative;
   display:grid;
   place-items:center;
   min-inline-size:0;
-  aspect-ratio:1;
+  min-block-size:0;
+  container-type:size;
   background:var(--card);
-  border-inline-end:1px solid var(--border);
-  border-block-end:1px solid var(--border);
 }
+.card-blank{pointer-events:none}
 .card-number{
   position:absolute;
-  inset-block-start:12px;
-  inset-inline-start:14px;
+  inset-block-start:clamp(2px,7cqh,12px);
+  inset-inline-start:clamp(3px,8cqw,14px);
   color:var(--foreground);
   opacity:.7;
-  font-size:11px;
+  font-size:clamp(8px,15cqmin,11px);
   line-height:1;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-variant-numeric:tabular-nums;
 }
 .card .sample{
   position:relative;
@@ -77,22 +94,26 @@ body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5
   inline-size:max-content;
   white-space:nowrap;
 }
-.card.is-text{
-  container-type:inline-size;
+@container (height < 55px){
+  .card .sample{margin-top:7px}
+  .card-number{top:2px;left:3px;font-size:8px}
 }
 .card.is-text .sample{
-  inline-size:calc(100% - 28px);
+  inline-size:100%;
   block-size:auto;
   min-block-size:var(--preview-size);
 }
 .card.is-text .loader-preview{
   max-inline-size:100%;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:13px;
+  font-size:min(13px,16cqw);
   font-weight:400;
   line-height:1.4;
   letter-spacing:.01em;
 }
+
+.card[data-loader=stream] .loader-preview{font-size:min(13px,14cqw)}
+.card[data-loader=commit] .mono{font-size:min(13px,10cqw)!important}
 
 /* 减少动态时保留完整中间帧，仅以整体明暗提示仍在进行。 */
 @keyframes rmFade{50%{opacity:.45}}

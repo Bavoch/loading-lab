@@ -121,12 +121,13 @@ function checkDisc(id, seconds, checkFill, checkFrame) {
     if (i === seconds * 30) assert.notDeepEqual(frame, start);
     checkFrame?.(frame, canvas.width);
   }
-  assert.deepEqual(frame, start);
+  if (id === 'chroma-film') assert.notDeepEqual(frame, start);
+  else assert.deepEqual(frame, start);
   cleanup();
   assert.ok(disconnected);
 }
 
-test('流光薄膜保留内部彩色填充和连续圆边', () => {
+test('流光薄膜保留彩色填充和连续圆边，4.8 秒后不回到起点', () => {
   checkDisc('chroma-film', 4.8, (frame, size) => {
     let colorful = 0, brightest = 0;
     for (let y = size / 4; y < size * .75; y++) {
