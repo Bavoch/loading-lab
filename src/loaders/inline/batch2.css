@@ -48,6 +48,7 @@
 /* B. 精密机械与计时 */
 
 /* 双针走时 */
+.ld-clock .trk{opacity:.42}
 .ld-clock .m{transform-origin:12px 12px;animation:b2-rot 1.6s linear infinite}
 .ld-clock .h{transform-origin:12px 12px;animation:b2-rot 6.4s linear infinite}
 @keyframes b2-rot{to{rotate:360deg}}

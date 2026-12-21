@@ -69,11 +69,15 @@ const hiddenAfterSort = new Set([
   'kinetic-elbows', 'kinetic-ruled', 'atelier-compass-field', 'geometric-066', 'kinetic-exchange',
   'atelier-page-turn', 'geometric-033',
   'geometric-008', 'geometric-022', 'atelier-ping-pong', 'geometric-015', 'geometric-065',
+  'geometric-130', 'chroma-nacre',
   'coding-vector-matrix', 'coding-matrix-sweep', 'geometric-017', 'kinetic-mitosis',
   'geometric-079', 'geometric-110', 'geometric-059', 'geometric-069', 'kinetic-facet',
   'geometric-086', 'geometric-107', 'geometric-129', 'index', 'sphere-poles',
   'atelier-hex-pulse', 'sphere-bands', 'sphere-helix',
   'kinetic-quill', 'geometric-123',
+  'sphere-pulse', 'opal', 'scan-weave', 'scan-hourglass',
+  'chroma-ember', 'glyph-cloud', 'chroma-tide',
+  'geometric-034', 'geometric-073',
 ]);
 
 const available = [
@@ -83,9 +87,14 @@ const available = [
 
 // 球面系列与新追加作品集中放在末尾，保留已有作品的编号。
 const isSphere = item => item.id.startsWith('sphere-');
-const isTrailing = item => item.id === 'pixel-face' || item.id === 'chroma-film' || item.id === 'chroma-nacre';
+const trailingIds = new Set([
+  'pixel-face', 'chroma-film', 'chroma-nacre', 'block-scan', 'chroma-glint', 'chroma-signal', 'opal',
+  'scan-weave', 'scan-diamond', 'scan-rain', 'scan-hourglass', 'chroma-ember', 'glyph-cloud', 'chroma-tide',
+  'prism-shear', 'axis-split', 'frame-breathe', 'tri-phase', 'cross-phase',
+]);
+const isTrailing = item => trailingIds.has(item.id);
 export const gallery = [
   ...spreadGalleryOrder(available.filter(item => !isSphere(item) && !isTrailing(item))),
   ...available.filter(isSphere),
-  ...available.filter(isTrailing),
+  ...Array.from(trailingIds, id => available.find(item => item.id === id)).filter(Boolean),
 ].filter(({ id }) => !hiddenAfterSort.has(id));

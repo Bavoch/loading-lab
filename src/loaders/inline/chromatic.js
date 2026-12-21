@@ -1,3 +1,7 @@
+import { discGeometry } from './disc-geometry.js';
+import { tideRenderer } from './tide.js';
+import { emberRenderer } from './ember.js';
+import { signalRenderer } from './signal.js';
 import { clockFor } from './geometric.js';
 
 // 光学丝带光环标杆（2 款，56×56 展示位，224×224 4× 超采样渲染）
@@ -220,11 +224,11 @@ function buildPrismWeave(canvas) {
 }
 
 // 固定正圆的亮边半径，内部色带和边缘色散共用同一相位。
-function buildDisc(canvas, renderer, settings, timeline) {
+function buildDisc(canvas, renderer) {
   const win = canvas.ownerDocument.defaultView;
   let draw;
-  let previous = .6;
-  const repaint = () => draw?.(timeline.time, settings);
+  let time = .6;
+  const repaint = () => draw?.(time);
   const resize = () => {
     const cssSize = canvas.getBoundingClientRect().width;
     if (!cssSize) return;
@@ -236,17 +240,10 @@ function buildDisc(canvas, renderer, settings, timeline) {
   const observer = new win.ResizeObserver(resize);
   observer.observe(canvas);
   win.addEventListener('resize', resize);
-  const update = (next, frame) => {
-    // 卡片和放大预览共享进度，同一帧只推进一次。减少动态时回到静态帧。
-    if (frame === undefined) timeline.time = .6;
-    else if (timeline.frame !== frame) {
-      timeline.time += (next - previous) * settings.speed;
-      timeline.frame = frame;
-    }
-    previous = next;
+  const update = next => {
+    time = next;
     repaint();
   };
-  update.repaint = repaint;
   update.dispose = () => {
     observer.disconnect();
     win.removeEventListener('resize', resize);
@@ -254,26 +251,7 @@ function buildDisc(canvas, renderer, settings, timeline) {
   return update;
 }
 
-function discGeometry(size, cssSize) {
-  const grid = Math.max(1, Math.ceil(96 / Math.max(size, 12)));
-  const count = grid ** 2;
-  const coverage = new Float32Array(size * size);
-  const rim = new Float32Array(size * size);
-  const thickness = Math.max(.028, 1.22 / Math.max(14, cssSize));
-  // 圆形不变，预先积分每个像素的覆盖率和亮边权重，避免缩小时出现断边。
-  for (let i = 0; i < coverage.length * count; i++) {
-    const pixel = Math.floor(i / count);
-    const x = pixel % size + (i % grid + .5) / grid - size / 2;
-    const y = Math.floor(pixel / size) + (Math.floor(i % count / grid) + .5) / grid - size / 2;
-    const d = 10 / 12 - Math.hypot(x, y) * 2 / size;
-    const edge = Math.exp(-((d / thickness) ** 2));
-    coverage[pixel] += (d > 0 ? 1 : edge) / count;
-    rim[pixel] += edge / count;
-  }
-  return { coverage, rim };
-}
-
-// 平滑插值相邻时间点，让展廊和预览在同一时刻得到相同的波形。
+// 平滑插值相邻时间点，让波形连续变化。
 function filmDrift(t, seed) {
   const sample = i => {
     const n = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453;
@@ -288,51 +266,57 @@ function filmDrift(t, seed) {
 function filmRenderer(ctx, size, cssSize) {
   const image = ctx.createImageData(size, size);
   const pixels = image.data;
-  const { coverage, rim } = discGeometry(size, cssSize);
   const { sin, cos, exp } = Math;
-  const columns = Array.from({ length: size }, () => ({}));
-  return (time, { travel, bend, spread, light, edgeStrength }) => {
-    const phase = 2.5*time + .91*filmDrift(.49*time, 1);
-    const echoPhase = 3.37*time + .95*filmDrift(.62*time, 2);
-    const pulse = filmDrift(.88*time, 3);
-    const amplitude = .17 + .055*filmDrift(.73*time, 4);
-    const frequency = 4 + .78*filmDrift(.41*time, 5);
-    const center = travel * (-amplitude*sin(phase) + .045*filmDrift(.55*time, 6));
-    // 主波横向推进，较浅的回波改变峰形。每列只计算一次带面。
-    for (let col = 0; col < size; col++) {
-      const x = (col + .5) * 2 / size - 1;
-      const wave = frequency*x - phase;
-      const echo = 6*x + echoPhase;
-      const band = columns[col];
-      band.ridge = center + bend * (amplitude*(sin(wave) + sin(phase))
-        + .05*(sin(echo) - sin(echoPhase))) / (1 + .55*x*x);
-      const width = spread * (.27 + .04*cos(wave - .7) + .02*pulse);
-      const balance = .18*sin(echo - .6);
-      band.coolWidth = width * (1 + balance);
-      band.warmWidth = width * (1 - balance);
-      // 中央始终相交，偏移随带宽缩小，避免窄光带分离。
-      band.offset = width * .62*Math.tanh(3*x*bend) * (.8 + .2*cos(wave));
-    }
-    for (let i = 0; i < coverage.length; i++) {
+  const { coverage, rim } = discGeometry(size, cssSize, { crisp: true });
+  const radius = size * 5 / 12;
+  const columns = [];
+  for (let col = 0; col < size; col++) {
+    const x = (col + .5 - size / 2) / radius;
+    const rows = [];
+    for (let row = 0; row < size; row++) {
+      const i = row * size + col;
       if (!coverage[i]) continue;
-      const x = (i % size + .5) * 2 / size - 1;
-      const y = (Math.floor(i / size) + .5) * 2 / size - 1;
+      const y = (row + .5 - size / 2) / radius;
+      pixels[4*i+3] = 255 * coverage[i];
+      rows.push({ k: 4*i, y, edge: rim[i] / coverage[i], angle: Math.atan2(y, x) });
+    }
+    if (rows.length) columns.push({ x, rows });
+  }
 
-      const { ridge, offset, coolWidth, warmWidth } = columns[i % size];
-      const u = y - ridge - offset, v = y - ridge + offset;
-      const cool = exp(-((u / coolWidth) ** 2) - 1.85*x*x);
-      const warm = exp(-((v / warmWidth) ** 2) - 1.85*x*x);
-      const flare = light * (.18*(cool**7 + warm**7) + (.82 + .12*pulse)*(cool*warm)**4);
-      const base = .5 + .5 * cos(3*x - 2*y + ridge);
-      const red = .09 + .22*base + .9*warm + .64*flare;
-      const green = .06 + .78*cool + .12*warm + .52*flare;
-      const blue = .44 + .26*base + .64*cool + .32*warm + .38*flare;
-      const edge = Math.min(1, edgeStrength * rim[i] / coverage[i] * (.46 + .43 * (.5 + .5*sin(4*u + 3*v))));
-      const k = i * 4;
-      pixels[k] = 255 * (red + (1 - red)*edge);
-      pixels[k+1] = 255 * (green + (1 - green)*edge);
-      pixels[k+2] = 255 * (blue + (1 - blue)*edge);
-      pixels[k+3] = 255 * coverage[i];
+  return elapsed => {
+    const time = .6 + (elapsed - .6) * .91;
+    const phase = 2.5*time + .91*filmDrift(.49*time, 1);
+    const reflection = 2.5*time + .22*sin(phase);
+    const focus = .32*sin(phase - 1.7);
+    for (const { x, rows } of columns) {
+      // 两层折射在端点汇合，亮部随波峰偏移，暗面留出玻璃的厚度。
+      const span = Math.max(0, 1 - x*x);
+      const ridge = .05 + span * (.035 - .078*sin(2.85*x - phase + 1.6));
+      const width = Math.max((.61 + .09*span) / radius, .047 + .039*span);
+      const intensity = exp(-3.4*(x - focus)**2);
+      // 靠近圆边时让彩光收成一条银线，接入边缘反射，避免端点变暗或叠白。
+      const join = (1 - span)**2;
+      for (const { k, y, edge, angle } of rows) {
+        const t = (y - ridge) / width;
+        // 折射色沿波面斜向分开，小尺寸下也能从左到右辨认青、金、粉、紫。
+        const beam = exp(-t*t);
+        const spectrum = x - .52*focus + .23*t;
+        const red = exp(-8*(spectrum - .14)**2);
+        const green = exp(-10*(spectrum + .15)**2);
+        const blue = 1 - .91*exp(-13*spectrum*spectrum);
+        const line = beam * span;
+        const glint = .38 * intensity * exp(-2*(t - .32)**2);
+        const thread = .55 * join * beam * (1 - edge);
+        const silver = Math.max(0, y)**2 * (.12 + .29*intensity) * (1 - edge);
+        const facing = cos(angle - reflection);
+        const white = (.5 + .5*facing)**6;
+        const ice = (.5 - .5*facing)**10;
+        const rim = thread + edge * (.32 + .88*white + .25*ice);
+        const base = silver + glint + rim;
+        pixels[k]   = 7 + 255*(base + line*(.19 + .94*red));
+        pixels[k+1] = 9 + 255*(base + line*(.34 + .86*green) + .14*edge*ice);
+        pixels[k+2] = 17 + 255*(base + line*(.43 + .78*blue) + .75*edge*ice);
+      }
     }
     ctx.putImageData(image, 0, 0);
   };
@@ -345,15 +329,15 @@ function nacreRenderer(ctx, size, cssSize) {
   const { coverage, rim } = discGeometry(size, cssSize);
   const { exp, cos, sin } = Math;
   const bell = x => exp(-x*x);
-  return (time, { travel, bend: curvature, spread, light, edgeStrength }) => {
+  return time => {
     const t = TAU * (time % 4.4) / 4.4;
     const phase = t - .19*sin(2*t);
-    const cx = travel * (.56*cos(phase) + .09*sin(2*phase));
-    const cy = travel * (-.37*sin(2*phase + .4) + .15*cos(phase));
+    const cx = .56*cos(phase) + .09*sin(2*phase);
+    const cy = -.37*sin(2*phase + .4) + .15*cos(phase);
     const swell = .5 - .5*cos(phase - .65);
-    const bend = curvature * .34*sin(phase - .48);
-    const width = spread * (.61 + .38*swell);
-    const height = spread * (.55 + .23*swell);
+    const bend = .34*sin(phase - .48);
+    const width = .61 + .38*swell;
+    const height = .55 + .23*swell;
     for (let i = 0; i < coverage.length; i++) {
       if (!coverage[i]) continue;
       const x = ((i % size + .5) / size - .5) * 2.4;
@@ -363,9 +347,9 @@ function nacreRenderer(ctx, size, cssSize) {
       const v = (y - cy + bend*u + .19*u*u) / height;
       const distance = u*u + v*v;
       const body = exp(-distance * (.92 + .45*v*v));
-      const sheen = light * exp(-3.4*distance);
+      const sheen = exp(-3.4*distance);
       const warmth = .5 + .5*sin(2*u - v + phase);
-      const edge = edgeStrength * rim[i] / coverage[i] * (.24 * (1 - body));
+      const edge = rim[i] / coverage[i] * (.24 * (1 - body));
       const halo = bell(depth/.21) * (.13 * (1 - body));
       const k = i * 4;
       pixels[k] = 255 * (.035 + body*(.66 + .46*warmth) + .34*sheen + .58*edge);
@@ -377,27 +361,160 @@ function nacreRenderer(ctx, size, cssSize) {
   };
 }
 
-export const discDefaults = Object.freeze({ speed: 1, travel: 1, bend: 1, spread: 1, light: 1, edgeStrength: 1 });
+// 浮光：用弯曲的反射坐标采样一条周期光带。掠射角的折返让边缘提前接到下一束光。
+function glintRenderer(ctx, size, cssSize) {
+  const image = ctx.createImageData(size, size);
+  const { data } = image;
+  const { coverage, rim } = discGeometry(size, cssSize);
+  const { sin, cos, exp, sqrt } = Math;
+  const surface = [];
+  for (let i = 0; i < coverage.length; i++) {
+    let x = ((i % size + .5) / size - .5) * 2.4;
+    let y = ((Math.floor(i / size) + .5) / size - .5) * 2.4;
+    const r = x*x + y*y;
+    const margin = 1.2 - Math.max(Math.abs(x), Math.abs(y));
+    if (r > 1) {
+      x /= sqrt(r);
+      y /= sqrt(r);
+    }
+    const z = sqrt(Math.max(0, 1 - r));
+    const bevel = exp(-Math.abs(1 - r) * 12);
+    const halo = exp(-Math.max(0, r - 1) * 7) * Math.min(1, margin*10);
+    surface.push({ i, x, y, z, bevel, halo, phase: 1.96*y + .67*x - .62*x*x + .85*(1-z) });
+  }
+  return time => {
+    const t = TAU * (time / 4.8 - .125);
+    const tilt = .94*sin(t + .3);
+    const roll = .78*cos(t - .6);
+    // 主光退到背面时，右上方仍能看见一片逐渐收窄的暖色反射。
+    const fade = exp(2.7*(cos(t - 2.34)-1));
+    const sweep = .78 + .41*sin(t - 2.36);
+    for (const { i, x, y, z, bevel, halo, phase } of surface) {
+      const reflection = fade * exp(-7*(y + sweep - .36*x + .32*z)**2 - 1.8*(x-.67)**2);
+      const u = phase + t + tilt*x + roll*x*y + .46*sin(t + 2*x)*z;
+      const wave = cos(u);
+      const heat = .5 - .5*sin(t + x + .16);
+      const focus = .65 + .35*cos(2*x - t + .8);
+      const core = exp(10*(wave-1)) * (.36 + focus);
+      const haze = exp(2.5*(wave - 1)) * focus;
+      const echo = exp(4*(cos(u + 2.3 - 1.8*z) - 1)) * (1-.8*z);
+      const blue = (1-heat) * (haze + echo + bevel * (.5 + .5*cos(t - 3*y)));
+      const gold = heat * (haze + echo*.55);
+      const edge = rim[i] * (.13 + .56*haze + .27*echo + .13*cos(t + 3*x - y));
+      const white = core * 203 + edge * 204 + reflection * 187;
+      const k = i*4;
+      data[k] = 8 + white + 71*haze + 170*gold + 19*blue + 88*reflection;
+      data[k+1] = 7 + white + 69*haze + 80*gold + 46*blue + 29*reflection;
+      data[k+2] = 17 + white + 104*haze + 12*gold + 137*blue + 24*reflection;
+      data[k+3] = 255 * Math.max(coverage[i], halo * (.27*core + .2*haze + .14*echo + .36*reflection));
+    }
+    ctx.putImageData(image, 0, 0);
+  };
+}
+
+// 欧泊流光：先积分固定晶面的反射和色散，再按入射角调整各面的光强。
+function opalRenderer(ctx, size, cssSize) {
+  const image = ctx.createImageData(size, size);
+  const { data } = image;
+  const { coverage, rim } = discGeometry(size, cssSize);
+  const { sin, cos, sqrt, exp } = Math;
+  const grid = Math.ceil(48 / size);
+  const detail = Math.min(1, Math.max(0, (cssSize - 16) / 56));
+  const base = new Float32Array(data.length);
+  // 每片晶体的中心、倾角、长短轴和朝向互相独立，避免高光沿圆周追逐。
+  const facets = [
+    [-.38, -.42, -.35, .62, .32, -.9, .42],
+    [.41, .26, -1.12, .67, .36, .84, -.55],
+    [.39, -.42, .98, .54, .26, .36, .92],
+    [-.31, .38, -.21, .58, .32, -.41, -.91],
+  ].map(([cx, cy, angle, width, height, nx, ny]) => {
+    const layer = new Float32Array(data.length);
+    const dx = cos(angle), dy = sin(angle);
+    function sample(k, x, y) {
+      const u = ((x-cx)*dx + (y-cy)*dy) / width;
+      const v = ((y-cy)*dx - (x-cx)*dy) / height + .43*u*u
+        + detail*(.19*sin(6*u + 2*y) + .07*sin(15*u - 4*x));
+      const spot = exp(-1.6*u*u - 1.3*v*v);
+      const fold = (v - .45 + .28*u*u) * (1.8 + 1.5*detail);
+      const fire = exp(-1.25*u*u);
+      const white = .72*spot + .48*fire*exp(-6*fold*fold)
+        + detail*.68*fire*exp(-19*(v + .6 - .23*sin(5*u))**2);
+      const split = .93 + .35*sin(3*u + angle);
+      layer[k] += white + fire*exp(-((fold - split)**2));
+      layer[k+1] += white + fire*exp(-((fold - .28*sin(4*u))**2));
+      layer[k+2] += white + fire*exp(-((fold + split)**2));
+    }
+    return { layer, nx, ny, sample };
+  });
+
+  for (let i = 0; i < coverage.length; i++) {
+    if (!coverage[i]) continue;
+    const k = 4*i;
+    for (let j = 0; j < grid*grid; j++) {
+      const x = (i % size + (j % grid + .5) / grid - size / 2) * 2.4 / size;
+      const y = (Math.floor(i / size) + (Math.floor(j / grid) + .5) / grid - size / 2) * 2.4 / size;
+      const z = sqrt(Math.max(0, 1 - x*x - y*y));
+      const pearl = .22 + .24*z - .1*y + .15*sin(4*x - 3*y + 1.4*z)
+        + detail*.11*cos(9*y + 4*sin(5*x + y) + 2*z);
+      const warmth = sin(3*x + 3*y);
+      base[k] += pearl + .11*warmth;
+      base[k+1] += pearl + .035;
+      base[k+2] += pearl + .1 - .14*warmth;
+      for (const facet of facets) facet.sample(k, x, y);
+    }
+    data[k+3] = 255*coverage[i];
+  }
+
+  const gain = 255 / (grid*grid);
+  return time => {
+    const t = TAU * (time % 2.4) / 2.4;
+    const tilt = .83*sin(t) + .17*sin(3*t + .6);
+    const roll = .8*cos(2*t - .65) + .2*cos(t);
+    const incidence = facets.map(({ nx, ny }) => nx*tilt + ny*roll);
+    const strongest = Math.max(...incidence);
+    const lights = facets.map(({ nx, ny }, index) => {
+      const focus = exp(-3.2*(strongest - incidence[index])**2);
+      const glint = .085 + focus*(.39 + .31*exp(-5*(incidence[index] - .85)**2));
+      const tint = .28*(ny*tilt - nx*roll);
+      return [glint*(1 + tint), glint, glint*(1 - tint)];
+    });
+    for (let i = 0; i < coverage.length; i++) {
+      if (!coverage[i]) continue;
+      const edge = rim[i] / coverage[i];
+      for (let c = 0; c < 3; c++) {
+        const k = 4*i + c;
+        let value = base[k];
+        for (let f = 0; f < facets.length; f++) value += facets[f].layer[k]*lights[f][c];
+        data[k] = gain*value*(1 - .42*edge) + (45 + 14*c)*edge;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+  };
+}
 
 const specs = [
+  ['tide', '潮汐', '正在思考', tideRenderer, 24],
+  ['ember', '流光透镜', '正在分析代码', emberRenderer, 24],
+  ['opal', '欧泊流光', '渲染画面', opalRenderer, 24, 'opal'],
+  ['signal', '银棱流光', '渲染画面', signalRenderer, 24],
+  ['glint', '浮光', '构思画面', glintRenderer, 24],
   ['film', '流光薄膜', '构思画面', filmRenderer, 24],
   ['nacre', '珠光浮动', '生成画面', nacreRenderer, 24],
   ['aurora-ribbon', '极光丝环', '正在思考', buildAuroraRibbon],
   ['prism-weave', '棱镜涡带', '深度推理', buildPrismWeave],
 ];
 
-export const chromaticLoaders = specs.map(([id, name, text, build, inlineSize]) => ({
-  id: `chroma-${id}`,
+export const chromaticLoaders = specs.map(([id, name, text, build, inlineSize, loaderId = `chroma-${id}`]) => ({
+  id: loaderId,
   name,
   text,
   nativeGeometry: true,
   html: inlineSize
     ? `<canvas class="ld" data-chroma="${id}" aria-hidden="true" width="${inlineSize}" height="${inlineSize}"></canvas>`
     : `<span class="ld ld-chroma-hero" aria-hidden="true"><canvas data-chroma="${id}" width="${RES}" height="${RES}" style="width:${CSS_SIZE}px;height:${CSS_SIZE}px"></canvas></span>`,
-  init(root, { slow, settings = discDefaults, timeline = { time: .6 }, onReady }) {
+  init(root, { slow }) {
     const canvas = root.querySelector('[data-chroma]');
-    const update = inlineSize ? buildDisc(canvas, build, settings, timeline) : build(canvas);
-    if (inlineSize) onReady?.(update.repaint);
+    const update = inlineSize ? buildDisc(canvas, build) : build(canvas);
     if (!inlineSize) update(0.6);
     const stop = clockFor(canvas.ownerDocument).add(canvas, update, slow);
     return () => {

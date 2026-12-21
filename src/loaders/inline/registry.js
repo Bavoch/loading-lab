@@ -243,8 +243,88 @@ const rapidMorphLoaders = [
     name: '像素表情',
     text: '构思创意',
     nativeGeometry: true,
-    html: '<svg class="ld ld-pixel-face" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 3h10v2H7zM5 5h2v2H5zM17 5h2v2h-2zM3 7h2v10H3zM19 7h2v10h-2zM5 17h2v2H5zM17 17h2v2h-2zM7 19h10v2H7z"/><rect class="ld-pf-eye-l" x="9" y="9" width="2" height="2"/><rect class="ld-pf-eye-r" x="13" y="9" width="2" height="2"/><path class="ld-pf-m-smile" d="M7 13h2v2H7zM9 15h6v2H9zM15 13h2v2h-2z"/><rect class="ld-pf-m-flat" x="9" y="15" width="6" height="2"/><rect class="ld-pf-m-o" x="11" y="13" width="2" height="2"/><path class="ld-pf-m-wink" d="M9 15h6v2H9zM15 13h2v2h-2z"/></svg>',
+    html: '<svg class="ld ld-pixel-face" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 3h10v2H7zM5 5h2v2H5zM17 5h2v2h-2zM3 7h2v10H3zM19 7h2v10h-2zM5 17h2v2H5zM17 17h2v2h-2zM7 19h10v2H7z"/><rect class="ld-pf-eye-l" x="9" y="9" width="2" height="2"/><rect class="ld-pf-eye-r" x="13" y="9" width="2" height="2"/><path class="ld-pf-m-smile" d="M7 13h2v2H7zM9 15h6v2H9zM15 13h2v2h-2z"/><rect class="ld-pf-m-flat" x="9" y="15" width="6" height="2"/><rect class="ld-pf-m-o" x="11" y="13" width="2" height="2"/></svg>',
   },
 ];
 
-export const inlineLoaders = [...baseInlineLoaders, ...rapidMorphLoaders, ...inlineLoadersBatch2, ...inlineLoadersBatch3, ...newInlineLoaders, ...codingLoaders, ...geometricLoaders, ...atelierLoaders, ...chromaticLoaders, ...typographyLoaders, ...kineticLoaders, ...sphereLoaders];
+// 相位决定读写顺序，位值决定扫描后保留的亮度。
+function pixelScan(id, name, text, rows, phase, duration = 1.6) {
+  const pixels = rows.flatMap((row, y) => [...row].map((bit, x) => {
+    return `<rect x="${1 + 6 * x}" y="${1 + 6 * y}" width="4" height="4" style="--offset:${phase(x, y)}deg;--bit:${bit}"/>`;
+  }));
+  return {
+    id, name, text, nativeGeometry: true,
+    html: `<svg class="ld ld-pixel-scan ld-${id}" style="--sweep:${duration}s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${pixels.join('')}</svg>`,
+  };
+}
+
+const blockScan = pixelScan('block-scan', '分区扫描', '索引文件',
+  ['1011', '0101', '1100', '0011'], x => x * 90);
+
+const scanVariants = [
+  pixelScan('scan-weave', '交错读写', '合并数据',
+    ['1101', '0101', '1010', '1011'], (x, y) => (y % 2 ? 3 - x : x) * 90, 1.48),
+  pixelScan('scan-diamond', '菱形扩散', '扩展关联',
+    ['0110', '1001', '1001', '0110'],
+    (x, y) => (Math.abs(x - 1.5) + Math.abs(y - 1.5) - 1) * 120, 1.32),
+  pixelScan('scan-rain', '像素落雨', '读取数据',
+    ['1011', '0110', '1100', '0011'],
+    (x, y) => [45, 0, 67.5, 22.5][x] + y * 90, 1.68),
+  pixelScan('scan-hourglass', '像素沙漏', '等待响应',
+    ['1111', '0110', '0110', '1111'],
+    (x, y) => y * 90 + (Math.abs(x - 1.5) - .5) * (y < 2 ? -18 : 18)),
+];
+
+const cloudGlyphs = Array.from({ length: 9 }, (_, i) => {
+  const x = i % 3;
+  const y = Math.floor(i / 3);
+  return `<path transform="translate(${4 + 8*x} ${4 + 8*y})" style="--offset:${90*x + 45*y}deg" d="M-3 0H3M0-3V3"/>`;
+});
+
+const glyphCloud = {
+  id: 'glyph-cloud',
+  name: '字符云',
+  text: '分析趋势',
+  nativeGeometry: true,
+  html: `<svg class="ld ld-glyph-cloud" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">${cloudGlyphs.join('')}</svg>`,
+};
+
+const abstractInlineLoaders = [
+  {
+    id: 'prism-shear',
+    name: '斜方折影',
+    text: '推演逻辑',
+    nativeGeometry: true,
+    html: '<svg class="ld ld-shear" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect class="ld-shear-b" x="5" y="5" width="14" height="14" rx="1.5"/><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>',
+  },
+  {
+    id: 'axis-split',
+    name: '双半错旋',
+    text: '拆解语境',
+    nativeGeometry: true,
+    html: '<svg class="ld ld-split-rot" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><g class="ld-sr-rig"><path class="ld-sr-top" d="M4.5 11a7.5 7.5 0 0 1 15 0Z"/><path class="ld-sr-bot" d="M19.5 13a7.5 7.5 0 0 1-15 0Z"/></g></svg>',
+  },
+  {
+    id: 'frame-breathe',
+    name: '方框嵌套',
+    text: '收敛焦点',
+    nativeGeometry: true,
+    html: '<svg class="ld ld-nest" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><rect class="ld-nest-b" x="5" y="5" width="14" height="14" rx="2"/></svg>',
+  },
+  {
+    id: 'tri-phase',
+    name: '三矩易位',
+    text: '编排序列',
+    nativeGeometry: true,
+    html: '<svg class="ld ld-tri-shift" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="9" y="4" width="6" height="6" rx="1"/><rect class="ld-ts-b" x="9" y="4" width="6" height="6" rx="1"/><rect class="ld-ts-c" x="9" y="4" width="6" height="6" rx="1"/></svg>',
+  },
+  {
+    id: 'cross-phase',
+    name: '十字错相',
+    text: '交叉验证',
+    nativeGeometry: true,
+    html: '<svg class="ld ld-cross-phase" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ld-cp-rig"><line class="ld-cp-h" x1="4" y1="12" x2="20" y2="12"/><line class="ld-cp-v" x1="12" y1="4" x2="12" y2="20"/></g></svg>',
+  },
+];
+
+export const inlineLoaders = [...baseInlineLoaders, ...rapidMorphLoaders, ...inlineLoadersBatch2, ...inlineLoadersBatch3, ...newInlineLoaders, ...codingLoaders, ...geometricLoaders, ...atelierLoaders, ...chromaticLoaders, ...typographyLoaders, ...kineticLoaders, ...sphereLoaders, blockScan, ...scanVariants, glyphCloud, ...abstractInlineLoaders];

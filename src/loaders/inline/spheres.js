@@ -2,7 +2,7 @@ const { sin, cos, PI } = Math;
 const tau = 2 * PI;
 
 // 纬度、经度以弧度计。先倾斜球轴再正投影，背面的点随深度退隐。
-function project(latitude, longitude, tilt, weight = 1, radius = 10.5) {
+function project(latitude, longitude, tilt, radius = 9.8) {
   const y = sin(latitude);
   const x = cos(latitude) * sin(longitude);
   const z = cos(latitude) * cos(longitude);
@@ -11,8 +11,8 @@ function project(latitude, longitude, tilt, weight = 1, radius = 10.5) {
   return {
     x: 12 + radius * x,
     y: 12 + radius * (y * cos(tilt) - z * sin(tilt)),
-    r: (.78 + .74 * front) * weight,
-    opacity: Math.min(1, Math.max(.09, .57 + depth * 1.28) * weight),
+    r: .78 + .74 * front,
+    opacity: Math.min(1, Math.max(.09, .57 + depth * 1.28)),
   };
 }
 
@@ -100,8 +100,8 @@ export const sphereLoaders = [
     dotField(rows([2, 4, 4, 2]), (x, y, phase) => {
       // 横纵两条双车道交替错向穿过，在中心 2×2 交汇。
       const t = phase / tau;
-      const h = Math.abs(y) === .5 ? comet(t, .25 + (y < 0 ? x : -x) * .085, .13, .18) : 0;
-      const v = Math.abs(x) === .5 ? comet(t, .75 + (x > 0 ? y : -y) * .085, .13, .18) : 0;
+      const h = Math.abs(y) === .5 ? comet(t, .25 + (y < 0 ? x : -x) * .06, .34, .44) : 0;
+      const v = Math.abs(x) === .5 ? comet(t, .75 + (x > 0 ? y : -y) * .06, .34, .44) : 0;
       return Math.max(h, v);
     })),
 
@@ -109,9 +109,13 @@ export const sphereLoaders = [
     dotField(rows([3, 4, 3], Math.sqrt(3) / 2), (x, y, phase) => wave(phase - 2.4 * y - .32 * x * x))),
 
   sphere('pulse', '球面涟漪', '提取特征', -32, 1500,
-    latitudes([4, 8, 10, 10, 8, 4], (lat, lon, row) => t => {
-      const crest = (.5 + .5 * cos(tau * (t - row / 7))) ** 3;
-      return project(lat, lon + PI * t, -.42, .68 + .68 * crest, 9.8 + .85 * crest);
+    latitudes([4, 8, 10, 10, 8, 4], (lat, lon, row) => {
+      const dot = project(lat, lon, -.42);
+      // 相邻两行同步，并把三组相位差压到很小，让圆点近乎同时亮起。
+      const band = Math.floor(row / 2);
+      const crest = t => .5 + .5 * cos(tau * (t - band / 12));
+      const light = t => Math.min(1, dot.opacity * (.28 + 1.45 * crest(t)));
+      return { base: { x: dot.x, y: dot.y, r: dot.r, opacity: light(0) }, opacity: light };
     })),
 
   sphere('helix', '细胞共鸣', '串联线索', 0, 2000,

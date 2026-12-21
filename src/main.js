@@ -6,7 +6,6 @@ import './loaders/inline/chromatic.css';
 import './loaders/inline/typography.css';
 import './loaders/scene/scene.css';
 import { gallery } from './gallery.js';
-import { isAdjustable, mountDiscPanel } from './disc-panel.js';
 import { alignPreviewPixels } from './preview-alignment.js';
 import { fitGridColumns } from './grid-columns.js';
 import { isTextLoader } from './gallery-order.js';
@@ -43,12 +42,11 @@ function renderGrid() {
     }
     gridEl.appendChild(card);
 
-    if (!isAdjustable(item) && typeof item.init === 'function') {
+    if (typeof item.init === 'function') {
       const cleanup = item.init(card, { slow });
       if (typeof cleanup === 'function') cleanups.push(cleanup);
     }
   });
-  cleanups.push(mountDiscPanel(gridEl, gallery, slow));
 }
 
 renderGrid();
