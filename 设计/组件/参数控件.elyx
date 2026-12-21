@@ -1,0 +1,131 @@
+import "设计/设计令牌/色彩.elyx" as colors
+
+export parameter = frame {
+  meta: {
+    code: "src/disc-panel.js#renderFields",
+    max: 2,
+    min: 0,
+    step: 0.01,
+    value: 1
+  },
+  left: 0px,
+  top: 0px,
+  width: 356px,
+  height: 32px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  children: [label, slider, numberInput, unit],
+
+  label = text {
+    fill: colors.theme.foreground,
+    contents: "边缘亮度",
+    font-size: 13,
+    font-family: "PingFang SC",
+    font-style: "Regular",
+    line-height: 1.5
+  }
+
+  slider = frame {
+    meta: {max: 2, min: 0, step: 0.01, type: "range", value: 1},
+    width: 209.5px,
+    height: 32px,
+    children: [track, progress],
+
+    track = shape {
+      left: 1px,
+      top: 12px,
+      width: 207px,
+      height: 8px,
+      fill: colors.range.track,
+      border: colors.range.outline,
+      type: .rect,
+      corner-radius: 4px
+    }
+
+    progress = frame {
+      left: 2px,
+      top: 13px,
+      width: 103px,
+      height: 6px,
+      fill: colors.theme.foreground,
+      corner-radius: 3px,
+      children: thumb,
+
+      thumb = shape {
+        top: -4.5px,
+        right: -7.5px,
+        width: 15px,
+        height: 15px,
+        fill: colors.theme.foreground,
+        type: .ellipse
+      }
+    }
+  }
+
+  numberInput = frame {
+    meta: {
+      inputmode: "decimal",
+      max: 2,
+      min: 0,
+      step: 0.01,
+      type: "number",
+      value: 1
+    },
+    width: 62.4px,
+    height: 28px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    fill: colors.theme.background,
+    border: colors.theme.accent,
+    corner-radius: 4px,
+    padding-right: 10px,
+    children: digits,
+
+    digits = text {
+      fill: colors.theme.foreground,
+      contents: "1.00",
+      font-size: 12,
+      font-family: "Menlo",
+      font-style: "Regular"
+    }
+  }
+
+  unit = text {
+    width: 8.1px,
+    fill: colors.theme.foreground,
+    contents: "×",
+    font-size: 13,
+    font-family: "PingFang SC",
+    line-height: 1.5,
+    align: .center
+  }
+}
+
+@variants(selected)
+export option = frame {
+  meta: {pressed: .false, role: "button"},
+  top: 88px,
+  width: 262px,
+  height: 35.5px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  border: colors.theme.accent,
+  corner-radius: 5px,
+  children: caption,
+
+  caption = text {
+    fill: colors.theme.foreground,
+    contents: "74  流光薄膜",
+    font-size: 13,
+    font-family: "PingFang SC",
+    line-height: 1.5
+  }
+}
+
+export selected = frame : option {
+  meta: {pressed: .true, role: "button"},
+  left: 332px,
+  top: 88px,
+  fill[0].color: colors.theme.accent,
+
+  caption {
+    fill[0].color: colors.theme.text-highlight
+  }
+}

@@ -1,0 +1,17 @@
+// src/styles/base.css · :root（深色）
+export theme = tokens {
+  background: rgb(4.3137%, 5.098%, 5.4902%),
+  card: background,
+  border: rgb(10.5882%, 11.7647%, 12.9412%),
+  foreground: rgb(68.2353%, 70.1961%, 72.1569%),
+  muted-foreground: rgb(33.3333%, 36.0784%, 39.2157%),
+  primary: foreground,
+  text-highlight: .white,
+  accent: rgb(14.5098%, 16.4706%, 18.8235%)
+}
+
+// Chromium 深色原生 range 控件
+export range = tokens {
+  track: rgb(23.1373%, 23.1373%, 23.1373%),
+  outline: rgb(52.1569%, 52.1569%, 52.1569%)
+}

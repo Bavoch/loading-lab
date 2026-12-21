@@ -1,0 +1,17 @@
+{
+  "baseAppearance": "dark",
+  "files": {
+    "tokenDirectoryPatterns": [
+      "设计/设计令牌"
+    ]
+  },
+  "assets": {
+    "include": [
+      "设计/素材",
+      "public"
+    ]
+  },
+  "git": {
+    "flow": "relaxed"
+  }
+}

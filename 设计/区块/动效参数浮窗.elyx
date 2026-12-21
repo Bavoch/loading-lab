@@ -1,0 +1,377 @@
+import "设计/设计令牌/色彩.elyx" as colors
+import "设计/组件/参数控件.elyx" as controls
+import "设计/素材/流光薄膜.png" as filmImage
+import "设计/素材/珠光浮动.png" as nacreImage
+
+@variants(nacre75)
+export film74 = frame {
+  meta: {
+    active: "chroma-film",
+    code: "src/disc-panel.js#mountDiscPanel",
+    modal: .false,
+    role: "dialog"
+  },
+  left: 0px,
+  top: 0px,
+  width: 560px,
+  layout: {stack: {direction: .column}},
+  fill: colors.theme.card,
+  border: colors.theme.muted-foreground,
+  shadow: {
+    drop-shadow: {
+      color: opacity(colors.theme.foreground, 14%),
+      offset: point(0px, 10px),
+      blur-radius: 32px
+    }
+  },
+  corner-radius: 10px,
+  overflow: .clip,
+  padding: 1px,
+  children: [windowHead, options, body],
+
+  windowHead = frame {
+    meta: {cursor: "grab", margin: 8, title: "按住拖动浮窗"},
+    width: 100%,
+    height: 47px,
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    border: {color: colors.theme.border, sides: .bottom},
+    padding: [9px, 10px, 10px, 14px],
+    children: [drag, reset, close],
+
+    drag = frame {
+      width: 430px,
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [grip, title],
+
+      grip = frame {
+        width: 12px,
+        height: 14px,
+        children: [dot1, dot2, dot3, dot4, dot5, dot6],
+
+        dot1 = shape {
+          left: 1.8px,
+          top: 1.8px,
+          width: 2.4px,
+          height: 2.4px,
+          fill: colors.theme.muted-foreground,
+          type: .ellipse
+        }
+
+        dot2 = shape {
+          left: 7.8px,
+          top: 1.8px,
+          width: 2.4px,
+          height: 2.4px,
+          fill: colors.theme.muted-foreground,
+          type: .ellipse
+        }
+
+        dot3 = shape {
+          left: 1.8px,
+          top: 5.8px,
+          width: 2.4px,
+          height: 2.4px,
+          fill: colors.theme.muted-foreground,
+          type: .ellipse
+        }
+
+        dot4 = shape {
+          left: 7.8px,
+          top: 5.8px,
+          width: 2.4px,
+          height: 2.4px,
+          fill: colors.theme.muted-foreground,
+          type: .ellipse
+        }
+
+        dot5 = shape {
+          left: 1.8px,
+          top: 9.8px,
+          width: 2.4px,
+          height: 2.4px,
+          fill: colors.theme.muted-foreground,
+          type: .ellipse
+        }
+
+        dot6 = shape {
+          left: 7.8px,
+          top: 9.8px,
+          width: 2.4px,
+          height: 2.4px,
+          fill: colors.theme.muted-foreground,
+          type: .ellipse
+        }
+      }
+
+      title = text {
+        fill: colors.theme.foreground,
+        contents: "动效参数",
+        font-size: 14,
+        font-family: "PingFang SC",
+        font-style: "Semibold",
+        line-height: 1.5
+      }
+    }
+
+    reset = frame {
+      meta: {action: "恢复当前款式的默认值", role: "button"},
+      layout: {stack: {align-items: .center}},
+      corner-radius: 5px,
+      padding: [5px, 8px],
+      children: label,
+
+      label = text {
+        fill: colors.theme.foreground,
+        contents: "恢复默认",
+        font-size: 12,
+        font-family: "PingFang SC",
+        line-height: 1.5
+      }
+    }
+
+    close = frame {
+      meta: {key: "Escape", label: "关闭动效参数", role: "button"},
+      width: 28px,
+      height: 28px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      corner-radius: 5px,
+      children: cross,
+
+      cross = text {
+        fill: colors.theme.foreground,
+        contents: "×",
+        font-size: 20,
+        font-family: "PingFang SC",
+        line-height: 1
+      }
+    }
+  }
+
+  options = frame {
+    meta: {label: "动效款式", role: "group"},
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    padding: [12px, 14px, 0px],
+    children: [film, nacre],
+
+    film = frame : controls.selected {}
+
+    nacre = frame : controls.option {
+      connections[0].target: nacre75,
+
+      caption {
+        contents: "75  珠光浮动"
+      }
+    }
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 22px}},
+    padding: [14px, 16px, 16px],
+    children: [preview, fields],
+
+    preview = frame {
+      width: 148px,
+      height: 212px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      border: colors.theme.accent,
+      children: [disc, scale],
+
+      disc = asset {
+        meta: {code: "src/loaders/inline/chromatic.js#filmRenderer", time: 0.6},
+        width: 72px,
+        height: 72px,
+        contents: filmImage
+      }
+
+      scale = text {
+        right: 10px,
+        bottom: 8px,
+        ignore-stack: .true,
+        fill: colors.theme.foreground,
+        contents: "3×",
+        font-size: 11,
+        font-family: "Menlo",
+        line-height: 1.5
+      }
+    }
+
+    fields = frame {
+      meta: {code: "src/disc-panel.js#fields"},
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [speed, travel, bend, spread, light, edgeStrength],
+
+      speed = frame : controls.parameter {
+        meta: {
+          code: "src/disc-panel.js#renderFields",
+          max: 3,
+          min: 0.1,
+          step: 0.01,
+          value: 1
+        },
+
+        slider {
+          meta: {max: 3, min: 0.1, step: 0.01, type: "range", value: 1},
+
+          progress {
+            width: 66px
+          }
+        }
+
+        numberInput {
+          meta: {
+            inputmode: "decimal",
+            max: 3,
+            min: 0.1,
+            step: 0.01,
+            type: "number",
+            value: 1
+          }
+        }
+
+        label {
+          contents: "播放速度"
+        }
+      }
+
+      travel = frame : controls.parameter {
+        meta: {
+          code: "src/disc-panel.js#renderFields",
+          max: 1.4,
+          min: 0,
+          step: 0.01,
+          value: 1
+        },
+
+        slider {
+          meta: {max: 1.4, min: 0, step: 0.01, type: "range", value: 1},
+
+          progress {
+            width: 144px
+          }
+        }
+
+        numberInput {
+          meta: {
+            inputmode: "decimal",
+            max: 1.4,
+            min: 0,
+            step: 0.01,
+            type: "number",
+            value: 1
+          }
+        }
+
+        label {
+          contents: "光带位移"
+        }
+      }
+
+      bend = frame : controls.parameter {
+        label {
+          contents: "光带弯曲"
+        }
+      }
+
+      spread = frame : controls.parameter {
+        meta: {
+          code: "src/disc-panel.js#renderFields",
+          max: 1.6,
+          min: 0.5,
+          step: 0.01,
+          value: 1
+        },
+
+        slider {
+          meta: {max: 1.6, min: 0.5, step: 0.01, type: "range", value: 1},
+
+          progress {
+            width: 94px
+          }
+        }
+
+        numberInput {
+          meta: {
+            inputmode: "decimal",
+            max: 1.6,
+            min: 0.5,
+            step: 0.01,
+            type: "number",
+            value: 1
+          }
+        }
+
+        label {
+          contents: "光带宽度"
+        }
+      }
+
+      light = frame : controls.parameter {
+        label {
+          contents: "交叠高光"
+        }
+      }
+
+      edgeStrength = frame : controls.parameter {}
+    }
+  }
+}
+
+export nacre75 = frame : film74 {
+  meta: {
+    active: "chroma-nacre",
+    code: "src/disc-panel.js#mountDiscPanel",
+    modal: .false,
+    role: "dialog"
+  },
+  left: 688px,
+  top: 0px,
+
+  body {
+    preview {
+      disc {
+        meta: {code: "src/loaders/inline/chromatic.js#nacreRenderer", time: 0.6},
+        contents: nacreImage
+      }
+    }
+
+    fields {
+      light {
+        label {
+          contents: "珠光强度"
+        }
+      }
+
+      spread {
+        label {
+          contents: "亮面大小"
+        }
+      }
+
+      bend {
+        label {
+          contents: "亮面倾斜"
+        }
+      }
+
+      travel {
+        label {
+          contents: "浮动幅度"
+        }
+      }
+    }
+  }
+
+  options {
+    @with-variant(controls.selected)
+    nacre {
+      left: .nil
+    }
+
+    @with-variant(controls.option)
+    film {
+      connections[0].target: film74
+    }
+  }
+}
