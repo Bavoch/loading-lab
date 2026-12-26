@@ -1,52 +1,47 @@
 # Loading Lab
 
-[English](README.en.md) · [静态全图](docs/gallery.png) · [动效设计准则](docs/design-guidelines.md)
+[English](README.en.md) · [使用示例](#使用示例) · [本地预览](#本地预览) · [静态全图](docs/gallery.png)
 
-为 AI 对话、代码编辑器和命令行工具设计的小型加载动效。把图标放在「正在思考」「检索文件」或「生成回复」旁边，让人看得出任务还在继续，也能专心读文字。
+为 AI 工具设计的 100 款极简加载动效。点击任意一组，按编号查看源码。
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/01-20.png">
-  <img src="docs/gallery/01-20.webp" width="100%" alt="加载动效 01–20">
-</picture>
+<a href="docs/loaders.md#01-20">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/01-20.png">
+    <img src="docs/gallery/01-20.webp" width="100%" alt="加载动效 01–20，查看本组源码">
+  </picture>
+</a>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/21-40.png">
-  <img src="docs/gallery/21-40.webp" width="100%" alt="加载动效 21–40">
-</picture>
+<a href="docs/loaders.md#21-40">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/21-40.png">
+    <img src="docs/gallery/21-40.webp" width="100%" alt="加载动效 21–40，查看本组源码">
+  </picture>
+</a>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/41-60.png">
-  <img src="docs/gallery/41-60.webp" width="100%" alt="加载动效 41–60">
-</picture>
+<a href="docs/loaders.md#41-60">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/41-60.png">
+    <img src="docs/gallery/41-60.webp" width="100%" alt="加载动效 41–60，查看本组源码">
+  </picture>
+</a>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/61-80.png">
-  <img src="docs/gallery/61-80.webp" width="100%" alt="加载动效 61–80">
-</picture>
+<a href="docs/loaders.md#61-80">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/61-80.png">
+    <img src="docs/gallery/61-80.webp" width="100%" alt="加载动效 61–80，查看本组源码">
+  </picture>
+</a>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/81-100.png">
-  <img src="docs/gallery/81-100.webp" width="100%" alt="加载动效 81–100">
-</picture>
+<a href="docs/loaders.md#81-100">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/81-100.png">
+    <img src="docs/gallery/81-100.webp" width="100%" alt="加载动效 81–100，查看本组源码">
+  </picture>
+</a>
 
-展廊精选 **100 款**，每格左上角是编号。源码中共有 **402 款**，其中 [394 款行内动效](src/loaders/inline/registry.js) 随文字使用，另有 [8 款场景动效](src/loaders/scene/registry.js) 用于流式输出、终端等待等场景。项目用原生 HTML、CSS 和 JavaScript 编写，图形由 CSS、SVG 或 Canvas 绘制。
+## 使用示例
 
-## 在本地预览展廊
-
-推荐使用 Node.js 22.12 或更高版本。克隆项目后启动 Vite，即可同时比较展廊里的 100 款动效。
-
-```bash
-git clone https://github.com/Bavoch/loading-lab.git
-cd loading-lab
-npm ci
-npm run dev
-```
-
-打开终端显示的地址，默认是 [localhost:5190](http://localhost:5190)。展廊为图形提供 24px 的展示位。选好后，建议再放到实际界面的 12–16px 文字旁看看。
-
-## 直接用一款
-
-下面是 **05 · 四角星** 的独立版本。复制到 HTML 即可运行，无需 JavaScript。图形跟随文字的字号和颜色，开启「减少动态效果」时保持静止。
+**05 · 四角星** 只用 SVG 和 CSS。将下面的代码复制到 HTML 页面，图标会随文字的字号和颜色变化。开启「减少动态效果」时，图标保持静止。
 
 ```html
 <style>
@@ -70,32 +65,12 @@ npm run dev
 </span>
 ```
 
-用可读的文字说明当前任务。任务结束或失败时，移除动效并更新状态文字。
-
-## 按编号找源码
-
-在展廊中用浏览器开发者工具选中格子，读取 `data-loader`。也可以在展廊页面的控制台中按编号查询，例如第 91 款。
-
-```js
-document.querySelectorAll('#grid [data-loader]')[91 - 1].dataset.loader
-// 'kinetic-gather'
-```
-
-编号由[展廊顺序](src/gallery.js)决定。复用时用 ID 查找，调整展廊顺序后仍能选中同一款。
-
-| 编号 | 动效 | ID | 实现 |
-| --- | --- | --- | --- |
-| 05 | 四角星 | `spark` | [SVG 结构](src/loaders/inline/registry.js) · [CSS 动画](src/loaders/inline/inline.css) |
-| 56 | 流式输出 | `stream` | [文字更新](src/loaders/scene/registry.js) · [光标](src/loaders/scene/scene.css) |
-| 76 | 旋瓣 | `kinetic-pinion` | [SVG 花瓣的展开与转动](src/loaders/inline/sequences.js) |
-| 85 | 斜笔接力 | `kinetic-slant` | [线段与圆点的交替](src/loaders/inline/traces.js) |
-| 91 | 归格 | `kinetic-gather` | [方格的合并与拆分](src/loaders/inline/folds.js) |
-| 99 | 琉璃 | `chroma-lozenge` | [Canvas 曲面折光](src/loaders/inline/optics.js) |
+任务完成或失败时，移除图标并更新状态文字。其他动效可在[源码索引](docs/loaders.md)中按编号查找。
 
 <details>
-<summary>在项目中挂载带有 JavaScript 动画的 91「归格」</summary>
+<summary>91 · 归格（JavaScript）</summary>
 
-在仓库根目录创建一个临时 HTML 文件，运行开发服务后打开对应路径。这个例子保留了状态文字，并在页面离开时释放动画。集成到组件时，在组件卸载或任务结束时调用 `dispose()`。
+将下面的代码保存为仓库根目录下的 `demo.html`。启动[本地预览](#本地预览)，在预览地址后加上 `/demo.html` 即可查看。
 
 ```html
 <span role="status" style="display:inline-flex;align-items:center;gap:.45em">
@@ -112,20 +87,34 @@ document.querySelectorAll('#grid [data-loader]')[91 - 1].dataset.loader
   svg.setAttribute('width', '1em')
   svg.setAttribute('height', '1em')
   const dispose = item.init(root, { slow: 1 })
-  window.addEventListener('pagehide', dispose, { once: true })
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) dispose()
+  })
 </script>
 ```
 
-这里只向 `innerHTML` 写入仓库自带的模板。来自用户或模型的文字请用 `textContent` 设置。更多挂载方式见 [src/main.js](src/main.js)，共享动画时钟见 [clockFor](src/loaders/inline/geometric.js)。
+任务结束或组件卸载时，调用 `dispose()` 停止动画。`innerHTML` 只用于可信模板，用户或模型生成的文本请用 `textContent`。
 
 </details>
 
+## 本地预览
+
+推荐使用 Node.js 22.12 或更高版本。
+
+```bash
+git clone https://github.com/Bavoch/loading-lab.git
+cd loading-lab
+npm ci
+npm run dev
+```
+
+打开终端显示的地址，默认是 [localhost:5190](http://localhost:5190)。为让同组动效一起循环，部分预览调整了节奏。本地展廊保留原速。
+
 ## 开发与贡献
 
-- `npm test` 检查展廊编号、布局、动画循环和资源清理。
-- `npm run build` 生成可静态托管的 `dist/` 目录。
-- 新增动效前请阅读[设计准则](docs/design-guidelines.md)。提交时附一段原速预览，展示动效在文字旁的实际大小，并检查循环接缝和减少动态效果设置。
-
-## 许可证
+- [展廊顺序](src/gallery.js)决定编号。代码中请使用稳定的 ID，例如 `kinetic-gather`。
+- 新增动效前请阅读[设计准则](docs/design-guidelines.md)。提交时附上动效在 12–16px 文字旁的原速预览。
+- `npm test` 检查动效、布局和文档。修改展廊或源码位置后，用 `node docs/source-index.js` 更新索引。
+- `npm run build` 将静态站点输出到 `dist/`。
 
 [MIT](LICENSE) © 2026 Bavoch
