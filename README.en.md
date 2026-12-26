@@ -1,10 +1,33 @@
 # Loading Lab
 
-[简体中文](README.md) · [Full gallery](docs/gallery.png) · [Design guidelines (Chinese)](docs/design-guidelines.md)
+[简体中文](README.md) · [Static overview](docs/gallery.png) · [Design guidelines (Chinese)](docs/design-guidelines.md)
 
 Small loading animations for AI chat, code editors, and terminals. Pair a mark with “Thinking”, “Searching files”, or “Generating a reply” to show that work is in progress without drawing attention away from the text.
 
-![Twelve loaders at their original speed, including a folding grid, a rotating cube, and light passing through glass](docs/preview.gif)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/01-20.png">
+  <img src="docs/gallery/01-20.webp" width="100%" alt="Loaders 01–20">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/21-40.png">
+  <img src="docs/gallery/21-40.webp" width="100%" alt="Loaders 21–40">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/41-60.png">
+  <img src="docs/gallery/41-60.webp" width="100%" alt="Loaders 41–60">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/61-80.png">
+  <img src="docs/gallery/61-80.webp" width="100%" alt="Loaders 61–80">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/81-100.png">
+  <img src="docs/gallery/81-100.webp" width="100%" alt="Loaders 81–100">
+</picture>
 
 The gallery shows **100 selected animations**. The source collection contains **402** entries in total, with [394 inline effects](src/loaders/inline/registry.js) and [8 scene effects](src/loaders/scene/registry.js) for tasks such as streaming a response or waiting for a command. The project uses plain HTML, CSS, and JavaScript, with graphics drawn in CSS, SVG, or Canvas.
 

@@ -1,10 +1,33 @@
 # Loading Lab
 
-[English](README.en.md) · [100 款展廊全图](docs/gallery.png) · [动效设计准则](docs/design-guidelines.md)
+[English](README.en.md) · [静态全图](docs/gallery.png) · [动效设计准则](docs/design-guidelines.md)
 
 为 AI 对话、代码编辑器和命令行工具设计的小型加载动效。把图标放在「正在思考」「检索文件」或「生成回复」旁边，让人看得出任务还在继续，也能专心读文字。
 
-![12 款加载动效原速循环，包含旋瓣、六点换阵、归格和琉璃](docs/preview.gif)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/01-20.png">
+  <img src="docs/gallery/01-20.webp" width="100%" alt="加载动效 01–20">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/21-40.png">
+  <img src="docs/gallery/21-40.webp" width="100%" alt="加载动效 21–40">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/41-60.png">
+  <img src="docs/gallery/41-60.webp" width="100%" alt="加载动效 41–60">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/61-80.png">
+  <img src="docs/gallery/61-80.webp" width="100%" alt="加载动效 61–80">
+</picture>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/81-100.png">
+  <img src="docs/gallery/81-100.webp" width="100%" alt="加载动效 81–100">
+</picture>
 
 展廊精选 **100 款**，每格左上角是编号。源码中共有 **402 款**，其中 [394 款行内动效](src/loaders/inline/registry.js) 随文字使用，另有 [8 款场景动效](src/loaders/scene/registry.js) 用于流式输出、终端等待等场景。项目用原生 HTML、CSS 和 JavaScript 编写，图形由 CSS、SVG 或 Canvas 绘制。
 
