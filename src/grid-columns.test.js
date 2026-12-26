@@ -7,8 +7,8 @@ test('按可用区域比例选列，格子宽高比接近 1', () => {
   for (let aspect = 0.35; aspect <= 4; aspect += 0.01) {
     const width = 1280;
     const height = width / aspect;
-    const cols = pickColumns(width, height, 75);
-    const rows = Math.ceil(75 / cols);
+    const cols = pickColumns(width, height, gallery.length);
+    const rows = Math.ceil(gallery.length / cols);
     const cellW = (width - (cols - 1)) / cols;
     const cellH = (height - (rows - 1)) / rows;
     const ratio = cellW / cellH;

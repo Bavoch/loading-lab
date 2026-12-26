@@ -1,48 +1,4 @@
-// 以画布中心为原点。每个构造只创建一次节点，之后只更新随相位改变的几何量。
-const tau = Math.PI * 2;
-const { sin, cos } = Math;
-const wave = (t) => 0.5 - 0.5 * cos(tau * t);
-const ease = (t) => t - sin(tau * t) / tau;
-const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
-const polar = (r, a) => [r * cos(a), r * sin(a)];
-
-function study(id, name, text, period, build) {
-  return [
-    id,
-    name,
-    text,
-    (svg, updates, el) => {
-      const group = el('g', { transform: 'translate(12 12)', fill: 'currentColor' });
-      svg.append(group);
-      function node(tag, attrs) {
-        const shape = el(tag, attrs);
-        group.append(shape);
-        return shape;
-      }
-      const path = (attrs) =>
-        node('path', {
-          fill: 'none',
-          stroke: 'currentColor',
-          'stroke-width': 2,
-          'stroke-linejoin': 'round',
-          'stroke-linecap': 'round',
-          ...attrs,
-        });
-      const draw = build(path, node);
-      updates.push((seconds) => draw((seconds / period) % 1));
-    },
-  ];
-}
-
-const mix = (a, b, u) => a + (b - a) * u;
-const phase = (t) => t - Math.floor(t);
-const sweep = (t) => ease(Math.min(1, Math.max(0, t)));
-
-// 圆头笔画用中心和半长定位，缩到零时自然过渡为同直径的点。
-function dash(mark, x, y, half, angle = 0) {
-  const [dx, dy] = polar(half, angle);
-  mark.setAttribute('d', `M${x - dx} ${y - dy}L${x + dx} ${y + dy}`);
-}
+import { tau, sin, cos, wave, ease, repeat, polar, study, mix, phase, sweep, dash } from './study-core.js';
 
 export const studies = [
   // 两端总宽恒定；长笔缩到一点的同时，对侧圆点接成长笔。

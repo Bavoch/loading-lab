@@ -13,7 +13,6 @@ import { isTextLoader } from './gallery-order.js';
 const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? 3 : 1;
 
 const gridEl = document.getElementById('grid');
-const summaryEl = document.getElementById('summary');
 
 let cleanups = [];
 
@@ -24,7 +23,6 @@ function clearTimers() {
 
 function renderGrid() {
   clearTimers();
-  summaryEl.textContent = `${gallery.length} 款动效`;
   gridEl.innerHTML = '';
 
   gallery.forEach((item, index) => {

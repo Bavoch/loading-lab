@@ -4,13 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Loading Lab</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 </head>
 <body>
   <main class="page" aria-labelledby="page-title">
     <header class="page-head">
-      <h1 id="page-title" lang="en"><img src="/favicon.svg" width="24" height="24" alt="">Loading Lab</h1>
-      <p id="summary" class="page-count"></p>
+      <h1 id="page-title" lang="en">
+        <picture class="hstack">
+          <!-- 分开缓存两种显示状态，避免浏览器复用同一 SVG 的动画帧。 -->
+          <source media="(prefers-reduced-motion: no-preference)" srcset="/favicon.svg?header#motion">
+          <img src="/favicon.svg?v=2" width="24" height="24" alt="">
+        </picture>
+        Loading Lab
+      </h1>
     </header>
     <div id="grid" class="grid"></div>
   </main>

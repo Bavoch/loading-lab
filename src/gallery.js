@@ -78,6 +78,8 @@ const hiddenAfterSort = new Set([
   'sphere-pulse', 'opal', 'scan-weave', 'scan-hourglass',
   'chroma-ember', 'glyph-cloud', 'chroma-tide',
   'geometric-034', 'geometric-073',
+  'dot-orbit', 'two-line-swap', 'corner-fill', 'tri-turn', 'bar-walk',
+  'prism-shear', 'axis-split', 'frame-breathe', 'tri-phase', 'cross-phase',
 ]);
 
 const available = [
@@ -91,6 +93,12 @@ const trailingIds = new Set([
   'pixel-face', 'chroma-film', 'chroma-nacre', 'block-scan', 'chroma-glint', 'chroma-signal', 'opal',
   'scan-weave', 'scan-diamond', 'scan-rain', 'scan-hourglass', 'chroma-ember', 'glyph-cloud', 'chroma-tide',
   'prism-shear', 'axis-split', 'frame-breathe', 'tri-phase', 'cross-phase',
+  'dot-orbit', 'two-line-swap', 'corner-fill', 'tri-turn', 'bar-walk',
+  'kinetic-pinion', 'kinetic-lattice', 'kinetic-precession', 'kinetic-ligature', 'kinetic-whorl',
+  'kinetic-weft', 'chroma-quartz', 'kinetic-folio', 'kinetic-systole', 'kinetic-slant',
+  'kinetic-mosaic', 'chroma-focus', 'kinetic-slide', 'chroma-boreal', 'kinetic-latitudes',
+  'kinetic-gather', 'kinetic-zonal', 'chroma-caustic', 'kinetic-monotype', 'chroma-grating',
+  'kinetic-meridians', 'kinetic-ranks', 'chroma-equinox', 'chroma-lozenge', 'kinetic-stellar',
 ]);
 const isTrailing = item => trailingIds.has(item.id);
 export const gallery = [

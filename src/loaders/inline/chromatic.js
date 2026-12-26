@@ -2,6 +2,10 @@ import { discGeometry } from './disc-geometry.js';
 import { tideRenderer } from './tide.js';
 import { emberRenderer } from './ember.js';
 import { signalRenderer } from './signal.js';
+import {
+  quartzRenderer, borealRenderer, causticRenderer,
+  equinoxRenderer, focusRenderer, gratingRenderer, lozengeRenderer,
+} from './optics.js';
 import { clockFor } from './geometric.js';
 
 // 光学丝带光环标杆（2 款，56×56 展示位，224×224 4× 超采样渲染）
@@ -223,7 +227,7 @@ function buildPrismWeave(canvas) {
   };
 }
 
-// 固定正圆的亮边半径，内部色带和边缘色散共用同一相位。
+// 材质随字号与像素密度重新取样，保持原有播放相位。
 function buildDisc(canvas, renderer) {
   const win = canvas.ownerDocument.defaultView;
   let draw;
@@ -493,6 +497,13 @@ function opalRenderer(ctx, size, cssSize) {
 }
 
 const specs = [
+  ['quartz', '晶棱', '分析结构', quartzRenderer, 24],
+  ['boreal', '极幕', '正在思考', borealRenderer, 24],
+  ['caustic', '聚光透镜', '检索上下文', causticRenderer, 24],
+  ['equinox', '明暗线', '生成图像', equinoxRenderer, 24],
+  ['focus', '光瞳', '查找引用', focusRenderer, 24],
+  ['grating', '光栅', '合并片段', gratingRenderer, 24],
+  ['lozenge', '琉璃', '拆分任务', lozengeRenderer, 24],
   ['tide', '潮汐', '正在思考', tideRenderer, 24],
   ['ember', '流光透镜', '正在分析代码', emberRenderer, 24],
   ['opal', '欧泊流光', '渲染画面', opalRenderer, 24, 'opal'],

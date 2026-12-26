@@ -289,7 +289,22 @@ const glyphCloud = {
   html: `<svg class="ld ld-glyph-cloud" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">${cloudGlyphs.join('')}</svg>`,
 };
 
+const study24 = (id, name, text, shapes) => ({
+  id, name, text, nativeGeometry: true,
+  html: `<svg class="ld ld-${id}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${shapes}</svg>`,
+});
+
 const abstractInlineLoaders = [
+  study24('dot-orbit', '圆点绕方', '整理上下文',
+    '<g fill="none" stroke="currentColor" stroke-width="2"><rect class="ld-sq-frame" x="5" y="5" width="14" height="14"/></g><circle class="ld-sq-dot" cx="12" cy="5" r="2"/>'),
+  study24('two-line-swap', '双线换位', '调整顺序',
+    '<g class="ld-two-lines" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16"/><path class="ld-tl-b" d="M4 15h16"/></g>'),
+  study24('corner-fill', '方角回填', '补全信息',
+    '<g class="ld-corner-fill"><rect x="4" y="4" width="7" height="7"/><rect class="ld-cf-b" x="13" y="13" width="7" height="7"/></g>'),
+  study24('tri-turn', '三角翻面', '切换视角',
+    '<g class="ld-tri-turn"><path d="M12 4 21 19H3Z"/><path class="ld-tt-b" d="M12 20 3 5h18Z"/></g>'),
+  study24('bar-walk', '三栏交替', '并行处理',
+    '<g class="ld-bars-walk"><rect x="4" y="14" width="4" height="6"/><rect x="10" y="10" width="4" height="10"/><rect x="16" y="6" width="4" height="14"/></g>'),
   {
     id: 'prism-shear',
     name: '斜方折影',

@@ -4,18 +4,31 @@ import { gallery } from './gallery.js';
 import { inlineLoaders } from './loaders/inline/registry.js';
 import { sphereLoaders } from './loaders/inline/spheres.js';
 
-test('展廊展示 80 款不同的动效，每款都有名称与可渲染内容', () => {
-  assert.equal(gallery.length, 80);
+test('展廊展示 100 款不同的动效，每款都有名称与可渲染内容', () => {
+  assert.equal(gallery.length, 100);
   assert.equal(new Set(gallery.map(item => item.id)).size, gallery.length);
+  assert.equal(new Set(inlineLoaders.map(item => item.id)).size, inlineLoaders.length);
   for (const item of gallery) {
     assert.ok(item.id && item.name.trim());
     assert.ok(item.html.trim() || item.text.trim(), item.id);
   }
-  assert.deepEqual(gallery.slice(-12).map(item => item.id), [
+  assert.deepEqual(gallery.slice(68, 80).map(item => item.id), [
     'pixel-face', 'chroma-film', 'block-scan', 'chroma-glint', 'chroma-signal',
     'scan-diamond', 'scan-rain',
-    'prism-shear', 'axis-split', 'frame-breathe', 'tri-phase', 'cross-phase',
+    'kinetic-pinion', 'kinetic-lattice', 'kinetic-precession', 'kinetic-ligature', 'kinetic-whorl',
   ]);
+  assert.deepEqual(gallery.slice(80).map(item => item.id), [
+    'kinetic-weft', 'chroma-quartz', 'kinetic-folio', 'kinetic-systole', 'kinetic-slant',
+    'kinetic-mosaic', 'chroma-focus', 'kinetic-slide', 'chroma-boreal', 'kinetic-latitudes',
+    'kinetic-gather', 'kinetic-zonal', 'chroma-caustic', 'kinetic-monotype', 'chroma-grating',
+    'kinetic-meridians', 'kinetic-ranks', 'chroma-equinox', 'chroma-lozenge', 'kinetic-stellar',
+  ]);
+  for (const item of gallery.slice(75)) {
+    assert.equal(item.kind, 'inline');
+    assert.match(item.text, /^(?:\p{Script=Han}{2,6}|[A-Za-z]+(?: [A-Za-z]+)*)$/u, item.id);
+    assert.match(item.html, /^<(svg|canvas) class="ld\b/, item.id);
+    assert.equal(item.nativeGeometry, true);
+  }
 });
 
 test('扫描系列共用完整的 4×4 正方形网格', () => {

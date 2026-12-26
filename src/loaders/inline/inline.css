@@ -797,3 +797,35 @@
   45%,55%{transform:scaleY(.85);opacity:.72}
   90%,100%{transform:scaleY(1);opacity:1}
 }
+
+/* 方底圆点：圆点沿正方形四边匀速绕行，走满一圈回起点；静帧停在右边中点。 */
+.ld-dot-orbit{overflow:visible}
+.ld-sq-dot{animation:ld-orbit 2.2s linear infinite}
+@keyframes ld-orbit{
+  0%{translate:0 0}
+  25%{translate:7px 7px}
+  50%{translate:0 14px}
+  75%{translate:-7px 7px}
+  100%{translate:0 0}
+}
+/* 双线换位：两划始终平行，相向移动互换位置，在两端各停一瞬。 */
+.ld-two-lines path{animation:ld-tl 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.ld-two-lines .ld-tl-b{opacity:.4;animation-name:ld-tl-b}
+@keyframes ld-tl{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(6px)}}
+@keyframes ld-tl-b{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(-6px)}}
+/* 方角回填：对角两格轮流亮起，实心与浅墨互换。 */
+.ld-cf-b{opacity:.4;animation:ld-cf 1.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes ld-cf{0%,45%{opacity:.4}50%,95%{opacity:1}100%{opacity:.4}}
+.ld-corner-fill rect:first-child{animation:ld-cf-a 1.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes ld-cf-a{0%,45%{opacity:1}50%,95%{opacity:.4}100%{opacity:1}}
+/* 三角翻面：两枚三角共用同一顶点，上下错相切换。 */
+.ld-tri-turn path{transform-box:view-box;transform-origin:12px 12px}
+.ld-tri-turn path:first-child{animation:ld-tt 2s cubic-bezier(.65,0,.35,1) infinite}
+.ld-tri-turn .ld-tt-b{opacity:.35;animation:ld-tt-b 2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes ld-tt{0%,35%{opacity:1;transform:scaleY(1)}50%,85%{opacity:.35;transform:scaleY(.55)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes ld-tt-b{0%,35%{opacity:.35;transform:scaleY(.55)}50%,85%{opacity:1;transform:scaleY(1)}100%{opacity:.35;transform:scaleY(.55)}}
+/* 三栏交替：三根栏从左到右依次长高，再依次落下。 */
+.ld-bars-walk rect{transform-box:view-box;transform-origin:bottom;animation:ld-bw 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.ld-bars-walk rect:nth-child(2){animation-delay:-.3s}
+.ld-bars-walk rect:nth-child(3){animation-delay:-.6s}
+@keyframes ld-bw{0%,100%{transform:scaleY(.4)}40%,60%{transform:scaleY(1)}}
