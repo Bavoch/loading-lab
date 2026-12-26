@@ -1,58 +1,16 @@
----
-schema: pandago-project-v2
-status: draft
-last_verified: 2026-12-14
-verification_scope: local-browser
----
-
 # Loading Lab
 
-## 产品概述
+[English](README.en.md) · [100 款展廊全图](docs/gallery.png) · [动效设计准则](docs/design-guidelines.md)
 
-面向 AI 相关工具的 Loading 动效实验场，素材共 367 款：359 款随文字使用，8 款用于独立场景。当前展廊以编号网格展示其中 75 款动效（包含图形与文字型作品），已从展廊移除的款式保留在素材中。
+为 AI 对话、代码编辑器和命令行工具设计的小型加载动效。把图标放在「正在思考」「检索文件」或「生成回复」旁边，让人看得出任务还在继续，也能专心读文字。
 
-- 类型: Web 应用
-- 技术栈: `Vite`, `HTML`, `CSS`, `JavaScript`
-- 目标人群: AI 产品设计工程师与独立开发者
+![12 款加载动效原速循环，包含旋瓣、六点换阵、归格和琉璃](docs/preview.gif)
 
-## 功能
+展廊精选 **100 款**，每格左上角是编号。源码中共有 **402 款**，其中 [394 款行内动效](src/loaders/inline/registry.js) 随文字使用，另有 [8 款场景动效](src/loaders/scene/registry.js) 用于流式输出、终端等待等场景。项目用原生 HTML、CSS 和 JavaScript 编写，图形由 CSS、SVG 或 Canvas 绘制。
 
-- 随文字使用的 359 款小尺寸动效（样式按 1em 编写）
-- 展示位统一按 24px 绘制，素材按展示尺寸直接绘制
-- 面向 AI 工具具体等待场景的 8 款场景化动效
-- 深色展廊，顶部展示标题和当前数量，每格左上角显示连续序号
-- 72「流光薄膜」的冷暖光带保持交叠，波峰从左向右流动，轻微回波改变起伏形状。外圈固定，波速、波幅和波峰间距持续平滑变化，没有固定循环周期。
-- 73「分区扫描」从左向右逐列写入，最右列仍亮时，最左列已开始下一轮。
-- 74「浮光」以 4.8 秒为周期，冷暖反射沿弧面展开，再收成边缘细光。
-- 75「银棱流光」的银白高光沿水平中轴从左向右滑过球面，在右侧沿弧面收拢。边缘随光照明暗变化。
-- 76–77 与 73 共用 4×4 正方形网格，24px 画布内每格边长 4px、间距 2px。每格只沿既定方向依次亮起，余亮与下一轮重叠。
-- 76「菱形扩散」从中心四格向外扩散，外圈渐暗时中心再次亮起。
-- 77「像素落雨」让四列像素错时向下流动。
-- 除光学材质系列外，展廊使用灰白主色，保留轨道、拖尾和呼吸效果的透明度层次
-- 线性轮廓以 24px 画布上的 2px 为基准，保留实心图形与虚线节奏
-- `prefers-reduced-motion` 降级支持
-- 按模块拆分的 CSS 与注册表结构，便于新增实验款式或抽离到其他产品
+## 在本地预览展廊
 
-## 卖点
-
-- 零框架依赖，打开 Vite 开发服务即可热更新预览
-- 动效与宿主主题解耦，仅依赖语义 CSS 变量，可直接迁移复用
-
-## 当前状态
-
-展廊网格铺满导航栏下方的可用空间，按可用区域比例动态选择列数，让每个格子尽量接近正方形，无需滚动浏览；当前保留 75 款动效，按展示顺序连续编号 01–75。已移除的素材保留在注册表中不参与展廊。方框描边的底轨和移动描边共用 4px 圆角，其他动效的小方块保持直角。现存图形直接在展示尺寸绘制，关键坐标优先取整数，轮廓线宽以 2px 为基准；展廊不再对素材进行缩放或线宽补偿。连续旋转、曲线与移动保留插值，视觉效果会随动画阶段变化。
-
-新增的 15 款随文字动效使用 SVG 与共享动画时钟，按形态混排进展廊。已在 1280px 和 320px 宽度下核对数量、连续编号和页面宽度。
-
-格子宽高比已按 0.35–4 的容器比例做过计算检查，最差偏差约 1.17 倍；实际界面观感尚未确认。
-
-## 设计准则
-
-新增或迭代动效前请先阅读 [docs/design-guidelines.md](docs/design-guidelines.md)（包含审美标准、避坑清单、尺寸/配色规范与 AI 创作自检表）。
-
-## 本地运行
-
-使用 Node.js 22.12 或更高版本。
+推荐使用 Node.js 22.12 或更高版本。克隆项目后启动 Vite，即可同时比较展廊里的 100 款动效。
 
 ```bash
 git clone https://github.com/Bavoch/loading-lab.git
@@ -61,13 +19,89 @@ npm ci
 npm run dev
 ```
 
-打开终端打印的地址，默认是 http://localhost:5190。运行 `npm test` 检查展廊条目，运行 `npm run build` 生成静态文件到 `dist/`。
+打开终端显示的地址，默认是 [localhost:5190](http://localhost:5190)。展廊为图形提供 24px 的展示位。选好后，建议再放到实际界面的 12–16px 文字旁看看。
 
-## 按编号查找源码
+## 直接用一款
 
-在浏览器开发者工具中选中动效卡片，读取 `data-loader` 属性，在 [src/loaders](src/loaders) 中搜索这个 ID。展示顺序由 [gallery.js](src/gallery.js) 和 [gallery-order.js](src/gallery-order.js) 决定，编号会随选款变化。
+下面是 **05 · 四角星** 的独立版本。复制到 HTML 即可运行，无需 JavaScript。图形跟随文字的字号和颜色，开启「减少动态效果」时保持静止。
 
-复用时一并引入对应样式和 [主题变量](src/styles/base.css)。带有 `init` 的动效需要在挂载后调用 `init(root, { slow })`，卸载时调用它返回的清理函数。可参考 [展廊实现](src/main.js)。
+```html
+<style>
+  .ll-status { display: inline-flex; align-items: center; gap: .45em; }
+  .ll-spark { width: 1em; height: 1em; flex: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ll-spark { animation: ll-spark 2s cubic-bezier(.65, 0, .35, 1) infinite; }
+  }
+  @keyframes ll-spark {
+    0%   { transform: rotate(0deg) scale(.55); }
+    50%  { transform: rotate(90deg) scale(1); }
+    100% { transform: rotate(180deg) scale(.55); }
+  }
+</style>
+
+<span class="ll-status" role="status">
+  <svg class="ll-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/>
+  </svg>
+  正在思考
+</span>
+```
+
+用可读的文字说明当前任务。任务结束或失败时，移除动效并更新状态文字。
+
+## 按编号找源码
+
+在展廊中用浏览器开发者工具选中格子，读取 `data-loader`。也可以在展廊页面的控制台中按编号查询，例如第 91 款。
+
+```js
+document.querySelectorAll('#grid [data-loader]')[91 - 1].dataset.loader
+// 'kinetic-gather'
+```
+
+编号由[展廊顺序](src/gallery.js)决定。复用时用 ID 查找，调整展廊顺序后仍能选中同一款。
+
+| 编号 | 动效 | ID | 实现 |
+| --- | --- | --- | --- |
+| 05 | 四角星 | `spark` | [SVG 结构](src/loaders/inline/registry.js) · [CSS 动画](src/loaders/inline/inline.css) |
+| 56 | 流式输出 | `stream` | [文字更新](src/loaders/scene/registry.js) · [光标](src/loaders/scene/scene.css) |
+| 76 | 旋瓣 | `kinetic-pinion` | [SVG 花瓣的展开与转动](src/loaders/inline/sequences.js) |
+| 85 | 斜笔接力 | `kinetic-slant` | [线段与圆点的交替](src/loaders/inline/traces.js) |
+| 91 | 归格 | `kinetic-gather` | [方格的合并与拆分](src/loaders/inline/folds.js) |
+| 99 | 琉璃 | `chroma-lozenge` | [Canvas 曲面折光](src/loaders/inline/optics.js) |
+
+<details>
+<summary>在项目中挂载带有 JavaScript 动画的 91「归格」</summary>
+
+在仓库根目录创建一个临时 HTML 文件，运行开发服务后打开对应路径。这个例子保留了状态文字，并在页面离开时释放动画。集成到组件时，在组件卸载或任务结束时调用 `dispose()`。
+
+```html
+<span role="status" style="display:inline-flex;align-items:center;gap:.45em">
+  <span id="motion" aria-hidden="true" style="display:flex"></span>
+  汇总线索
+</span>
+<script type="module">
+  import { kineticLoaders } from './src/loaders/inline/kinetic.js'
+
+  const root = document.querySelector('#motion')
+  const item = kineticLoaders.find(loader => loader.id === 'kinetic-gather')
+  root.innerHTML = item.html
+  const svg = root.querySelector('svg')
+  svg.setAttribute('width', '1em')
+  svg.setAttribute('height', '1em')
+  const dispose = item.init(root, { slow: 1 })
+  window.addEventListener('pagehide', dispose, { once: true })
+</script>
+```
+
+这里只向 `innerHTML` 写入仓库自带的模板。来自用户或模型的文字请用 `textContent` 设置。更多挂载方式见 [src/main.js](src/main.js)，共享动画时钟见 [clockFor](src/loaders/inline/geometric.js)。
+
+</details>
+
+## 开发与贡献
+
+- `npm test` 检查展廊编号、布局、动画循环和资源清理。
+- `npm run build` 生成可静态托管的 `dist/` 目录。
+- 新增动效前请阅读[设计准则](docs/design-guidelines.md)。提交时附一段原速预览，展示动效在文字旁的实际大小，并检查循环接缝和减少动态效果设置。
 
 ## 许可证
 
