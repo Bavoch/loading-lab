@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/icon-light.svg">
+  <img src="docs/icon-light.svg" width="44" height="44" alt="Loading Lab">
+</picture>
+
 # Loading Lab
 
 [简体中文](README.md)
