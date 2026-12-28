@@ -4,7 +4,7 @@ import { emberRenderer } from './ember.js';
 import { signalRenderer } from './signal.js';
 import {
   quartzRenderer, borealRenderer, causticRenderer,
-  equinoxRenderer, focusRenderer, gratingRenderer, lozengeRenderer,
+  equinoxRenderer, focusRenderer, rippleGlassRenderer, lozengeRenderer,
 } from './optics.js';
 import { clockFor } from './geometric.js';
 
@@ -502,7 +502,7 @@ const specs = [
   ['caustic', '聚光透镜', '检索上下文', causticRenderer, 24],
   ['equinox', '明暗线', '生成图像', equinoxRenderer, 24],
   ['focus', '光瞳', '查找引用', focusRenderer, 24],
-  ['grating', '光栅', '合并片段', gratingRenderer, 24],
+  ['ripple-glass', '水镜', '扩展搜索', rippleGlassRenderer, 24],
   ['lozenge', '琉璃', '拆分任务', lozengeRenderer, 24],
   ['tide', '潮汐', '正在思考', tideRenderer, 24],
   ['ember', '流光透镜', '正在分析代码', emberRenderer, 24],

@@ -45,31 +45,23 @@ export const sequences = [
     };
   }),
 
-  // 将三个正交面投影到同一平面。视线在体对角线附近画圆，三面始终可见。
-  study('precession', '转面', '构建项目', 2.4, (_, node) => {
-    const faces = repeat(3, () => node('path'));
-    const directions = repeat(3, (i) => polar(Math.sqrt(2 / 3), tau * (i / 3 - 0.25)));
+  // 两滴墨在中心合成一颗圆点，完全重合时换轴，再沿垂直方向分开。
+  study('confluence', '融墨', '深入分析', 2.4, (_, node) => {
+    const drops = repeat(2, () => node('circle'));
+    const neck = node('path');
     return (t) => {
-      const heading = tau * (t - 0.035) - 0.082 * sin(3 * tau * (t - 0.035));
-      const nx = cos(heading),
-        ny = sin(heading),
-        tilt = 0.295;
-      const axis = directions.map(([x, y]) => {
-        const d = x * nx + y * ny,
-          z = Math.sqrt(1 / 3);
-        const shift = d * (cos(tilt) - 1) + z * sin(tilt);
-        return [x + nx * shift, y + ny * shift, z * cos(tilt) - d * sin(tilt)];
-      });
-      faces.forEach((face, i) => {
-        const a = axis[i],
-          b = axis[(i + 1) % 3],
-          c = axis[(i + 2) % 3];
-        const vertex = (s, r) => [0, 1].map((k) => 7.05 * a[k] + 5.92 * (s * b[k] + r * c[k]));
-        face.setAttribute('d', `M${vertex(1, 1)}L${vertex(1, -1)} ${vertex(-1, -1)} ${vertex(-1, 1)}Z`);
-        face.setAttribute(
-          'opacity',
-          0.34 + 0.65 * (0.5 + 0.5 * cos(heading - tau * (i / 3 - 0.25) + Math.PI - 0.68)),
-        );
+      const spread = wave(2 * t);
+      const x = 7 * spread;
+      const r = 3.7 + 1.5 * (1 - sweep(x / 4));
+      const h = r * (1 - sweep((x - 1) / 4.6));
+      const bend = h * h / r;
+      const axis = t < 0.5 ? 'rotate(-35)' : 'rotate(55)';
+      neck.setAttribute('transform', axis);
+      neck.setAttribute('d', `M${-x} ${-h}Q0 ${-bend} ${x} ${-h}V${h}Q0 ${bend} ${-x} ${h}Z`);
+      drops.forEach((drop, i) => {
+        drop.setAttribute('transform', axis);
+        drop.setAttribute('cx', i ? x : -x);
+        drop.setAttribute('r', r);
       });
     };
   }),
@@ -214,26 +206,23 @@ export const sequences = [
     };
   }),
 
-  // 前半球投影到三个纬圈，点在侧缘变窄，隐入背面的点由相邻经度补上。
-  study('latitudes', '纬线流转', '关联资料', 2.4, (_, node) => {
-    const rows = [-1, 0, 1]
-      .map((row) => {
-        const count = row ? 4 : 6;
-        return repeat(count, (i) => ({ dot: node('circle'), row, count, i }));
-      })
-      .flat();
+  // 中行领先半格，亮区沿错列网格形成向右推进的折线。
+  study('stagger', '错列寻迹', '检索资料', 1.6, (_, node) => {
+    const dots = [3, 4, 3].flatMap((count, row) =>
+      repeat(count, (i) => {
+        const x = (i - (count - 1) / 2) * 6;
+        return {
+          dot: node('circle', { cx: x, cy: (row - 1) * 5.5 }),
+          delay: (x + 9 + (row === 1 ? 0 : 3)) / 24,
+        };
+      }),
+    );
     return (t) => {
-      const turn = 0.84 * t + 0.16 * ease(t);
-      for (const { dot, row, count, i } of rows) {
-        const a = Math.PI * (phase((i + turn * 2) / count + row * 0.067) - 0.5);
-        const front = cos(a);
-        const x = (row ? 6.6 : 9.4) * sin(a);
-        const y = row * 6.6 + front * (row ? 1.2 : 1.65) - 0.65;
-        dot.setAttribute('cx', x);
-        dot.setAttribute('cy', y);
-        dot.setAttribute('r', 1.18 + 0.6 * front);
-        dot.setAttribute('opacity', Math.min(1, front * 1.4));
-      }
+      dots.forEach(({ dot, delay }) => {
+        const weight = wave(t - delay + 0.5) ** 3;
+        dot.setAttribute('r', 1.45 + 0.95 * weight);
+        dot.setAttribute('opacity', 0.26 + 0.74 * weight);
+      });
     };
   }),
 

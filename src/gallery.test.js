@@ -15,12 +15,12 @@ test('展廊展示 100 款不同的动效，每款都有名称与可渲染内容
   assert.deepEqual(gallery.slice(68, 80).map(item => item.id), [
     'pixel-face', 'chroma-film', 'block-scan', 'chroma-glint', 'chroma-signal',
     'scan-diamond', 'scan-rain',
-    'kinetic-pinion', 'kinetic-lattice', 'kinetic-precession', 'kinetic-ligature', 'kinetic-whorl',
+    'kinetic-pinion', 'kinetic-lattice', 'kinetic-confluence', 'kinetic-ligature', 'kinetic-whorl',
   ]);
   assert.deepEqual(gallery.slice(80).map(item => item.id), [
-    'kinetic-weft', 'chroma-quartz', 'kinetic-folio', 'kinetic-systole', 'kinetic-slant',
-    'kinetic-mosaic', 'chroma-focus', 'kinetic-slide', 'chroma-boreal', 'kinetic-latitudes',
-    'kinetic-gather', 'kinetic-zonal', 'chroma-caustic', 'kinetic-monotype', 'chroma-grating',
+    'kinetic-weft', 'chroma-quartz', 'kinetic-folio', 'kinetic-systole', 'kinetic-trine',
+    'kinetic-mosaic', 'chroma-focus', 'kinetic-slide', 'chroma-boreal', 'kinetic-stagger',
+    'kinetic-seam', 'kinetic-zonal', 'chroma-caustic', 'kinetic-monotype', 'chroma-ripple-glass',
     'kinetic-meridians', 'kinetic-ranks', 'chroma-equinox', 'chroma-lozenge', 'kinetic-stellar',
   ]);
   for (const item of gallery.slice(75)) {

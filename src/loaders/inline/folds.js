@@ -28,29 +28,20 @@ export const folds = [
     };
   }),
 
-  // 每组像素共用一条路径，合拢成方块时不会在接缝处露出底色。
-  study('gather', '归格', '汇总线索', 2.4, (_, node) => {
-    const blocks = repeat(4, (i) => {
-      const col = i % 2,
-        row = Math.floor(i / 2);
-      const transform = `translate(${12 * col - 6} ${12 * row - 6})`;
-      return { mark: node('path', { transform }), diagonal: col + row };
-    });
-    // 横纵间距相差四分之一周期，合拢时先形成横条，展开时先形成竖条。
-    const halfGap = (p) => 1 - sweep(p / 0.16) + sweep((p - 0.5) / 0.16);
+  // 两侧共用一条波形，留白宽度恒定，外弧固定在同一圆周上。
+  study('seam', '流隙', '融合内容', 2.4, (_, node) => {
+    const halves = repeat(2, () => node('path'));
     return (t) => {
-      for (const { mark, diagonal } of blocks) {
-        const p = phase(t - diagonal * 0.045);
-        const dx = halfGap(p),
-          dy = halfGap(phase(p - 0.25));
-        const x = -4 - dx,
-          y = -4 - dy;
-        mark.setAttribute(
-          'd',
-          `M${x} ${y}h4v4h-4ZM${dx} ${y}h4v4h-4ZM${x} ${dy}h4v4h-4ZM${dx} ${dy}h4v4h-4Z`,
+      const a = tau * t;
+      const upper = 8 * sin(a);
+      const lower = 8 * sin(a - 2.2);
+      halves.forEach((half, i) => {
+        const x = i ? 1.6 : -1.6;
+        half.setAttribute('d',
+          `M${x} -10C${x + upper} -5 ${x + lower} 5 ${x} 10A10.13 10.13 0 0 ${1 - i} ${x} -10Z`,
         );
-        mark.setAttribute('opacity', 0.42 + 0.56 * wave(t + 0.17 - diagonal * 0.14));
-      }
+        half.setAttribute('opacity', 0.77 + (i ? 1 : -1) * 0.21 * sin(a - 1.1));
+      });
     };
   }),
 

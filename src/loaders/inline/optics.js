@@ -121,7 +121,7 @@ export const borealRenderer = material(
   },
 );
 
-// 聚光透镜：方形弧面把同一束光折向焦点，冷暖分量在弧线两侧分离。
+// 聚光透镜：两道不同速度的波沿斜向光带推进，焦点随波收束、舒展。
 export const causticRenderer = material(
   3.2,
   (x, y) => {
@@ -129,22 +129,20 @@ export const causticRenderer = material(
     return { x: x * bend, y: y * bend };
   },
   (surface, data, ink, t, cssSize) => {
-    const cx = 0.32 * sin(t),
-      cy = 0.27 * sin(2 * t + 0.6);
-    const dx = cos(t + 0.4),
-      dy = sin(t + 0.4);
-    const width = max(0.073, 1.25 / cssSize);
+    const flow = 2 * t + 0.32 * sin(t);
+    const width = max(0.084, 1.25 / cssSize);
     for (const { k, x, y, edge } of surface) {
-      const a = x - cx,
-        b = y - cy;
-      const u = a * dx + b * dy;
-      const v = b * dx - a * dy;
-      const d = (u + 1.75 * v * v) / width;
-      const focus = bell(v * 1.7);
+      const u = 0.6 * x + 0.8 * y;
+      const v = 0.8 * x - 0.6 * y;
+      const wave = 3.8 * v - flow;
+      const crest = 0.26 * sin(wave) + 0.12 * sin(2.6 * v - t + 0.8);
+      const pulse = 0.5 + 0.5 * cos(wave - 0.7);
+      const d = (u - crest) / (width * (1.25 - 0.42 * pulse));
+      const focus = bell(v * 1.15) * (0.55 + 0.65 * pulse);
       const white = focus * (bell(d) * 0.76 + 0.44 * bell(d * 0.28));
       const amber = focus * bell((d - 1.2) * 0.69);
       const blue = focus * bell((d + 1.3) * 0.78);
-      const glass = 0.085 + 0.19 * focus + edge * (0.22 + 0.63 * bell(v * 2.3));
+      const glass = 0.085 + 0.19 * focus + edge * (0.22 + 0.63 * bell(d * 0.24));
       data[k] = ink[0] * glass + 255 * (white + 0.81 * amber);
       data[k + 1] = ink[1] * glass + 255 * (white + 0.41 * amber + 0.21 * blue);
       data[k + 2] = ink[2] * glass + 255 * (white + 0.75 * blue);
@@ -204,30 +202,26 @@ export const focusRenderer = material(3.2, sphere, (surface, data, ink, t, cssSi
   }
 });
 
-// 光栅：每道切面的弧度、坡向和宽度固定，光照按切面序号接续。小尺寸只留三道主折光。
-export const gratingRenderer = material(
+// 水镜：中心波源向球缘扩散，波峰前后分别折出冷暖亮边。
+export const rippleGlassRenderer = material(
   2.4,
   (x, y) => {
     const { z } = sphere(x, y);
-    return { u: 0.94 * x - 0.26 * y + 0.13 * y * y, y, z };
+    const radius = Math.hypot(x, y);
+    return { radius, z };
   },
   (surface, data, ink, t, cssSize) => {
-    const count = cssSize < 17 ? 3 : 5;
-    const phase = t - 0.12 * sin(t);
-    for (const { k, u, y, z, edge } of surface) {
-      const index = Math.round((u * count) / 2);
-      const local = (u * count) / 2 - index;
-      const tilt = phase - (tau * index) / count - 0.51 * y;
-      const incidence = cos(tilt);
-      const peak = exp((incidence - 1) * count * 0.47);
-      const face = bell((local - 0.09) / 0.29);
-      const seam = bell((local + 0.23) / 0.13);
-      const reflection = peak * (0.16 + 0.89 * face) * (0.7 + 0.37 * z);
-      const split = (0.33 * seam + 0.22 * face) * peak * sin(tilt);
-      const metal = 0.12 + 0.28 * face + edge * (0.26 + 0.29 * incidence);
-      data[k] = ink[0] * metal + 255 * (reflection + split);
-      data[k + 1] = ink[1] * metal + 255 * (reflection + 0.06 * seam);
-      data[k + 2] = ink[2] * metal + 255 * (reflection - 1.28 * split + 0.1 * seam);
+    const flow = t - 0.18 * sin(t);
+    const sharpness = cssSize < 17 ? 1.5 : 2.6;
+    for (const { k, radius, z, edge } of surface) {
+      const phase = radius * 8 - flow;
+      const crest = exp(sharpness * (cos(phase) - 1));
+      const split = 0.36 * sin(phase);
+      const glass = 0.1 + 0.13 * z + edge * 0.18;
+      const light = 255 * crest * (0.78 + 0.2 * z);
+      data[k] = ink[0] * glass + light * (1 + split);
+      data[k + 1] = ink[1] * glass + light;
+      data[k + 2] = ink[2] * glass + light * (1 - split);
     }
   },
 );

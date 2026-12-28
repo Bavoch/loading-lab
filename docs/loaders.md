@@ -104,9 +104,9 @@ Select an ID for the definition or an adjacent link for styles or drawing code.
 | 75 | 像素落雨 | [scan-rain](../src/loaders/inline/registry.js#L270) · [CSS](../src/loaders/inline/inline.css#L695) |
 | 76 | 旋瓣 | [kinetic-pinion](../src/loaders/inline/sequences.js#L5) |
 | 77 | 六点换阵 | [kinetic-lattice](../src/loaders/inline/sequences.js#L27) |
-| 78 | 转面 | [kinetic-precession](../src/loaders/inline/sequences.js#L49) |
-| 79 | 点列 | [kinetic-ligature](../src/loaders/inline/sequences.js#L77) |
-| 80 | 旋阵 | [kinetic-whorl](../src/loaders/inline/sequences.js#L97) |
+| 78 | 融墨 | [kinetic-confluence](../src/loaders/inline/sequences.js#L49) |
+| 79 | 点列 | [kinetic-ligature](../src/loaders/inline/sequences.js#L69) |
+| 80 | 旋阵 | [kinetic-whorl](../src/loaders/inline/sequences.js#L89) |
 
 ## 81-100
 
@@ -115,22 +115,22 @@ Select an ID for the definition or an adjacent link for styles or drawing code.
 | 81 | 双线穿引 | [kinetic-weft](../src/loaders/inline/traces.js#L5) |
 | 82 | 晶棱 | [chroma-quartz](../src/loaders/inline/chromatic.js#L500) · [Canvas](../src/loaders/inline/optics.js#L65) |
 | 83 | 叠页 | [kinetic-folio](../src/loaders/inline/folds.js#L5) |
-| 84 | 星簇 | [kinetic-systole](../src/loaders/inline/sequences.js#L131) |
-| 85 | 斜笔接力 | [kinetic-slant](../src/loaders/inline/traces.js#L37) |
-| 86 | 方格重排 | [kinetic-mosaic](../src/loaders/inline/sequences.js#L170) |
-| 87 | 光瞳 | [chroma-focus](../src/loaders/inline/chromatic.js#L504) · [Canvas](../src/loaders/inline/optics.js#L178) |
-| 88 | 移格 | [kinetic-slide](../src/loaders/inline/sequences.js#L185) |
+| 84 | 星簇 | [kinetic-systole](../src/loaders/inline/sequences.js#L123) |
+| 85 | 三隅流转 | [kinetic-trine](../src/loaders/inline/traces.js#L37) |
+| 86 | 方格重排 | [kinetic-mosaic](../src/loaders/inline/sequences.js#L162) |
+| 87 | 光瞳 | [chroma-focus](../src/loaders/inline/chromatic.js#L504) · [Canvas](../src/loaders/inline/optics.js#L176) |
+| 88 | 移格 | [kinetic-slide](../src/loaders/inline/sequences.js#L177) |
 | 89 | 极幕 | [chroma-boreal](../src/loaders/inline/chromatic.js#L501) · [Canvas](../src/loaders/inline/optics.js#L99) |
-| 90 | 纬线流转 | [kinetic-latitudes](../src/loaders/inline/sequences.js#L218) |
-| 91 | 归格 | [kinetic-gather](../src/loaders/inline/folds.js#L32) |
-| 92 | 层流 | [kinetic-zonal](../src/loaders/inline/folds.js#L58) |
+| 90 | 错列寻迹 | [kinetic-stagger](../src/loaders/inline/sequences.js#L210) |
+| 91 | 流隙 | [kinetic-seam](../src/loaders/inline/folds.js#L32) |
+| 92 | 层流 | [kinetic-zonal](../src/loaders/inline/folds.js#L49) |
 | 93 | 聚光透镜 | [chroma-caustic](../src/loaders/inline/chromatic.js#L502) · [Canvas](../src/loaders/inline/optics.js#L125) |
-| 94 | 行序 | [kinetic-monotype](../src/loaders/inline/sequences.js#L153) |
-| 95 | 光栅 | [chroma-grating](../src/loaders/inline/chromatic.js#L505) · [Canvas](../src/loaders/inline/optics.js#L208) |
-| 96 | 经线 | [kinetic-meridians](../src/loaders/inline/sequences.js#L115) |
-| 97 | 六点换行 | [kinetic-ranks](../src/loaders/inline/traces.js#L53) |
-| 98 | 明暗线 | [chroma-equinox](../src/loaders/inline/chromatic.js#L503) · [Canvas](../src/loaders/inline/optics.js#L157) |
-| 99 | 琉璃 | [chroma-lozenge](../src/loaders/inline/chromatic.js#L506) · [Canvas](../src/loaders/inline/optics.js#L236) |
-| 100 | 星核 | [kinetic-stellar](../src/loaders/inline/sequences.js#L241) |
+| 94 | 行序 | [kinetic-monotype](../src/loaders/inline/sequences.js#L145) |
+| 95 | 水镜 | [chroma-ripple-glass](../src/loaders/inline/chromatic.js#L505) · [Canvas](../src/loaders/inline/optics.js#L206) |
+| 96 | 经线 | [kinetic-meridians](../src/loaders/inline/sequences.js#L107) |
+| 97 | 六点换行 | [kinetic-ranks](../src/loaders/inline/traces.js#L55) |
+| 98 | 明暗线 | [chroma-equinox](../src/loaders/inline/chromatic.js#L503) · [Canvas](../src/loaders/inline/optics.js#L155) |
+| 99 | 琉璃 | [chroma-lozenge](../src/loaders/inline/chromatic.js#L506) · [Canvas](../src/loaders/inline/optics.js#L230) |
+| 100 | 星核 | [kinetic-stellar](../src/loaders/inline/sequences.js#L230) |
 
 [行内动效 · Inline](../src/loaders/inline/registry.js) · [场景动效 · Scenes](../src/loaders/scene/registry.js) · [挂载示例 · Integration](../src/main.js)

@@ -1,4 +1,4 @@
-import { study, tau, cos, wave, ease, mix, dash, repeat, sweep, phase } from './study-core.js';
+import { study, wave, ease, mix, repeat, sweep, phase } from './study-core.js';
 
 export const traces = [
   // 两股线共用交点。后股在每段抛物线的两端让出空隙，始终能看出前后次序。
@@ -33,19 +33,21 @@ export const traces = [
     };
   }),
 
-  // 斜笔换向时，两端先收成圆点。相邻笔画晚一拍起笔，重心始终在字高中央。
-  study('slant', '斜笔接力', '解析结构', 2.4, (path) => {
-    const pens = repeat(3, () => path());
+  // 圆角三角形的两段弧共用一条闭合路径，交替让出长度，保留等宽断口。
+  study('trine', '三隅流转', '解析结构', 2.4, (path) => {
+    const track = {
+      d: 'M0 -10C3.2 -10 10 1.6 10 5Q10 8 6 8H-6Q-10 8 -10 5C-10 1.6 -3.2 -10 0 -10Z',
+      pathLength: 100,
+    };
+    const lead = path(track);
+    const tail = path({ ...track, opacity: 0.52 });
     return (t) => {
-      pens.forEach((pen, i) => {
-        const beat = 2 * (t - i * 0.102);
-        const p = phase(beat);
-        const collapse = sweep((p - 0.1) / 0.36) - sweep((p - 0.5) / 0.42);
-        const angle = Math.PI / 2 + 0.36 * cos(Math.PI * (Math.floor(beat) + sweep((p - 0.3) / 0.36)));
-        dash(pen, (i - 1) * 6.8, 0, 0.001 + 7.8 * (1 - collapse), angle);
-        pen.setAttribute('stroke-width', 2.65 + 1.6 * collapse);
-        pen.setAttribute('opacity', 0.56 + 0.44 * (1 - collapse));
-      });
+      const start = 100 * t;
+      const span = 27 + 26 * wave(t);
+      lead.setAttribute('stroke-dasharray', `${span} ${100 - span}`);
+      lead.setAttribute('stroke-dashoffset', -start);
+      tail.setAttribute('stroke-dasharray', `${80 - span} ${20 + span}`);
+      tail.setAttribute('stroke-dashoffset', -start - span - 10);
     };
   }),
 

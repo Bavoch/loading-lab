@@ -31,14 +31,13 @@ export const studies = [
     };
   }),
 
-  // 星号、花形和点冠共用径向坐标，按帧更换整枚字形。
+  // 星号和点冠共用径向坐标，按帧更换整枚字形。
   study('plait', '星符变奏', '构思创意', 1.2, (path) => {
     const glyph = path();
     const frames = [
       [4, 0, 6, 0],
       [4, 0, 7, 45],
       [6, 0, 9, 0],
-      [8, 1, 9, 0],
       [10, 3, 10, 0],
       [12, 6, 10, 0],
       [12, 8, 9, 0],
@@ -46,9 +45,6 @@ export const studies = [
     ].map(([count, inner, outer, tilt]) =>
       repeat(count, (i) => {
         const a = tau * (i / count + tilt / 360);
-        if (count === 8 && inner === 1) {
-          return `M${polar(inner, a)}Q${polar(outer + 1, a - 0.36)} ${polar(outer, a)}Q${polar(outer + 1, a + 0.36)} ${polar(inner, a)}Z`;
-        }
         return `M${polar(inner, a)}L${polar(outer, a)}`;
       }).join(''),
     );

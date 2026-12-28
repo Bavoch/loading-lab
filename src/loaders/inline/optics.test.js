@@ -6,7 +6,7 @@ import {
   causticRenderer,
   equinoxRenderer,
   focusRenderer,
-  gratingRenderer,
+  rippleGlassRenderer,
   lozengeRenderer,
 } from './optics.js';
 
@@ -16,7 +16,7 @@ for (const [name, renderer, period] of [
   ['聚光透镜', causticRenderer, 3.2],
   ['明暗线', equinoxRenderer, 4.8],
   ['光瞳', focusRenderer, 3.2],
-  ['光栅', gratingRenderer, 2.4],
+  ['水镜', rippleGlassRenderer, 2.4],
   ['琉璃', lozengeRenderer, 4.8],
 ]) {
   test(`${name}在行内尺寸保留明暗分区和固定轮廓，完整周期无缝衔接`, () => {
