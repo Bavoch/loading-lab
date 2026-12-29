@@ -4,6 +4,13 @@ import { kineticLoaders } from './kinetic.js';
 
 test('几何动效按实例绘制，共享时钟并在减弱动态和卸载时停止', () => {
   const media = new EventTarget();
+  let reduced = false, preferenceReads = 0;
+  Object.defineProperty(media, 'matches', {
+    get() {
+      preferenceReads++;
+      return reduced;
+    },
+  });
   const frames = new Map();
   let counter = 0;
   const doc = Object.assign(new EventTarget(), {
@@ -59,14 +66,15 @@ test('几何动效按实例绘制，共享时钟并在减弱动态和卸载时�
       poses.add(pose);
     }
   }
-  media.matches = true;
+  assert.equal(preferenceReads, 1, '多实例共享同一偏好，绘制过程中不能轮询媒体查询');
+  reduced = true;
   media.dispatchEvent(new Event('change'));
   assert.equal(frames.size, 0);
   for (const { id, read, initial, poses } of mounts) {
     assert.ok(poses.size > 1, id);
     assert.equal(read(), initial, id);
   }
-  media.matches = false;
+  reduced = false;
   media.dispatchEvent(new Event('change'));
   assert.equal(frames.size, 1);
   for (const mount of mounts) mount.dispose();

@@ -172,33 +172,42 @@ export const equinoxRenderer = material(4.8, sphere, (surface, data, ink, t, css
   }
 });
 
-// 光瞳：镜斑沿倾斜的短椭圆掠过玻璃，入射角增大时收窄，边缘反射稍后抵达。
+// 光瞳：固定外层玻璃，改变内孔的开度和倾角。前后两面分别折出冷暖两段弧光。
 export const focusRenderer = material(3.2, sphere, (surface, data, ink, t, cssSize) => {
-  const phase = t - 0.18 * sin(2 * t);
-  const travel = sin(phase);
-  const cx = 0.42 * travel + 0.08 * cos(phase);
-  const cy = -0.3 * travel + 0.13 * cos(phase);
-  const incidence = sin(phase - 0.54) ** 2;
-  const angle = 0.81 + 0.22 * cos(phase);
-  const dx = cos(angle),
-    dy = sin(angle);
-  const rx = cos(phase),
-    ry = sin(phase);
-  const major = 0.42 + 0.2 * incidence;
-  const minor = max(2.6 / cssSize, 0.4 - 0.23 * incidence);
+  const phase = t - 0.16 * sin(2 * t);
+  const sweep = sin(phase), depth = cos(phase);
+  const tilt = -0.42 + 0.28 * sweep;
+  const dx = cos(tilt), dy = sin(tilt);
+  const cx = 0.14 * sweep, cy = -0.10 * depth;
+  const lx = cos(phase - 1.18), ly = sin(phase - 1.18);
+
+  // 小字保留瞳孔的负空间，压低次级反光，避免主光弧在相邻像素之间跳动。
+  const detail = min(1, max(0, (cssSize - 14) / 22));
+  const radius = 0.56 + 0.09 * depth;
+  const compression = 1.26 + 0.08 * detail - (0.14 + 0.13 * detail) * depth;
+  const width = max(0.04, 1.70 / cssSize);
   for (const { k, x, y, z, edge } of surface) {
-    const u = ((x - cx) * dx + (y - cy) * dy) / major;
-    const v = ((y - cy) * dx - (x - cx) * dy) / minor;
-    const distance = u * u + v * v + 0.55 * incidence * abs(v);
-    const focus = exp(-0.82 * distance);
-    const fringe = bell((distance - 0.83) / 0.52) * (0.41 + 0.29 * v);
-    const core = exp(-3.2 * ((u + 0.16) ** 2 + (v - 0.16) ** 2));
-    const reflection = 0.5 + 0.5 * (x * rx + y * ry);
-    const bevel = (1 - z) ** 3 * (0.06 + 0.25 * reflection);
-    const glass = 0.048 + 0.084 * z + edge * (0.23 + 0.48 * reflection ** 4);
-    data[k] = ink[0] * glass + 255 * (0.44 * focus + 0.76 * core + 0.32 * fringe + 0.29 * bevel);
-    data[k + 1] = ink[1] * glass + 255 * (0.74 * focus + 0.65 * core + 0.68 * fringe + 0.55 * bevel);
-    data[k + 2] = ink[2] * glass + 255 * (1.18 * focus + 0.61 * core + fringe + bevel + 0.035 * z);
+    const u = x * dx + y * dy;
+    const v = y * dx - x * dy;
+    const a = u - cx * z;
+    const b = (v - cy * z) * compression;
+    const r = sqrt(a * a + b * b);
+    const d = r - radius;
+    const side = (a * lx + b * ly) / max(r, 0.12);
+    const front = (0.5 + 0.5 * side) ** 3;
+    const rear = (0.5 - 0.5 * side) ** 5;
+    const light = 0.5 + 0.5 * (u * lx + v * ly);
+    const rim = edge * (0.18 + 0.52 * (1 - light) ** 3 + 0.59 * light ** 4);
+    const glass = 0.032 + 0.12 * (1 - z) ** 2 + rim;
+    const line = bell(d / (width * (1 + 0.35 * front)));
+    const glint = 0.27 * detail * bell((d - 0.16 + 0.10 * side) / 0.03) * front;
+    const shine = (0.055 + 1.04 * front + 0.72 * rear) * line + glint;
+    const blue = (0.15 + front) * bell((d - 0.09) / (0.24 + 0.08 * side));
+    const gold = rear * bell((d - 0.07) / 0.20);
+    const back = bell((a * a + (v + cy) ** 2 - 0.77) / 0.16) * (0.10 + 0.31 * (1 - light) ** 4);
+    data[k] = ink[0] * glass + 255 * (shine + 0.20 * blue + 0.85 * gold + 0.53 * back);
+    data[k + 1] = ink[1] * glass + 255 * (shine + 0.48 * blue + 0.49 * gold + 0.69 * back);
+    data[k + 2] = ink[2] * glass + 255 * (shine + 0.90 * blue + 0.22 * gold + back);
   }
 });
 

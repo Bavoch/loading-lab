@@ -10,6 +10,26 @@ import {
   lozengeRenderer,
 } from './optics.js';
 
+function checkIris(pixels, size) {
+  let warm = 0, cool = 0;
+  for (let k = 0; k < pixels.length; k += 4) {
+    if (pixels[k + 3] < 180) continue;
+    const bias = pixels[k] - pixels[k + 2];
+    warm = Math.max(warm, bias);
+    cool = Math.max(cool, -bias);
+  }
+  assert.ok(warm > 35 && cool > 35, `${size}px 的两段弧光需要保留冷暖差异`);
+
+  const mid = size / 2;
+  for (const y of [mid - 1, mid]) {
+    for (const x of [mid - 1, mid]) {
+      const k = 4 * (y * size + x);
+      const light = (pixels[k] + 2 * pixels[k + 1] + pixels[k + 2]) / 4;
+      assert.ok(light < 115, `${size}px 收拢时弧光不应盖住瞳孔`);
+    }
+  }
+}
+
 for (const [name, renderer, period] of [
   ['晶棱', quartzRenderer, 2.4],
   ['极幕', borealRenderer, 4.8],
@@ -47,6 +67,7 @@ for (const [name, renderer, period] of [
       assert.equal(first[((size * size) / 2 + size / 2) * 4 + 3], 255);
       for (let step = 1; step <= 60; step++) {
         draw((period * step) / 60);
+        if (renderer === focusRenderer) checkIris(pixels, size);
         let low = 255,
           high = 0;
         for (let k = 0; k < pixels.length; k += 4) {

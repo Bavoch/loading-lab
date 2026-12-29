@@ -34,7 +34,8 @@ function sources(item) {
     const number = id.slice('geometric-'.length);
     links.push(link(item, 'SVG', '.js', line => line.includes(`// ${number} ·`)));
   } else if (id.startsWith('chroma-')) {
-    const renderer = `${id.slice('chroma-'.length)}Renderer`;
+    const key = id.slice('chroma-'.length).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+    const renderer = `${key}Renderer`;
     links.push(link(item, 'Canvas', '.js', line =>
       line.includes(`function ${renderer}(`) || line.includes(`const ${renderer} =`)));
   } else if (html.includes('data-frame')) {
