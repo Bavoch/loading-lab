@@ -71,6 +71,10 @@
 
 ---
 
+### 项目标志
+
+页头和中英文 README 使用同一套七行像素字标，由 `pixel-face` 取代 LOADING 的 O，保持字标比例 62∶7。深底用米白字配荧光绿笑脸，浅底将文字和绿色加深。减少动态效果时停在微笑。方形网站图标只用静态笑脸。字形与配色由 [brand.js](brand.js) 维护，修改字标或原表情后运行 `node docs/brand.js` 和 `npm test`。宣传片使用相同字标收尾，不叠加展廊编号。
+
 ## 5. 工程实现与无障碍规范
 
 - **纯 CSS / SVG 优先**：能用 CSS `transform` / `opacity` / `stroke-dashoffset` / `@property` 实现的，不引入 JS 定时器。

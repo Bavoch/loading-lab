@@ -32,11 +32,8 @@ body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5
   padding-inline:clamp(10px,2vw,32px);
   border-bottom:1px solid var(--border);
 }
-.page-head h1{display:flex;align-items:center;gap:10px;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:600;letter-spacing:-.05em;color:var(--primary)}
-@media(max-width:420px){
-  .page-head h1{font-size:14px;gap:5px}
-  .page-head img{width:18px;height:18px}
-}
+.page-head h1{margin:0;min-inline-size:0}
+.page-head picture,.page-head img{display:block;max-inline-size:100%;block-size:auto}
 .grid{
   display:grid;
   overflow:clip;

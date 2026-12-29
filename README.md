@@ -1,10 +1,12 @@
+<h1>
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/icon-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/icon-light-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/icon-light.svg">
-  <img src="docs/icon-light.svg" width="44" height="44" alt="Loading Lab">
+  <img src="docs/icon-light.svg" width="310" height="35" alt="Loading Lab">
 </picture>
-
-# Loading Lab
+</h1>
 
 [English](README.en.md)
 
