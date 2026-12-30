@@ -62,9 +62,8 @@ export const brandAssets = {
       [`icon-${scheme}-still.svg`, wordmark(ink, accent, false)],
     ],
   )),
-  '../public/favicon.svg': `<svg ${attrs} viewBox="1 1 22 22" fill="${lime}">
+  '../public/favicon.svg': `<svg ${attrs} viewBox="1 1 22 22" data-pandago-background="transparent" fill="${lime}">
   ${note}
-  <rect x="1" y="1" width="22" height="22" rx="4" fill="#0c100e"/>
   ${smile}
 </svg>
 `,

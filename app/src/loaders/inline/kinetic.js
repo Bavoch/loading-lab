@@ -1,6 +1,7 @@
 import { studies } from './studies.js';
 import { sequences } from './sequences.js';
 import { traces } from './traces.js';
+import { mechanisms } from './mechanisms.js';
 import { folds } from './folds.js';
 import { clockFor } from './geometric.js';
 
@@ -123,7 +124,7 @@ const specs = [
   }],
 ];
 
-const shapes = [...specs, ...studies, ...sequences, ...traces, ...folds];
+const shapes = [...specs, ...studies, ...sequences, ...traces, ...folds, ...mechanisms];
 export const kineticLoaders = shapes.map(([id, name, text, build]) => ({
   id: `kinetic-${id}`,
   name,

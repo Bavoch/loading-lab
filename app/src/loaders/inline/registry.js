@@ -1,3 +1,4 @@
+import { nine, sixteen, squareGrid } from './square-grid.js';
 import { inlineLoadersBatch2 } from './batch2.js';
 import { inlineLoadersBatch3 } from './batch3.js';
 import { codingLoaders } from './coding.js';
@@ -12,7 +13,10 @@ import { kineticLoaders } from './kinetic.js';
 // init 可选，接收卡片根节点，返回清理函数。
 const star = 'M12 1C12.6 8 16 11.4 23 12C16 12.6 12.6 16 12 23C11.4 16 8 12.6 1 12C8 11.4 11.4 8 12 1Z';
 const infinity = 'M12 8C14 11.5 20 11.5 20 8C20 4.5 14 4.5 12 8C10 11.5 4 11.5 4 8C4 4.5 10 4.5 12 8';
-const ripple = [2, 1, 2, 1, 0, 1, 2, 1, 2].map((d) => `<i style="--d:${d * 0.12}s"></i>`).join('');
+const ripple = squareGrid(nine, 'ld-rip', i => {
+  const distance = Math.abs(i % 3 - 1) + Math.abs(Math.floor(i / 3) - 1);
+  return `style="--d:${distance * 0.12}s"`;
+});
 
 const baseInlineLoaders = [
   { id: 'spark', name: '四角星', text: '正在思考', nativeGeometry: true,
@@ -33,7 +37,7 @@ const baseInlineLoaders = [
   { id: 'infinity', name: '无限循环', text: '等待响应', nativeGeometry: true,
     html: `<svg class="ld ld-inf" viewBox="0 0 28 24" fill="none" stroke-width="2" stroke-linecap="round"><path class="trk" d="M14 12C17.5 18.8 26 18.8 26 12C26 5.2 17.5 5.2 14 12C10.5 18.8 2 18.8 2 12C2 5.2 10.5 5.2 14 12"/><path class="dash" pathLength="100" stroke-dasharray="30 70" d="M14 12C17.5 18.8 26 18.8 26 12C26 5.2 17.5 5.2 14 12C10.5 18.8 2 18.8 2 12C2 5.2 10.5 5.2 14 12"/></svg>` },
   { id: 'quad', name: '四格轮转', text: '扫描文件', nativeGeometry: true, html: '<span class="ld ld-quad"><i></i><i></i><i></i><i></i></span>' },
-  { id: 'ripple', name: '点阵涟漪', text: '生成向量', nativeGeometry: true, html: `<span class="ld ld-rip">${ripple}</span>` },
+  { id: 'ripple', name: '点阵涟漪', text: '生成向量', nativeGeometry: true, html: ripple },
   { id: 'moon', name: '月相', text: '模型推理中', nativeGeometry: true, html: '<span class="ld ld-moon"><i></i></span>' },
   { id: 'shimmer', name: '文字流光', html: '', text: '<span class="shimmer">Thinking</span>' },
   { id: 'scramble', name: '字符解码', html: '', text: '<span class="mono" data-scramble="Resolving">Resolving</span>',
@@ -182,12 +186,9 @@ const pixelGlyphPatterns = [
   [2, 4, 6],
 ];
 
-const pixelGlyphCells = Array.from({ length: 9 }, (_, idx) => {
-  const x = 3 + (idx % 3) * 7;
-  const y = 3 + Math.floor(idx / 3) * 7;
-  const on = pixelGlyphPatterns[0].includes(idx);
-  return `<rect data-cell="${idx}" x="${x}" y="${y}" width="4" height="4" opacity="${on ? 1 : 0.16}"/>`;
-}).join('');
+const pixelGlyphCells = squareGrid(nine, 'ld-morph ld-pixel-glyph', idx =>
+  `data-cell="${idx}" opacity="${pixelGlyphPatterns[0].includes(idx) ? 1 : 0.16}"`
+);
 
 const rapidMorphLoaders = [
   frameMorph('geo-cycle', '几何快切', '切换视角', [
@@ -224,7 +225,7 @@ const rapidMorphLoaders = [
     name: '方格幻形',
     text: '编码特征',
     nativeGeometry: true,
-    html: `<svg class="ld ld-morph ld-pixel-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${pixelGlyphCells}</svg>`,
+    html: pixelGlyphCells,
     init(root, { slow }) {
       const cells = root.querySelectorAll('[data-cell]');
       let i = 0;
@@ -249,13 +250,11 @@ const rapidMorphLoaders = [
 
 // 相位决定读写顺序，位值决定扫描后保留的亮度。
 function pixelScan(id, name, text, rows, phase, duration = 1.6) {
-  const pixels = rows.flatMap((row, y) => [...row].map((bit, x) => {
-    return `<rect x="${1 + 6 * x}" y="${1 + 6 * y}" width="4" height="4" style="--offset:${phase(x, y)}deg;--bit:${bit}"/>`;
-  }));
-  return {
-    id, name, text, nativeGeometry: true,
-    html: `<svg class="ld ld-pixel-scan ld-${id}" style="--sweep:${duration}s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${pixels.join('')}</svg>`,
-  };
+  const html = squareGrid(sixteen, `ld-pixel-scan ld-${id}`, i => {
+    const x = i % 4, y = Math.floor(i / 4);
+    return `style="--offset:${phase(x, y)}deg;--bit:${rows[y][x]}"`;
+  }, `style="--sweep:${duration}s" `);
+  return { id, name, text, nativeGeometry: true, html };
 }
 
 const blockScan = pixelScan('block-scan', '分区扫描', '索引文件',

@@ -4,6 +4,10 @@ import { spreadGalleryOrder } from './gallery-order.js';
 
 // 固定款式而不是序号，避免重新编号后误删其他作品。
 const removedLoaders = new Set([
+  'kinetic-paired-halo', 'kinetic-disc-cleft', 'kinetic-diagonal-cadence', 'kinetic-inset-grid', 'kinetic-lune',
+  'kinetic-diamond-rows', 'kinetic-quadrants', 'kinetic-soft-joint', 'kinetic-isometric-steps', 'kinetic-arc-interval',
+  'kinetic-dot-dash', 'kinetic-corner-void', 'kinetic-paired-axis', 'kinetic-parallel-wave', 'kinetic-cut-plane',
+  'kinetic-intriangle', 'kinetic-folded-ring', 'kinetic-raster-fold', 'kinetic-parallel-lozenges', 'kinetic-radial-type',
   'pie', 'triangle', 'split-square', 'hex-rotate', 'prism', 'twin-bar',
   'corner-lock', 'compass', 'zigzag', 'matrix-cross', 'two-by-three', 'quote-morph',
   'braille-fine',
@@ -99,6 +103,7 @@ const trailingIds = new Set([
   'kinetic-mosaic', 'chroma-focus', 'kinetic-slide', 'chroma-boreal', 'kinetic-stagger',
   'kinetic-seam', 'kinetic-zonal', 'chroma-caustic', 'kinetic-monotype', 'chroma-ripple-glass',
   'kinetic-meridians', 'kinetic-ranks', 'chroma-equinox', 'chroma-lozenge', 'kinetic-stellar',
+  'chroma-capsule',
 ]);
 const isTrailing = item => trailingIds.has(item.id);
 export const gallery = [

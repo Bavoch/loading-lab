@@ -1,3 +1,4 @@
+import { nine, centered, perimeter } from './square-grid.js';
 import { tau, sin, cos, wave, ease, repeat, polar, study, mix, phase, sweep } from './study-core.js';
 
 export const sequences = [
@@ -175,19 +176,10 @@ export const sequences = [
 
   // 两个对角空位同时沿外框行进，前一格尚未归位时下一格就开始让位。
   study('slide', '移格', '解析代码', 1.6, (_, node) => {
-    const tile = () => node('rect', { x: -3, y: -3, width: 6, height: 6 });
+    const tile = () => node('rect', centered(nine[4]));
     const edge = repeat(6, tile);
     const center = tile();
-    const track = [
-      [-8, -8],
-      [0, -8],
-      [8, -8],
-      [8, 0],
-      [8, 8],
-      [0, 8],
-      [-8, 8],
-      [-8, 0],
-    ];
+    const track = perimeter.map(i => [nine[i].x - nine[4].x, nine[i].y - nine[4].y]);
     return (t) => {
       const progress = t * 2;
       const first = Math.floor(progress) * 2;

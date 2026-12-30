@@ -8,6 +8,7 @@ import {
   focusRenderer,
   rippleGlassRenderer,
   lozengeRenderer,
+  capsuleRenderer,
 } from './optics.js';
 
 function checkIris(pixels, size) {
@@ -18,14 +19,14 @@ function checkIris(pixels, size) {
     warm = Math.max(warm, bias);
     cool = Math.max(cool, -bias);
   }
-  assert.ok(warm > 35 && cool > 35, `${size}px 的两段弧光需要保留冷暖差异`);
+  assert.ok(warm > 35 && cool > 35, `${size}px 的球面两侧需要保留冷暖差异`);
 
   const mid = size / 2;
   for (const y of [mid - 1, mid]) {
     for (const x of [mid - 1, mid]) {
       const k = 4 * (y * size + x);
       const light = (pixels[k] + 2 * pixels[k + 1] + pixels[k + 2]) / 4;
-      assert.ok(light < 115, `${size}px 收拢时弧光不应盖住瞳孔`);
+      assert.ok(light > 135, `${size}px 转动时球心应持续明亮`);
     }
   }
 }
@@ -38,6 +39,7 @@ for (const [name, renderer, period] of [
   ['光瞳', focusRenderer, 3.2],
   ['水镜', rippleGlassRenderer, 2.4],
   ['琉璃', lozengeRenderer, 4.8],
+  ['琥珀珠', capsuleRenderer, 2.4],
 ]) {
   test(`${name}在行内尺寸保留明暗分区和固定轮廓，完整周期无缝衔接`, () => {
     for (const size of [12, 14, 16, 24, 48]) {

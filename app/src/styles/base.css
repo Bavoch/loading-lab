@@ -34,6 +34,8 @@ body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5
 }
 .page-head h1{margin:0;min-inline-size:0}
 .page-head picture,.page-head img{display:block;max-inline-size:100%;block-size:auto}
+.page-head h1{margin:0;min-inline-size:0}
+.page-head picture,.page-head img{display:block;max-inline-size:100%;block-size:auto}
 .grid{
   display:grid;
   overflow:clip;

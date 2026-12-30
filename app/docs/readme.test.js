@@ -48,7 +48,7 @@ test('中英文 README 均使用深浅色适配的完整字标', () => {
 });
 
 test('中英文 README 每组动图、静态图和源码链接覆盖相同编号', () => {
-  const groups = [...index.matchAll(/^## (\d+-\d+)$/gm)].map(match => match[1]);
+  const groups = [...index.matchAll(/^## (\d+(?:-\d+)?)$/gm)].map(match => match[1]);
   for (const path of ['../README.md', '../README.en.md']) {
     const doc = read(path);
     const panels = [...doc.matchAll(/<a href="docs\/loaders\.md#([\d-]+)">([\s\S]*?)<\/a>/g)];

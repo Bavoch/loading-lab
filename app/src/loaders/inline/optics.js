@@ -172,42 +172,24 @@ export const equinoxRenderer = material(4.8, sphere, (surface, data, ink, t, css
   }
 });
 
-// 光瞳：固定外层玻璃，改变内孔的开度和倾角。前后两面分别折出冷暖两段弧光。
+// 光瞳：让冷暖光在球心重叠，转向时也不露出暗孔。
 export const focusRenderer = material(3.2, sphere, (surface, data, ink, t, cssSize) => {
-  const phase = t - 0.16 * sin(2 * t);
-  const sweep = sin(phase), depth = cos(phase);
-  const tilt = -0.42 + 0.28 * sweep;
-  const dx = cos(tilt), dy = sin(tilt);
-  const cx = 0.14 * sweep, cy = -0.10 * depth;
-  const lx = cos(phase - 1.18), ly = sin(phase - 1.18);
-
-  // 小字保留瞳孔的负空间，压低次级反光，避免主光弧在相邻像素之间跳动。
-  const detail = min(1, max(0, (cssSize - 14) / 22));
-  const radius = 0.56 + 0.09 * depth;
-  const compression = 1.26 + 0.08 * detail - (0.14 + 0.13 * detail) * depth;
-  const width = max(0.04, 1.70 / cssSize);
+  const phase = t - 0.18 * sin(2 * t);
+  const dx = cos(phase), dy = sin(phase);
+  const shift = 0.15 * sin(t);
+  const width = max(0.13, 2.4 / cssSize);
   for (const { k, x, y, z, edge } of surface) {
     const u = x * dx + y * dy;
     const v = y * dx - x * dy;
-    const a = u - cx * z;
-    const b = (v - cy * z) * compression;
-    const r = sqrt(a * a + b * b);
-    const d = r - radius;
-    const side = (a * lx + b * ly) / max(r, 0.12);
-    const front = (0.5 + 0.5 * side) ** 3;
-    const rear = (0.5 - 0.5 * side) ** 5;
-    const light = 0.5 + 0.5 * (u * lx + v * ly);
-    const rim = edge * (0.18 + 0.52 * (1 - light) ** 3 + 0.59 * light ** 4);
-    const glass = 0.032 + 0.12 * (1 - z) ** 2 + rim;
-    const line = bell(d / (width * (1 + 0.35 * front)));
-    const glint = 0.27 * detail * bell((d - 0.16 + 0.10 * side) / 0.03) * front;
-    const shine = (0.055 + 1.04 * front + 0.72 * rear) * line + glint;
-    const blue = (0.15 + front) * bell((d - 0.09) / (0.24 + 0.08 * side));
-    const gold = rear * bell((d - 0.07) / 0.20);
-    const back = bell((a * a + (v + cy) ** 2 - 0.77) / 0.16) * (0.10 + 0.31 * (1 - light) ** 4);
-    data[k] = ink[0] * glass + 255 * (shine + 0.20 * blue + 0.85 * gold + 0.53 * back);
-    data[k + 1] = ink[1] * glass + 255 * (shine + 0.48 * blue + 0.49 * gold + 0.69 * back);
-    data[k + 2] = ink[2] * glass + 255 * (shine + 0.90 * blue + 0.22 * gold + back);
+    const fold = v - shift * z + 0.38 * u * u;
+    const core = z ** 4;
+    const blue = bell((u - 0.46) / 0.44) * bell(fold / 0.38);
+    const gold = bell((u + 0.46) / 0.44) * bell(fold / 0.38);
+    const shine = 0.43 * bell(fold / width) * core;
+    const glass = 0.06 + 0.18 * edge;
+    data[k] = ink[0] * glass + 255 * (shine + 0.36 * core + 0.12 * blue + 0.86 * gold);
+    data[k + 1] = ink[1] * glass + 255 * (shine + 0.45 * core + 0.46 * blue + 0.42 * gold);
+    data[k + 2] = ink[2] * glass + 255 * (shine + 0.58 * core + 0.94 * blue + 0.06 * gold);
   }
 });
 
@@ -273,4 +255,33 @@ export const lozengeRenderer = material(
     }
   },
   (x, y) => 0.865 - ((x + y) ** 6 + (x - y) ** 6) ** (1 / 6) * Math.SQRT1_2,
+);
+
+// 琥珀珠：沿原来的斜轴移动焦斑，圆形轮廓由共享球面提供。
+const amberAxis = (x, y) => (x - y) * Math.SQRT1_2;
+export const capsuleRenderer = material(
+  2.4,
+  (x, y) => {
+    const u = amberAxis(x, y), v = amberAxis(x, -y);
+    const z = 0.54 * sqrt(max(0, 1 - x * x - y * y));
+    return { u, v, z };
+  },
+  (surface, data, ink, t, cssSize) => {
+    // 焦斑沿扁椭圆绕回，暖光稍晚跟上，避免在两端原路折返。
+    const phase = t + 0.88;
+    const center = 0.64 * sin(phase);
+    const lift = 0.23 * cos(phase);
+    const trail = 0.61 * sin(phase - 0.23);
+    const width = max(0.2, 2.6 / cssSize) + 0.09 * center * center;
+    for (const { k, u, v, z, edge } of surface) {
+      const arc = u + center * v * v * 0.48;
+      const focus = 0.76 * bell((arc - center) / width) * bell((v - lift) * 2.25);
+      const amber = bell((arc - trail) * 1.95) * (0.48 + 0.75 * z);
+      const line = 0.52 * bell((v + 0.36 - 0.28 * u * u) / width) * bell((u - trail) * 1.55);
+      const glass = 0.075 + 0.14 * z + edge * (0.32 + 0.36 * amber);
+      data[k] = ink[0] * glass + 255 * (0.92 * amber + focus + 0.69 * line);
+      data[k + 1] = ink[1] * glass + 255 * (0.32 * amber + focus + 0.62 * line);
+      data[k + 2] = ink[2] * glass + 255 * (0.16 * amber + 0.73 * focus + 0.76 * line);
+    }
+  },
 );
