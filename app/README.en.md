@@ -49,8 +49,8 @@
 
 <a href="docs/loaders.md#101">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/121.png">
-    <img src="docs/gallery/121.webp" width="10%" alt="101 Amber Bead. View source code.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/101.png">
+    <img src="docs/gallery/101.webp" width="10%" alt="101 Amber Bead. View source code.">
   </picture>
 </a>
 

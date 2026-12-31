@@ -14,23 +14,23 @@ Select an ID for the definition or an adjacent link for styles or drawing code.
 | --- | --- | --- |
 | 01 | 四格轮转 | [quad](../src/loaders/inline/registry.js#L39) · [CSS](../src/loaders/inline/inline.css#L49) |
 | 02 | 双针走时 | [clock-hands](../src/loaders/inline/batch2.js#L27) · [CSS](../src/loaders/inline/batch2.css#L51) |
-| 03 | 文字流光 | [shimmer](../src/loaders/inline/registry.js#L42) · [CSS](../src/loaders/inline/inline.css#L64) |
-| 04 | 条纹进度 | [stripe](../src/loaders/inline/registry.js#L58) · [CSS](../src/loaders/inline/inline.css#L72) |
+| 03 | 文字流光 | [shimmer](../src/loaders/inline/registry.js#L42) · [CSS](../src/loaders/inline/inline.css#L67) |
+| 04 | 条纹进度 | [stripe](../src/loaders/inline/registry.js#L58) · [CSS](../src/loaders/inline/inline.css#L75) |
 | 05 | 四角星 | [spark](../src/loaders/inline/registry.js#L22) · [CSS](../src/loaders/inline/inline.css#L11) |
 | 06 | 方框描边 | [square-dash](../src/loaders/inline/registry.js#L35) · [CSS](../src/loaders/inline/inline.css#L45) |
-| 07 | 月相 | [moon](../src/loaders/inline/registry.js#L41) · [CSS](../src/loaders/inline/inline.css#L59) |
+| 07 | 月相 | [moon](../src/loaders/inline/registry.js#L41) · [CSS](../src/loaders/inline/inline.css#L62) |
 | 08 | 三点行波 | [geometric-026](../src/loaders/inline/geometric.js#L99) · [SVG](../src/loaders/inline/geometric-shapes.js#L586) |
 | 09 | 点阵涟漪 | [ripple](../src/loaders/inline/registry.js#L40) · [CSS](../src/loaders/inline/inline.css#L56) |
 | 10 | 高亮标记 | [marker](../src/loaders/inline/batch3.js#L8) · [CSS](../src/loaders/inline/batch3.css#L9) |
-| 11 | 环形缓冲 | [coding-ring-buffer](../src/loaders/inline/coding.js#L57) · [CSS](../src/loaders/inline/inline.css#L468) |
+| 11 | 环形缓冲 | [coding-ring-buffer](../src/loaders/inline/coding.js#L57) · [CSS](../src/loaders/inline/inline.css#L471) |
 | 12 | 竖栏扫过 | [bar-scan](../src/loaders/inline/batch2.js#L48) · [CSS](../src/loaders/inline/batch2.css#L98) |
 | 13 | 符号轮转 | [glyph](../src/loaders/inline/registry.js#L24) · [CSS](../src/loaders/inline/inline.css#L16) |
-| 14 | 线框快变 | [line-morph](../src/loaders/inline/registry.js#L204) · [JS](../src/loaders/inline/registry.js#L156) · [CSS](../src/loaders/inline/inline.css#L645) |
-| 15 | 几何快切 | [geo-cycle](../src/loaders/inline/registry.js#L194) · [JS](../src/loaders/inline/registry.js#L156) · [CSS](../src/loaders/inline/inline.css#L645) |
+| 14 | 线框快变 | [line-morph](../src/loaders/inline/registry.js#L204) · [JS](../src/loaders/inline/registry.js#L156) · [CSS](../src/loaders/inline/inline.css#L648) |
+| 15 | 几何快切 | [geo-cycle](../src/loaders/inline/registry.js#L194) · [JS](../src/loaders/inline/registry.js#L156) · [CSS](../src/loaders/inline/inline.css#L648) |
 | 16 | 基线涌墨 | [typo-baseline-lift](../src/loaders/inline/typography.js#L33) · [CSS](../src/loaders/inline/typography.css#L17) |
-| 17 | 方格幻形 | [pixel-glyph](../src/loaders/inline/registry.js#L225) · [CSS](../src/loaders/inline/inline.css#L645) |
+| 17 | 方格幻形 | [pixel-glyph](../src/loaders/inline/registry.js#L225) · [CSS](../src/loaders/inline/inline.css#L648) |
 | 18 | 方轨逐珠 | [geometric-055](../src/loaders/inline/geometric.js#L106) · [SVG](../src/loaders/inline/geometric-shapes.js#L1413) |
-| 19 | 词元流送 | [coding-token-stream](../src/loaders/inline/coding.js#L20) · [CSS](../src/loaders/inline/inline.css#L372) |
+| 19 | 词元流送 | [coding-token-stream](../src/loaders/inline/coding.js#L20) · [CSS](../src/loaders/inline/inline.css#L375) |
 | 20 | 无限循环 | [infinity](../src/loaders/inline/registry.js#L37) · [CSS](../src/loaders/inline/inline.css#L43) |
 
 ## 21-40
@@ -40,9 +40,9 @@ Select an ID for the definition or an adjacent link for styles or drawing code.
 | 21 | 等轴微方 | [cube-spin](../src/loaders/inline/batch2.js#L21) · [CSS](../src/loaders/inline/batch2.css#L28) |
 | 22 | 百叶逐字 | [typo-venetian-scan](../src/loaders/inline/typography.js#L39) · [CSS](../src/loaders/inline/typography.css#L22) |
 | 23 | 蛇形游走 | [matrix-snake](../src/loaders/inline/batch2.js#L41) · [CSS](../src/loaders/inline/batch2.css#L70) |
-| 24 | 切面重组 | [tangram-cut](../src/loaders/inline/registry.js#L213) · [JS](../src/loaders/inline/registry.js#L156) · [CSS](../src/loaders/inline/inline.css#L645) |
+| 24 | 切面重组 | [tangram-cut](../src/loaders/inline/registry.js#L213) · [JS](../src/loaders/inline/registry.js#L156) · [CSS](../src/loaders/inline/inline.css#L648) |
 | 25 | 六瓣展收 | [geometric-011](../src/loaders/inline/geometric.js#L95) · [SVG](../src/loaders/inline/geometric-shapes.js#L246) |
-| 26 | 合成连波 | [coding-synthesis-wave](../src/loaders/inline/coding.js#L79) · [CSS](../src/loaders/inline/inline.css#L532) |
+| 26 | 合成连波 | [coding-synthesis-wave](../src/loaders/inline/coding.js#L79) · [CSS](../src/loaders/inline/inline.css#L535) |
 | 27 | 三点交编 | [atelier-arc-toss](../src/loaders/inline/atelier.js#L142) |
 | 28 | 逐字点墨 | [typo-ink-ripple](../src/loaders/inline/typography.js#L73) · [CSS](../src/loaders/inline/typography.css#L65) |
 | 29 | 对角扫描 | [matrix-diag](../src/loaders/inline/batch2.js#L42) · [CSS](../src/loaders/inline/batch2.css#L74) |
@@ -62,7 +62,7 @@ Select an ID for the definition or an adjacent link for styles or drawing code.
 
 | # | 名称 | 源码 · Source |
 | --- | --- | --- |
-| 41 | 游标尺交错 | [geometric-112](../src/loaders/inline/geometric.js#L120) · [SVG](../src/loaders/inline/geometric-shapes.js#L2902) |
+| 41 | 游标尺交错 | [geometric-112](../src/loaders/inline/geometric.js#L120) · [SVG](../src/loaders/inline/geometric-shapes.js#L2897) |
 | 42 | 比特洗字 | [typo-binary-wash](../src/loaders/inline/typography.js#L105) · [CSS](../src/loaders/inline/typography.css#L101) |
 | 43 | 大小写浪 | [typo-case-wave](../src/loaders/inline/typography.js#L138) · [CSS](../src/loaders/inline/typography.css#L115) |
 | 44 | 四点吐纳 | [geometric-003](../src/loaders/inline/geometric.js#L93) · [SVG](../src/loaders/inline/geometric-shapes.js#L68) |
@@ -79,7 +79,7 @@ Select an ID for the definition or an adjacent link for styles or drawing code.
 | 55 | 初生星环 | [geometric-090](../src/loaders/inline/geometric.js#L115) · [SVG](../src/loaders/inline/geometric-shapes.js#L2263) |
 | 56 | 流式输出 | [stream](../src/loaders/scene/registry.js#L7) · [CSS](../src/loaders/scene/scene.css#L6) |
 | 57 | 阶梯递进 | [atelier-step-bars](../src/loaders/inline/atelier.js#L472) |
-| 58 | 环形骨牌 | [geometric-126](../src/loaders/inline/geometric.js#L124) · [SVG](../src/loaders/inline/geometric-shapes.js#L3307) |
+| 58 | 环形骨牌 | [geometric-126](../src/loaders/inline/geometric.js#L124) · [SVG](../src/loaders/inline/geometric-shapes.js#L3302) |
 | 59 | AI 创作 | [create](../src/loaders/scene/registry.js#L57) · [CSS](../src/loaders/scene/scene.css#L31) |
 | 60 | 三瓣同旋 | [atelier-ring-wedges](../src/loaders/inline/atelier.js#L639) |
 
@@ -94,14 +94,14 @@ Select an ID for the definition or an adjacent link for styles or drawing code.
 | 65 | 折纸翻面 | [kinetic-origami-tile](../src/loaders/inline/kinetic.js#L22) |
 | 66 | 四边接笔 | [kinetic-clover](../src/loaders/inline/studies.js#L197) |
 | 67 | 方阵换轨 | [kinetic-torsion](../src/loaders/inline/studies.js#L16) |
-| 68 | 经纬穿梭 | [sphere-atlas](../src/loaders/inline/spheres.js#L99) · [CSS](../src/loaders/inline/inline.css#L650) |
-| 69 | 像素表情 | [pixel-face](../src/loaders/inline/registry.js#L244) · [CSS](../src/loaders/inline/inline.css#L653) |
+| 68 | 经纬穿梭 | [sphere-atlas](../src/loaders/inline/spheres.js#L99) · [CSS](../src/loaders/inline/inline.css#L653) |
+| 69 | 像素表情 | [pixel-face](../src/loaders/inline/registry.js#L244) · [CSS](../src/loaders/inline/inline.css#L656) |
 | 70 | 流光薄膜 | [chroma-film](../src/loaders/inline/chromatic.js#L513) · [Canvas](../src/loaders/inline/chromatic.js#L271) |
-| 71 | 分区扫描 | [block-scan](../src/loaders/inline/registry.js#L260) · [CSS](../src/loaders/inline/inline.css#L693) |
+| 71 | 分区扫描 | [block-scan](../src/loaders/inline/registry.js#L260) · [CSS](../src/loaders/inline/inline.css#L696) |
 | 72 | 浮光 | [chroma-glint](../src/loaders/inline/chromatic.js#L512) · [Canvas](../src/loaders/inline/chromatic.js#L370) |
 | 73 | 银棱流光 | [chroma-signal](../src/loaders/inline/chromatic.js#L511) · [Canvas](../src/loaders/inline/signal.js#L4) |
-| 74 | 菱形扩散 | [scan-diamond](../src/loaders/inline/registry.js#L266) · [CSS](../src/loaders/inline/inline.css#L693) |
-| 75 | 像素落雨 | [scan-rain](../src/loaders/inline/registry.js#L269) · [CSS](../src/loaders/inline/inline.css#L693) |
+| 74 | 菱形扩散 | [scan-diamond](../src/loaders/inline/registry.js#L266) · [CSS](../src/loaders/inline/inline.css#L696) |
+| 75 | 像素落雨 | [scan-rain](../src/loaders/inline/registry.js#L269) · [CSS](../src/loaders/inline/inline.css#L696) |
 | 76 | 旋瓣 | [kinetic-pinion](../src/loaders/inline/sequences.js#L6) |
 | 77 | 六点换阵 | [kinetic-lattice](../src/loaders/inline/sequences.js#L28) |
 | 78 | 融墨 | [kinetic-confluence](../src/loaders/inline/sequences.js#L50) |
