@@ -1,0 +1,115 @@
+:root{
+  --background:#0b0d0e;
+  --card:var(--background);
+  --border:#1b1e21;
+  --foreground:#aeb3b8;
+  --muted-foreground:#555c64;
+  --primary:var(--foreground);
+  --text-highlight:CanvasText;
+  --loader-stroke:2px;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+
+.muted{color:var(--muted-foreground)}
+.ac{color:var(--primary)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.hstack{display:flex;align-items:center}
+.vstack{display:flex;flex-direction:column;align-items:center}
+
+.page{
+  display:grid;
+  block-size:100vh;
+  block-size:100dvh;
+  grid-template-rows:clamp(40px,7dvh,60px) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr);
+}
+.page-head{
+  display:flex;
+  align-items:center;
+  padding-inline:clamp(10px,2vw,32px);
+  border-bottom:1px solid var(--border);
+}
+.page-head h1{margin:0;min-inline-size:0}
+.page-head picture,.page-head img{display:block;max-inline-size:100%;block-size:auto}
+.page-head h1{margin:0;min-inline-size:0}
+.page-head picture,.page-head img{display:block;max-inline-size:100%;block-size:auto}
+.grid{
+  display:grid;
+  overflow:clip;
+  grid-template-columns:repeat(15,minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);
+  gap:1px;
+  background:var(--border);
+}
+.card{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-inline-size:0;
+  min-block-size:0;
+  container-type:size;
+  background:var(--card);
+}
+.card-blank{pointer-events:none}
+.card-number{
+  position:absolute;
+  inset-block-start:clamp(2px,7cqh,12px);
+  inset-inline-start:clamp(3px,8cqw,14px);
+  color:var(--foreground);
+  opacity:.7;
+  font-size:clamp(8px,15cqmin,11px);
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.card .sample{
+  --preview-size:24px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  inline-size:var(--preview-size);
+  block-size:var(--preview-size);
+  color:var(--foreground);
+}
+.loader-preview{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  inline-size:max-content;
+  white-space:nowrap;
+}
+@container (height < 55px){
+  .card .sample{margin-top:7px}
+  .card-number{top:2px;left:3px;font-size:8px}
+}
+@container (height < 39px){
+  .card .sample{margin-top:min(9px,100cqh - var(--preview-size) - 1px)}
+  .card-number{top:1px}
+}
+.card.is-text .sample{
+  inline-size:100%;
+  block-size:auto;
+  min-block-size:var(--preview-size);
+}
+.card.is-text .loader-preview{
+  max-inline-size:100%;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:min(13px,16cqw);
+  font-weight:400;
+  line-height:1.4;
+  letter-spacing:.01em;
+}
+
+.card[data-loader=stream] .loader-preview{font-size:min(13px,14cqw)}
+.card[data-loader=commit] .mono{font-size:min(13px,10cqw)!important}
+
+/* 减少动态时保留完整中间帧，仅以整体明暗提示仍在进行。 */
+@keyframes rmFade{50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){
+  .sample *,.sample *::before,.sample *::after{animation-delay:-.6s!important;animation-play-state:paused!important}
+  .sample{animation:rmFade 2.4s ease-in-out infinite}
+}
