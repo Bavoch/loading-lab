@@ -10,7 +10,7 @@
 
 [English](README.en.md)
 
-为 AI 工具设计的 101 款极简加载动效。点击任意一组，按编号查看源码。
+为 AI 工具设计的 100 款极简加载动效。点击任意一组，按编号查看源码。
 
 <a href="docs/loaders.md#01-20">
   <picture>
@@ -44,13 +44,6 @@
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/81-100.png">
     <img src="docs/gallery/81-100.webp" width="100%" alt="加载动效 81–100，查看本组源码">
-  </picture>
-</a>
-
-<a href="docs/loaders.md#101">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/101.png">
-    <img src="docs/gallery/101.webp" width="10%" alt="101 琥珀珠，查看源码">
   </picture>
 </a>
 

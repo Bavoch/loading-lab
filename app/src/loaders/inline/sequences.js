@@ -218,23 +218,20 @@ export const sequences = [
     };
   }),
 
-  // 笔尖沿星线依次抵达四角。向内传递的暗部先收进中心，外点随后补亮。
+  // 笔尖沿星线依次抵达外圈四角，向内收进中心再补亮。
   study('stellar', '星核', '生成结果', 1.6, (_, node) => {
     const core = node('path', { d: 'M0 -4.6Q.8 -.8 4.6 0Q.8 .8 0 4.6Q-.8 .8 -4.6 0Q-.8 -.8 0 -4.6Z' });
     const points = repeat(4, (i) => {
-      const xy = polar(9, (tau * i) / 4);
-      const diag = polar(7.5, (tau * (i + 0.5)) / 4);
-      return [xy, diag].map(([x, y], k) => node('circle', { cx: x, cy: y, r: k ? 1.65 : 1.95 }));
+      const [x, y] = polar(9, (tau * (i + 0.5)) / 4);
+      return node('circle', { cx: x, cy: y, r: 1.95 });
     });
     return (t) => {
       const a = 0.22 * t + 0.78 * ease(t);
       core.setAttribute('transform', `rotate(${a * 90}) scale(${0.82 + 0.42 * wave(t)})`);
-      points.forEach((pair, i) =>
-        pair.forEach((point, j) => {
-          const w = wave(t - (i + 0.5 * j) / 2);
-          point.setAttribute('opacity', 0.18 + 0.82 * w * w);
-        }),
-      );
+      points.forEach((point, i) => {
+        const w = wave(t - i / 2);
+        point.setAttribute('opacity', 0.18 + 0.82 * w * w);
+      });
     };
   }),
 ];

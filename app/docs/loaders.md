@@ -6,7 +6,7 @@
 
 Select an ID for the definition or an adjacent link for styles or drawing code.
 
-[01-20](#01-20) · [21-40](#21-40) · [41-60](#41-60) · [61-80](#61-80) · [81-100](#81-100) · [101](#101)
+[01-20](#01-20) · [21-40](#21-40) · [41-60](#41-60) · [61-80](#61-80) · [81-100](#81-100)
 
 ## 01-20
 
@@ -132,11 +132,5 @@ Select an ID for the definition or an adjacent link for styles or drawing code.
 | 98 | 明暗线 | [chroma-equinox](../src/loaders/inline/chromatic.js#L504) · [Canvas](../src/loaders/inline/optics.js#L155) |
 | 99 | 琉璃 | [chroma-lozenge](../src/loaders/inline/chromatic.js#L507) · [Canvas](../src/loaders/inline/optics.js#L221) |
 | 100 | 星核 | [kinetic-stellar](../src/loaders/inline/sequences.js#L222) |
-
-## 101
-
-| # | 名称 | 源码 · Source |
-| --- | --- | --- |
-| 101 | 琥珀珠 | [chroma-capsule](../src/loaders/inline/chromatic.js#L517) · [Canvas](../src/loaders/inline/optics.js#L262) |
 
 [行内动效 · Inline](../src/loaders/inline/registry.js) · [场景动效 · Scenes](../src/loaders/scene/registry.js) · [挂载示例 · Integration](../src/main.js)

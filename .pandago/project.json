@@ -1,0 +1,28 @@
+{
+  "name": "Loading Lab",
+  "slogan": "用 AI 打磨开发的精巧 Loading 动画素材库",
+  "description": "AI 相关工具 loading 动效实验场：随文字使用的小尺寸动效与场景化动效集中预览。",
+  "contract": {
+    "schema": 2,
+    "type": {
+      "value": "static-site",
+      "source": "inferred"
+    },
+    "icon": {
+      "path": "public/favicon.svg",
+      "source": "inferred"
+    },
+    "run": {
+      "commands": [
+        "npm run dev"
+      ],
+      "source": "verified",
+      "verified": {
+        "command": "npm run dev",
+        "verifiedAt": 1798608361114,
+        "port": 5190,
+        "target": "web"
+      }
+    }
+  }
+}

@@ -4,8 +4,8 @@ import { gallery } from './gallery.js';
 import { inlineLoaders } from './loaders/inline/registry.js';
 import { sphereLoaders } from './loaders/inline/spheres.js';
 
-test('展廊展示 101 款不同的动效，每款都有名称与可渲染内容', () => {
-  assert.equal(gallery.length, 101);
+test('展廊展示 100 款不同的动效，每款都有名称与可渲染内容', () => {
+  assert.equal(gallery.length, 100);
   assert.equal(new Set(gallery.map(item => item.id)).size, gallery.length);
   assert.equal(new Set(inlineLoaders.map(item => item.id)).size, inlineLoaders.length);
   for (const item of gallery) {
@@ -23,7 +23,6 @@ test('展廊展示 101 款不同的动效，每款都有名称与可渲染内容
     'kinetic-seam', 'kinetic-zonal', 'chroma-caustic', 'kinetic-monotype', 'chroma-ripple-glass',
     'kinetic-meridians', 'kinetic-ranks', 'chroma-equinox', 'chroma-lozenge', 'kinetic-stellar',
   ]);
-  assert.equal(gallery[100].id, 'chroma-capsule');
   for (const item of gallery.slice(75)) {
     assert.equal(item.kind, 'inline');
     assert.match(item.text, /^(?:\p{Script=Han}{2,6}|[A-Za-z]+(?: [A-Za-z]+)*)$/u, item.id);
@@ -44,7 +43,7 @@ test('扫描系列共用完整的 4×4 正方形网格', () => {
 
 test('排除已移除的作品，保留方阵换轨', () => {
   assert.equal(gallery[66].id, 'kinetic-torsion');
-  assert.ok(!gallery.some(item => ['geometric-130', 'kinetic-selvedge', 'kinetic-vacancy', 'kinetic-elbows', 'kinetic-ruled', 'atelier-compass-field', 'geometric-066', 'kinetic-exchange', 'atelier-page-turn', 'geometric-033', 'sphere-poles', 'atelier-hex-pulse', 'sphere-bands', 'sphere-helix', 'kinetic-quill', 'geometric-123', 'sphere-pulse', 'opal', 'scan-weave', 'scan-hourglass', 'chroma-ember', 'glyph-cloud', 'chroma-tide', 'geometric-034', 'geometric-073'].includes(item.id)));
+  assert.ok(!gallery.some(item => ['geometric-130', 'kinetic-selvedge', 'kinetic-vacancy', 'kinetic-elbows', 'kinetic-ruled', 'atelier-compass-field', 'geometric-066', 'kinetic-exchange', 'atelier-page-turn', 'geometric-033', 'sphere-poles', 'atelier-hex-pulse', 'sphere-bands', 'sphere-helix', 'kinetic-quill', 'geometric-123', 'sphere-pulse', 'opal', 'scan-weave', 'scan-hourglass', 'chroma-ember', 'glyph-cloud', 'chroma-tide', 'geometric-034', 'geometric-073', 'chroma-capsule'].includes(item.id)));
 });
 
 test('球面系列循环前后点集重合，减少动态时保留静态球面', () => {

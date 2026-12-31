@@ -65,7 +65,7 @@ const removedLoaders = new Set([
   'coding-reasoning-orbit', 'coding-checksum', 'coding-syntax-scan', 'geometric-029',
   'eclipse', 'firecracker', 'coding-parallel-tracks', 'geometric-137',
   'atelier-zipper-weave', 'geometric-039', 'geometric-040', 'atelier-elevator-shaft',
-  'kinetic-selvedge', 'kinetic-vacancy',
+  'kinetic-selvedge', 'kinetic-vacancy', 'chroma-capsule',
 ]);
 
 // 排序后再移除，避免其余作品重新混排。
@@ -103,7 +103,6 @@ const trailingIds = new Set([
   'kinetic-mosaic', 'chroma-focus', 'kinetic-slide', 'chroma-boreal', 'kinetic-stagger',
   'kinetic-seam', 'kinetic-zonal', 'chroma-caustic', 'kinetic-monotype', 'chroma-ripple-glass',
   'kinetic-meridians', 'kinetic-ranks', 'chroma-equinox', 'chroma-lozenge', 'kinetic-stellar',
-  'chroma-capsule',
 ]);
 const isTrailing = item => trailingIds.has(item.id);
 export const gallery = [

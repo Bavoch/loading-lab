@@ -254,7 +254,6 @@ export const lozengeRenderer = material(
       data[k + 2] = ink[2] * glass + 255 * (white + 0.48 * ice + 0.49 * lilac);
     }
   },
-  (x, y) => 0.865 - ((x + y) ** 6 + (x - y) ** 6) ** (1 / 6) * Math.SQRT1_2,
 );
 
 // 琥珀珠：沿原来的斜轴移动焦斑，圆形轮廓由共享球面提供。
