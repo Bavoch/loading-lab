@@ -52,11 +52,12 @@
 /* 亮度整圈连续升降，四格错开四分之一周期，循环处无静止段 */
 @keyframes quad{0%,100%{opacity:.26}50%{opacity:1}}
 
-/* 点阵涟漪 */
-.ld-rip{display:grid;grid-template-columns:repeat(3,1fr);gap:.125em;padding:.125em}
+/* 点阵涟漪：方块和间距共用同一单位，余量留在网格外侧。 */
+.ld-rip{--rip-unit:calc(1em / 6);display:grid;grid-template:repeat(3,var(--rip-unit)) / repeat(3,var(--rip-unit));gap:var(--rip-unit);place-content:center}
+@supports (gap:round(1em,1px)){.ld-rip{--rip-unit:round(1em / 6,1px)}}
+.ld-rip rect{opacity:.26;animation:rip 1.4s ease-in-out var(--d) infinite}
 .ld-rip i{background:currentColor;opacity:.26;animation:rip 1.4s ease-in-out var(--d) infinite}
 @keyframes rip{0%,55%,100%{opacity:.26}22%{opacity:1}}
-
 /* 月相：实心圆视觉偏重，适度内收做光学补偿 */
 .ld-moon i{position:absolute;inset:calc(1em * 2.5 / 24);border-radius:50%;overflow:hidden;background:color-mix(in srgb,currentColor 16%,transparent)}
 .ld-moon i::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:moon 2.2s cubic-bezier(.65,0,.35,1) infinite}

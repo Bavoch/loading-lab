@@ -1,32 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Loading Lab">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Loading Lab" shape-rendering="crispEdges" viewBox="0 0 1116 126" fill="#0c100e">
+  <!-- 由 node docs/brand.js 生成 -->
   <style>
-    @media (prefers-reduced-motion: no-preference) {
-      g use {
-        animation: pulse 3.36s linear calc((var(--i) - 7) * .48s) infinite;
-      }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1 }
-      5%, 95% { opacity: .955 }
-      10%, 90% { opacity: .836 }
-      15%, 85% { opacity: .685 }
-      20%, 80% { opacity: .547 }
-      25%, 75% { opacity: .449 }
-      30%, 70% { opacity: .396 }
-      35%, 65% { opacity: .376 }
-      40%, 60% { opacity: .37 }
-    }
+.ld-pixel-face :is(rect,path){transform-box:view-box}
+.ld-pf-eye-l{transform-origin:10px 11px;animation:ld-pf-eye-l 3.2s steps(1,end) infinite}
+.ld-pf-eye-r{transform-origin:14px 11px;animation:ld-pf-eye-r 3.2s steps(1,end) infinite}
+.ld-pf-m-smile{animation:ld-pf-m-smile 3.2s steps(1,end) infinite}
+.ld-pf-m-flat{opacity:0;animation:ld-pf-m-flat 3.2s steps(1,end) infinite}
+.ld-pf-m-o{opacity:0;animation:ld-pf-m-o 3.2s steps(1,end) infinite}
+@keyframes ld-pf-eye-l{
+  0%,100%{transform:none}
+  24%{transform:scaleY(.5)}
+  30%{transform:translateX(2px)}
+  46%{transform:translateX(-2px)}
+  62%{transform:none}
+}
+@keyframes ld-pf-eye-r{
+  0%,100%{transform:none}
+  24%{transform:scaleY(.5)}
+  30%{transform:translateX(2px)}
+  46%{transform:translateX(-2px)}
+  62%,100%{transform:none}
+}
+@keyframes ld-pf-m-smile{
+  0%,100%{opacity:1}
+  30%{opacity:0}
+  76%{opacity:1}
+}
+@keyframes ld-pf-m-flat{
+  0%,100%{opacity:0}
+  30%{opacity:1}
+  62%{opacity:0}
+}
+@keyframes ld-pf-m-o{
+  0%,100%{opacity:0}
+  62%{opacity:1}
+  76%{opacity:0}
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-face :is(rect,path){animation:none}
+}
   </style>
-  <defs>
-    <path id="petal" d="M6.56 3.42A1.44 1.44 0 1 1 9.44 3.42C9.44 4.27 8.48 5.34 7.06 6.04C6.69 4.98 6.56 3.78 6.56 3.42Z"/>
-  </defs>
-  <g fill="#1f2328" transform="rotate(22 8 8)">
-    <use href="#petal" transform="rotate(0 8 8)" style="--i:0"/>
-    <use href="#petal" transform="rotate(51.42857143 8 8)" style="--i:1"/>
-    <use href="#petal" transform="rotate(102.85714286 8 8)" style="--i:2"/>
-    <use href="#petal" transform="rotate(154.28571429 8 8)" style="--i:3"/>
-    <use href="#petal" transform="rotate(205.71428571 8 8)" style="--i:4"/>
-    <use href="#petal" transform="rotate(257.14285714 8 8)" style="--i:5"/>
-    <use href="#petal" transform="rotate(308.57142857 8 8)" style="--i:6"/>
-  </g>
+  <path transform="scale(18)" d="M0 0h1v1H0ZM0 1h1v1H0ZM0 2h1v1H0ZM0 3h1v1H0ZM0 4h1v1H0ZM0 5h1v1H0ZM0 6h5v1H0Z"/>
+  <svg class="brand-face ld-pixel-face" x="87" y="-21" width="168" height="168" viewBox="0 0 24 24" fill="#527c00"><path d="M7 3h10v2H7zM5 5h2v2H5zM17 5h2v2h-2zM3 7h2v10H3zM19 7h2v10h-2zM5 17h2v2H5zM17 17h2v2h-2zM7 19h10v2H7z"/><rect class="ld-pf-eye-l" x="9" y="9" width="2" height="2"/><rect class="ld-pf-eye-r" x="13" y="9" width="2" height="2"/><path class="ld-pf-m-smile" d="M7 13h2v2H7zM9 15h6v2H9zM15 13h2v2h-2z"/><rect class="ld-pf-m-flat" x="9" y="15" width="6" height="2"/><rect class="ld-pf-m-o" x="11" y="13" width="2" height="2"/></svg>
+  <path transform="scale(18)" d="M15 0h3v1H15ZM14 1h1v1H14ZM18 1h1v1H18ZM14 2h1v1H14ZM18 2h1v1H18ZM14 3h5v1H14ZM14 4h1v1H14ZM18 4h1v1H18ZM14 5h1v1H14ZM18 5h1v1H18ZM14 6h1v1H14ZM18 6h1v1H18Z"/>
+  <path transform="scale(18)" d="M20 0h4v1H20ZM20 1h1v1H20ZM24 1h1v1H24ZM20 2h1v1H20ZM24 2h1v1H24ZM20 3h1v1H20ZM24 3h1v1H24ZM20 4h1v1H20ZM24 4h1v1H24ZM20 5h1v1H20ZM24 5h1v1H24ZM20 6h4v1H20Z"/>
+  <path transform="scale(18)" d="M26 0h3v1H26ZM27 1h1v1H27ZM27 2h1v1H27ZM27 3h1v1H27ZM27 4h1v1H27ZM27 5h1v1H27ZM26 6h3v1H26Z"/>
+  <path transform="scale(18)" d="M30 0h1v1H30ZM34 0h1v1H34ZM30 1h1v1H30ZM34 1h1v1H34ZM30 2h2v1H30ZM34 2h1v1H34ZM30 3h1v1H30ZM32 3h1v1H32ZM34 3h1v1H34ZM30 4h1v1H30ZM33 4h2v1H33ZM30 5h1v1H30ZM34 5h1v1H34ZM30 6h1v1H30ZM34 6h1v1H34Z"/>
+  <path transform="scale(18)" d="M37 0h4v1H37ZM36 1h1v1H36ZM36 2h1v1H36ZM36 3h1v1H36ZM38 3h3v1H38ZM36 4h1v1H36ZM40 4h1v1H40ZM36 5h1v1H36ZM40 5h1v1H40ZM37 6h3v1H37Z"/>
+  <path transform="scale(18)" d="M45 0h1v1H45ZM45 1h1v1H45ZM45 2h1v1H45ZM45 3h1v1H45ZM45 4h1v1H45ZM45 5h1v1H45ZM45 6h5v1H45Z"/>
+  <path transform="scale(18)" d="M52 0h3v1H52ZM51 1h1v1H51ZM55 1h1v1H55ZM51 2h1v1H51ZM55 2h1v1H55ZM51 3h5v1H51ZM51 4h1v1H51ZM55 4h1v1H55ZM51 5h1v1H51ZM55 5h1v1H55ZM51 6h1v1H51ZM55 6h1v1H55Z"/>
+  <path transform="scale(18)" d="M57 0h4v1H57ZM57 1h1v1H57ZM61 1h1v1H61ZM57 2h1v1H57ZM61 2h1v1H61ZM57 3h4v1H57ZM57 4h1v1H57ZM61 4h1v1H61ZM57 5h1v1H57ZM61 5h1v1H61ZM57 6h4v1H57Z"/>
 </svg>

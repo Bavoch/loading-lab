@@ -172,33 +172,24 @@ export const equinoxRenderer = material(4.8, sphere, (surface, data, ink, t, css
   }
 });
 
-// 光瞳：镜斑沿倾斜的短椭圆掠过玻璃，入射角增大时收窄，边缘反射稍后抵达。
+// 光瞳：让冷暖光在球心重叠，转向时也不露出暗孔。
 export const focusRenderer = material(3.2, sphere, (surface, data, ink, t, cssSize) => {
   const phase = t - 0.18 * sin(2 * t);
-  const travel = sin(phase);
-  const cx = 0.42 * travel + 0.08 * cos(phase);
-  const cy = -0.3 * travel + 0.13 * cos(phase);
-  const incidence = sin(phase - 0.54) ** 2;
-  const angle = 0.81 + 0.22 * cos(phase);
-  const dx = cos(angle),
-    dy = sin(angle);
-  const rx = cos(phase),
-    ry = sin(phase);
-  const major = 0.42 + 0.2 * incidence;
-  const minor = max(2.6 / cssSize, 0.4 - 0.23 * incidence);
+  const dx = cos(phase), dy = sin(phase);
+  const shift = 0.15 * sin(t);
+  const width = max(0.13, 2.4 / cssSize);
   for (const { k, x, y, z, edge } of surface) {
-    const u = ((x - cx) * dx + (y - cy) * dy) / major;
-    const v = ((y - cy) * dx - (x - cx) * dy) / minor;
-    const distance = u * u + v * v + 0.55 * incidence * abs(v);
-    const focus = exp(-0.82 * distance);
-    const fringe = bell((distance - 0.83) / 0.52) * (0.41 + 0.29 * v);
-    const core = exp(-3.2 * ((u + 0.16) ** 2 + (v - 0.16) ** 2));
-    const reflection = 0.5 + 0.5 * (x * rx + y * ry);
-    const bevel = (1 - z) ** 3 * (0.06 + 0.25 * reflection);
-    const glass = 0.048 + 0.084 * z + edge * (0.23 + 0.48 * reflection ** 4);
-    data[k] = ink[0] * glass + 255 * (0.44 * focus + 0.76 * core + 0.32 * fringe + 0.29 * bevel);
-    data[k + 1] = ink[1] * glass + 255 * (0.74 * focus + 0.65 * core + 0.68 * fringe + 0.55 * bevel);
-    data[k + 2] = ink[2] * glass + 255 * (1.18 * focus + 0.61 * core + fringe + bevel + 0.035 * z);
+    const u = x * dx + y * dy;
+    const v = y * dx - x * dy;
+    const fold = v - shift * z + 0.38 * u * u;
+    const core = z ** 4;
+    const blue = bell((u - 0.46) / 0.44) * bell(fold / 0.38);
+    const gold = bell((u + 0.46) / 0.44) * bell(fold / 0.38);
+    const shine = 0.43 * bell(fold / width) * core;
+    const glass = 0.06 + 0.18 * edge;
+    data[k] = ink[0] * glass + 255 * (shine + 0.36 * core + 0.12 * blue + 0.86 * gold);
+    data[k + 1] = ink[1] * glass + 255 * (shine + 0.45 * core + 0.46 * blue + 0.42 * gold);
+    data[k + 2] = ink[2] * glass + 255 * (shine + 0.58 * core + 0.94 * blue + 0.06 * gold);
   }
 });
 
@@ -264,4 +255,33 @@ export const lozengeRenderer = material(
     }
   },
   (x, y) => 0.865 - ((x + y) ** 6 + (x - y) ** 6) ** (1 / 6) * Math.SQRT1_2,
+);
+
+// 琥珀珠：沿原来的斜轴移动焦斑，圆形轮廓由共享球面提供。
+const amberAxis = (x, y) => (x - y) * Math.SQRT1_2;
+export const capsuleRenderer = material(
+  2.4,
+  (x, y) => {
+    const u = amberAxis(x, y), v = amberAxis(x, -y);
+    const z = 0.54 * sqrt(max(0, 1 - x * x - y * y));
+    return { u, v, z };
+  },
+  (surface, data, ink, t, cssSize) => {
+    // 焦斑沿扁椭圆绕回，暖光稍晚跟上，避免在两端原路折返。
+    const phase = t + 0.88;
+    const center = 0.64 * sin(phase);
+    const lift = 0.23 * cos(phase);
+    const trail = 0.61 * sin(phase - 0.23);
+    const width = max(0.2, 2.6 / cssSize) + 0.09 * center * center;
+    for (const { k, u, v, z, edge } of surface) {
+      const arc = u + center * v * v * 0.48;
+      const focus = 0.76 * bell((arc - center) / width) * bell((v - lift) * 2.25);
+      const amber = bell((arc - trail) * 1.95) * (0.48 + 0.75 * z);
+      const line = 0.52 * bell((v + 0.36 - 0.28 * u * u) / width) * bell((u - trail) * 1.55);
+      const glass = 0.075 + 0.14 * z + edge * (0.32 + 0.36 * amber);
+      data[k] = ink[0] * glass + 255 * (0.92 * amber + focus + 0.69 * line);
+      data[k + 1] = ink[1] * glass + 255 * (0.32 * amber + focus + 0.62 * line);
+      data[k + 2] = ink[2] * glass + 255 * (0.16 * amber + 0.73 * focus + 0.76 * line);
+    }
+  },
 );

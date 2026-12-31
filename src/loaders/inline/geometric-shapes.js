@@ -1,3 +1,4 @@
+import { nine, sixteen, perimeter } from './square-grid.js';
 // 保留用户附件的几何构造与连续时间公式，实例由宿主挂载和调度。
 const INK = 'currentColor';
 const INK_35 = 'var(--geo-mid)';
@@ -26,28 +27,13 @@ function describeArc(cx, cy, r, startRad, endRad) {
 export const geometricShapes = [
   // 001 · 3x3 Harmonic Wave Grid
   (svg, updaters, el) => {
-    
-    const coords = [3, 12, 21];
-    const items = [];
-    for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 3; c++) {
-        const rect = el('rect', {
-          x: -2, y: -2, width: 4, height: 4, fill: INK
-        });
-        svg.appendChild(rect);
-        items.push({ el: rect, cx: coords[c], cy: coords[r], diag: r + c });
-      }
-    }
-    updaters.push((t) => {
-      const phase = t * 3.4;
-      for (const d of items) {
-        const w = (Math.sin(phase - d.diag * 0.72) + 1) * 0.5;
-        const s = 0.52 + w * 0.56;
-        d.el.setAttribute('transform', `translate(${d.cx} ${d.cy}) scale(${s.toFixed(3)})`);
-        d.el.setAttribute('opacity', (0.16 + w * 0.84).toFixed(3));
-      }
-    });
-          
+    const cells = nine.map(shape => el('rect', { ...shape, fill: INK }));
+    svg.append(...cells);
+    updaters.push(t => cells.forEach((cell, i) => {
+      const diagonal = i%3 + Math.floor(i/3);
+      const w = (Math.sin(t * 3.4 - diagonal * 0.72) + 1) / 2;
+      cell.setAttribute('opacity', 0.16 + 0.84 * w ** 1);
+    }));
   },
   // 002 · 2x2 Cyclic Slide Swap
   (svg, updaters, el) => {
@@ -103,30 +89,12 @@ export const geometricShapes = [
   },
   // 004 · 3x3 Perimeter Chase
   (svg, updaters, el) => {
-    
-    svg.appendChild(el('rect', { x: 10, y: 10, width: 4, height: 4, fill: INK_14 }));
-    const ring = [
-      { x: 5, y: 5 }, { x: 12, y: 5 }, { x: 19, y: 5 },
-      { x: 19, y: 12 }, { x: 19, y: 19 }, { x: 12, y: 19 },
-      { x: 5, y: 19 }, { x: 5, y: 12 }
-    ];
-    const squares = ring.map((p) => {
-      const r = el('rect', {
-        x: -2, y: -2, width: 4, height: 4, fill: INK
-      });
-      svg.appendChild(r);
-      return { el: r, x: p.x, y: p.y };
-    });
-    updaters.push((t) => {
-      const head = t * 5.2;
-      for (let i = 0; i < 8; i++) {
-        const w = (Math.sin(head - i * (TAU / 8)) + 1) * 0.5;
-        const s = 0.55 + Math.pow(w, 1.4) * 0.55;
-        squares[i].el.setAttribute('transform', `translate(${squares[i].x} ${squares[i].y}) scale(${s.toFixed(3)})`);
-        squares[i].el.setAttribute('opacity', (0.14 + Math.pow(w, 1.5) * 0.86).toFixed(3));
-      }
-    });
-          
+    const cells = nine.map(shape => el('rect', { ...shape, fill: INK, opacity: 0.14 }));
+    svg.append(...cells);
+    updaters.push(t => perimeter.forEach((index, i) => {
+      const w = (Math.sin(t * 5.2 - i * TAU / 8) + 1) / 2;
+      cells[index].setAttribute('opacity', 0.14 + w ** 1.5 * 0.86);
+    }));
   },
   // 005 · 2x2 Shape Morph Matrix
   (svg, updaters, el) => {
@@ -1167,18 +1135,11 @@ export const geometricShapes = [
   },
   // 045 · 3x3 Sliding Tile Matrix
   (svg, updaters, el) => {
-    const slots = [
-      [11.5, 11.5], [20.5, 11.5], [29.5, 11.5],
-      [29.5, 20.5], [29.5, 29.5], [20.5, 29.5],
-      [11.5, 29.5], [11.5, 20.5]
-    ];
-    
-    svg.appendChild(el('rect', {
-      x: 20.5, y: 20.5, width: 7, height: 7, fill: INK, opacity: 0.22
-    }));
+    const slots = perimeter.map(i => [nine[i].x, nine[i].y]);
+    svg.appendChild(el('rect', { ...nine[4], fill: INK, opacity: 0.22 }));
     const tiles = [];
     for (let i = 0; i < 7; i++) {
-      const r = el('rect', { width: 7, height: 7, fill: INK });
+      const r = el('rect', { ...nine[i], fill: INK });
       svg.appendChild(r);
       tiles.push(r);
     }
@@ -1762,33 +1723,33 @@ export const geometricShapes = [
   // 067 · Audio Waveform Ribbon
   (svg, updaters, el) => {
     
-    const defs = el('defs');
-    const clip = el('clipPath', { id: 'ld-geo-l67-clip' });
-    clip.appendChild(el('circle', { cx: 12, cy: 12, r: 10.5 }));
-    defs.appendChild(clip);
-    svg.appendChild(defs);
     svg.appendChild(el('circle', {
       cx: 12, cy: 12, r: 10.5, stroke: INK_35, 'stroke-width': 2
     }));
     const wave = el('path', {
-      stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round', 'clip-path': 'url(#ld-geo-l67-clip)'
+      stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
     });
     svg.appendChild(wave);
+
+    // 两端落在圆环中线上，水平切入，让圆头完整贴合外圈。
+    const steps = 28;
+    const samples = Array.from({ length: steps + 1 }, (_, i) => {
+      const u = i / steps;
+      return { x: 1.5 + 21 * u, angle: u * TAU * 2.2, weight: Math.sin(u * Math.PI) ** 1.25 };
+    });
     updaters.push((t) => {
       const amp = 4.5 + Math.sin(t * 2.2) * 2.5;
       const phase = t * 4.8;
-      let d = '';
-      const steps = 36;
-      for (let i = 0; i <= steps; i++) {
-        const u = i / steps;
-        const x = 1 + u * 22;
-        const env = Math.pow(Math.sin(u * Math.PI), 0.65);
-        const y = 12 + Math.sin(u * TAU * 2.2 - phase) * amp * env;
-        d += (i === 0 ? 'M ' : 'L ') + `${x.toFixed(2)} ${y.toFixed(2)} `;
+      const y = samples.map(({ angle, weight }) => 12 + Math.sin(angle - phase) * amp * weight);
+      // 每段宽 0.75，控制柄取段宽的 1/3，S 镜像前一段的切线。
+      let d = 'M 1.5 12 C 1.75 12';
+      for (let i = 1; i <= steps; i++) {
+        const x = samples[i].x;
+        const dy = i === steps ? 0 : (y[i + 1] - y[i - 1]) / 6;
+        d += `${i === 1 ? ' ' : ' S '}${x - 0.25} ${(y[i] - dy).toFixed(3)} ${x} ${y[i].toFixed(3)}`;
       }
       wave.setAttribute('d', d);
     });
-          
   },
   // 068 · Context Concentric Sonar
   (svg, updaters, el) => {
@@ -1815,28 +1776,13 @@ export const geometricShapes = [
   },
   // 069 · Token Matrix Cascade
   (svg, updaters, el) => {
-    
-    const coords = [3, 12, 21];
-    const cells = [];
-    for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 3; c++) {
-        const sq = el('rect', {
-          x: -2, y: -2, width: 4, height: 4, fill: INK
-        });
-        svg.appendChild(sq);
-        cells.push({ el: sq, x: coords[c], y: coords[r], idx: r + c });
-      }
-    }
-    updaters.push((t) => {
-      const phase = t * 4.0;
-      for (const item of cells) {
-        const w = (Math.sin(phase - item.idx * 0.85) + 1) * 0.5;
-        const s = 0.58 + w * 0.48;
-        item.el.setAttribute('transform', `translate(${item.x} ${item.y}) scale(${s.toFixed(3)})`);
-        item.el.setAttribute('opacity', (0.16 + Math.pow(w, 1.3) * 0.84).toFixed(3));
-      }
-    });
-          
+    const cells = nine.map(shape => el('rect', { ...shape, fill: INK }));
+    svg.append(...cells);
+    updaters.push(t => cells.forEach((cell, i) => {
+      const diagonal = i%3 + Math.floor(i/3);
+      const w = (Math.sin(t * 4 - diagonal * 0.85) + 1) / 2;
+      cell.setAttribute('opacity', 0.16 + 0.84 * w ** 1.3);
+    }));
   },
   // 070 · Orbiting Thought Satellites
   (svg, updaters, el) => {
@@ -1950,9 +1896,7 @@ export const geometricShapes = [
       ['10', '10', '10', '10'],
       ['00', '11', '11', '00'],
     ];
-    const cells = Array.from({ length: 16 }, (_, i) => el('rect', {
-      x: 3 + i % 4 * 5, y: 3 + Math.floor(i / 4) * 5, width: 3, height: 3, fill: INK,
-    }));
+    const cells = sixteen.map(shape => el('rect', { ...shape, fill: INK }));
     svg.append(...cells);
     let previous = -1;
     updaters.push(t => {
@@ -2321,24 +2265,19 @@ export const geometricShapes = [
     
     const spark = el('path', { fill: INK });
     svg.appendChild(spark);
-    const arcs = [0, 1, 2].map(() => {
-      const p = el('path', {
-        stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round'
-      });
-      svg.appendChild(p);
-      return p;
+    const ring = el('circle', {
+      cx: 12, cy: 12, r: 10, fill: 'none', stroke: INK, 'stroke-width': 2
     });
+    svg.appendChild(ring);
     updaters.push((t) => {
-      const w = easeInOutSine((Math.sin(t * 2.6) + 1) * 0.5);
+      const phase = t * 2.6;
+      const w = easeInOutSine((Math.sin(phase) + 1) * 0.5);
+      // 外圈比星芒晚约 0.2 秒舒展，始终保持闭合。
+      const pulse = easeInOutSine((Math.sin(phase - 0.52) + 1) * 0.5);
+      ring.setAttribute('r', (8.5 + 2 * pulse).toFixed(2));
       const R = 4 + w * 2;
       const d = `M 12 ${(12 - R).toFixed(2)} Q 12 12 ${(12 + R).toFixed(2)} 12 Q 12 12 12 ${(12 + R).toFixed(2)} Q 12 12 ${(12 - R).toFixed(2)} 12 Q 12 12 12 ${(12 - R).toFixed(2)} Z`;
       spark.setAttribute('d', d);
-      const rot = t * 1.4;
-      const span = 0.65 + w * 0.55;
-      for (let i = 0; i < 3; i++) {
-        const c = rot + i * (TAU / 3);
-        arcs[i].setAttribute('d', describeArc(12, 12, 10, c - span / 2, c + span / 2));
-      }
     });
           
   },
@@ -2837,29 +2776,16 @@ export const geometricShapes = [
   },
   // 107 · Checkered Optical Wave
   (svg, updaters, el) => {
-    
-    const coords = [3, 9, 15, 21];
-    const items = [];
-    for (let r = 0; r < 4; r++) {
-      for (let c = 0; c < 4; c++) {
-        if ((r + c) % 2 === 0) {
-          const sq = el('rect', { x: -2, y: -2, width: 4, height: 4, fill: INK });
-          svg.appendChild(sq);
-          items.push({ el: sq, x: coords[c], y: coords[r], diag: r + c });
-        }
-      }
-    }
-    updaters.push((t) => {
-      const phase = t * 3.2;
-      for (const it of items) {
-        const w = (Math.sin(phase - it.diag * 0.65) + 1) * 0.5;
-        const deg = w * 45;
-        const sc = 0.68 + w * 0.42;
-        it.el.setAttribute('transform', `translate(${it.x} ${it.y}) rotate(${deg.toFixed(2)}) scale(${sc.toFixed(3)})`);
-        it.el.setAttribute('opacity', (0.3 + w * 0.7).toFixed(3));
-      }
+    const cells = sixteen.map((shape, i) => {
+      const diagonal = i%4 + Math.floor(i/4);
+      const cell = el('rect', { ...shape, fill: INK });
+      if (diagonal%2 === 0) svg.appendChild(cell);
+      return { cell, diagonal };
     });
-          
+    updaters.push(t => cells.forEach(({ cell, diagonal }) => {
+      const w = (Math.sin(t * 3.2 - diagonal * 0.65) + 1) / 2;
+      cell.setAttribute('opacity', 0.3 + w * 0.7);
+    }));
   },
   // 108 · Prime-Ratio Concentric Arcs
   (svg, updaters, el) => {

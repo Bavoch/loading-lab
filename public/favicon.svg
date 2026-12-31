@@ -1,33 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Loading Lab">
-  <style>
-    /* 仅标题引用 #motion，标签页和减少动态模式保持纯白。 */
-    @media (prefers-reduced-motion: no-preference) {
-      #motion:target use {
-        animation: pulse 3.36s linear calc((var(--i) - 7) * .48s) infinite;
-      }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1 }
-      5%, 95% { opacity: .955 }
-      10%, 90% { opacity: .836 }
-      15%, 85% { opacity: .685 }
-      20%, 80% { opacity: .547 }
-      25%, 75% { opacity: .449 }
-      30%, 70% { opacity: .396 }
-      35%, 65% { opacity: .376 }
-      40%, 60% { opacity: .37 }
-    }
-  </style>
-  <defs>
-    <path id="petal" d="M6.56 3.42A1.44 1.44 0 1 1 9.44 3.42C9.44 4.27 8.48 5.34 7.06 6.04C6.69 4.98 6.56 3.78 6.56 3.42Z"/>
-  </defs>
-  <g id="motion" fill="#ffffff" transform="rotate(22 8 8)">
-    <use href="#petal" transform="rotate(0 8 8)" style="--i:0"/>
-    <use href="#petal" transform="rotate(51.42857143 8 8)" style="--i:1"/>
-    <use href="#petal" transform="rotate(102.85714286 8 8)" style="--i:2"/>
-    <use href="#petal" transform="rotate(154.28571429 8 8)" style="--i:3"/>
-    <use href="#petal" transform="rotate(205.71428571 8 8)" style="--i:4"/>
-    <use href="#petal" transform="rotate(257.14285714 8 8)" style="--i:5"/>
-    <use href="#petal" transform="rotate(308.57142857 8 8)" style="--i:6"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Loading Lab" shape-rendering="crispEdges" viewBox="1 1 22 22" data-pandago-background="transparent" fill="#bbff2b">
+  <!-- 由 node docs/brand.js 生成 -->
+  <path d="M7 3h10v2H7zM5 5h2v2H5zM17 5h2v2h-2zM3 7h2v10H3zM19 7h2v10h-2zM5 17h2v2H5zM17 17h2v2h-2zM7 19h10v2H7z"/><rect class="ld-pf-eye-l" x="9" y="9" width="2" height="2"/><rect class="ld-pf-eye-r" x="13" y="9" width="2" height="2"/><path class="ld-pf-m-smile" d="M7 13h2v2H7zM9 15h6v2H9zM15 13h2v2h-2z"/>
 </svg>

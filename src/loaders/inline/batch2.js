@@ -1,11 +1,12 @@
+import { nine, squareGrid } from './square-grid.js';
 // 随文字组扩展（25 款）：面向对话助手、知识检索、内容创作、Agent 编排等各类 AI 工具。
 const star4 = 'M12 1C12.6 8 16 11.4 23 12C16 12.6 12.6 16 12 23C11.4 16 8 12.6 1 12C8 11.4 11.4 8 12 1Z';
 const hex = 'M8 1.5 13.6 4.75v6.5L8 14.5 2.4 11.25v-6.5Z';
 const tri = 'M8 2.2 13.8 12.6H2.2Z';
 const zigzag = 'M1.5 9.5H5.5L7.5 4.5L10.5 12L12.5 6.5L14.5 9.5H20.5';
 
-const snakeOrder = [0, 1, 2, 5, 4, 3, 6, 7, 8].map((o) => `<i style="--o:${o}"></i>`).join('');
-const diagOrder = [0, 1, 2, 1, 2, 3, 2, 3, 4].map((d) => `<i style="--d:${d}"></i>`).join('');
+const snakeOrder = [0, 1, 2, 5, 4, 3, 6, 7, 8];
+const matrix = (name, attrs) => squareGrid(nine, 'ld-m3 ld-' + name, attrs);
 const dialTicks = Array.from({ length: 8 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
 const bscanBars = Array.from({ length: 4 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
 const bmatDots = [0, 3, 1, 4, 2, 5].map((i) => `<i style="--i:${i}"></i>`).join('');
@@ -37,12 +38,12 @@ export const inlineLoadersBatch2 = [
 
 
   // D. 矩阵与像素秩序
-  { id: 'matrix-snake', name: '蛇形游走', text: '逐段扫描', nativeGeometry: true, html: `<span class="ld ld-m3 ld-snake">${snakeOrder}</span>` },
-  { id: 'matrix-diag', name: '对角扫描', text: '梳理脉络', nativeGeometry: true, html: `<span class="ld ld-m3 ld-diag">${diagOrder}</span>` },
+  { id: 'matrix-snake', name: '蛇形游走', text: '逐段扫描', nativeGeometry: true, html: matrix('snake', i => `style="--o:${snakeOrder[i]}"`) },
+  { id: 'matrix-diag', name: '对角扫描', text: '梳理脉络', nativeGeometry: true, html: matrix('diag', i => `style="--d:${i%3 + Math.floor(i/3)}"`) },
   { id: 'matrix-corners', name: '四角呼应', text: '聚合上下文', nativeGeometry: true,
-    html: '<span class="ld ld-m3 ld-corners"><i class="c"></i><i></i><i class="c"></i><i></i><i class="m"></i><i></i><i class="c"></i><i></i><i class="c"></i></span>' },
+    html: matrix('corners', i => i === 4 ? 'class="m"' : i%2 ? '' : 'class="c"') },
   { id: 'matrix-cross', name: '十字扫掠', text: '交叉比对',
-    html: '<span class="ld ld-m3 ld-mcross"><i></i><i class="v"></i><i></i><i class="h"></i><i class="x"></i><i class="h"></i><i></i><i class="v"></i><i></i></span>' },
+    html: matrix('mcross', i => `class="${['','v','','h','x','h','','v',''][i]}"`) },
   { id: 'grid-shuffle', name: '三格移位', text: '重排顺序', html: '<span class="ld ld-shuf"><i></i><i></i><i></i></span>' },
   { id: 'bar-scan', name: '竖栏扫过', text: '检索目录', nativeGeometry: true, html: `<span class="ld ld-bscan">${bscanBars}</span>` },
   { id: 'two-by-three', name: '盲文微阵', text: '编码特征', html: `<span class="ld ld-bmat">${bmatDots}</span>` },

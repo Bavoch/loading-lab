@@ -5,6 +5,7 @@ import { signalRenderer } from './signal.js';
 import {
   quartzRenderer, borealRenderer, causticRenderer,
   equinoxRenderer, focusRenderer, rippleGlassRenderer, lozengeRenderer,
+  capsuleRenderer,
 } from './optics.js';
 import { clockFor } from './geometric.js';
 
@@ -513,6 +514,7 @@ const specs = [
   ['nacre', '珠光浮动', '生成画面', nacreRenderer, 24],
   ['aurora-ribbon', '极光丝环', '正在思考', buildAuroraRibbon],
   ['prism-weave', '棱镜涡带', '深度推理', buildPrismWeave],
+  ['capsule', '琥珀珠', '封装应用', capsuleRenderer, 24],
 ];
 
 export const chromaticLoaders = specs.map(([id, name, text, build, inlineSize, loaderId = `chroma-${id}`]) => ({

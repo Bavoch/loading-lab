@@ -1,14 +1,16 @@
+<h1>
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/icon-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/icon-light-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/icon-light.svg">
-  <img src="docs/icon-light.svg" width="44" height="44" alt="Loading Lab">
+  <img src="docs/icon-light.svg" width="310" height="35" alt="Loading Lab">
 </picture>
-
-# Loading Lab
+</h1>
 
 [简体中文](README.md)
 
-100 minimal loading animations for AI tools. Click a group to look up a loader’s source code by number.
+101 minimal loading animations for AI tools. Click a group to look up a loader’s source code by number.
 
 <a href="docs/loaders.md#01-20">
   <picture>
@@ -42,6 +44,13 @@
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/81-100.png">
     <img src="docs/gallery/81-100.webp" width="100%" alt="Loaders 81–100. View source code for this group.">
+  </picture>
+</a>
+
+<a href="docs/loaders.md#101">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/101.png">
+    <img src="docs/gallery/101.webp" width="10%" alt="101 Amber Bead. View source code.">
   </picture>
 </a>
 

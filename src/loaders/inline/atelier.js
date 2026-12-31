@@ -138,45 +138,21 @@ const specs = [
     });
   }],
 
-  // 73 · 弧线传珠：三锚点间的高低双弧抛接杂耍，落地瞬间微闪回传
-  ['arc-toss', '弧线传珠', '接力处理', (svg, updaters, el) => {
-    const xs = [4.5, 12, 19.5];
-    const anchors = xs.map((x) => {
-      const c = el('circle', { cx: x, cy: 17.5, r: 1.35, fill: MID });
-      svg.appendChild(c);
-      return c;
-    });
-    const ballA = el('circle', { r: 2.1, fill: INK });
-    const ballB = el('circle', { r: 1.7, fill: INK });
-    svg.append(ballB, ballA);
+  // 三点交编：左右两组共用中间一席，换位落稳后再切换旋心。
+  ['arc-toss', '三点交编', '重排结果', (svg, updaters, el) => {
+    const dots = [4, 12, 20].map((cx) => el('circle', { cx, cy: 12, r: 2.5, fill: INK }));
+    svg.append(...dots);
 
     updaters.push((t) => {
-      const u = (t % 1.8) / 1.8;
-      // 两球同轨错开 1/3 周期，最近时中心间距正好 5px，全程不接触
-      const hop = (p) => {
-        if (p < 0.5) {
-          const q = p * 2;
-          return [lerp(4.5, 12, q), 17.5 - Math.sin(q * Math.PI) * 9.5];
-        }
-        const q = (p - 0.5) * 2;
-        return [lerp(12, 19.5, q), 17.5 - Math.sin(q * Math.PI) * 9.5];
-      };
-      const [ax, ay] = hop(u);
-      const bp = (u + 1 / 3) % 1;
-      const [bx, by] = hop(bp);
-
-      ballA.setAttribute('cx', ax.toFixed(2));
-      ballA.setAttribute('cy', ay.toFixed(2));
-      ballB.setAttribute('cx', bx.toFixed(2));
-      ballB.setAttribute('cy', by.toFixed(2));
-      // 小球换位瞬间淡出，避免看见它从右端跳回左端
-      ballB.setAttribute('opacity', (0.9 * Math.abs(Math.sin(bp * Math.PI))).toFixed(3));
-
-      const hits = [Math.min(u, 1 - u), Math.abs(u - 0.5), Math.min(u, 1 - u)];
-      anchors.forEach((a, i) => {
-        const flash = Math.max(0, 1 - hits[i] * 8);
-        a.setAttribute('opacity', (0.28 + flash * 0.72).toFixed(3));
-        a.setAttribute('r', (1.2 + flash * 0.7).toFixed(2));
+      const beat = (t / 0.8) % 2;
+      const pair = Math.floor(beat);
+      const angle = Math.PI * holdEase(beat - pair, 0, 0.94, easeInOutSine);
+      const dx = 4 * Math.cos(angle);
+      const dy = 6 * Math.sin(angle) * (pair ? -1 : 1);
+      dots.forEach((dot, i) => {
+        const side = i === pair ? -1 : i === pair + 1 ? 1 : 0;
+        dot.setAttribute('cx', side ? 8 + 8 * pair + side * dx : 4 + 8 * i);
+        dot.setAttribute('cy', 12 + side * dy);
       });
     });
   }],
@@ -211,24 +187,21 @@ const specs = [
     });
   }],
 
-  // 75 · 轻羽落摆：双片极简短羽错相从上方左右摇曳缓降，模拟真实空气阻尼飘落
-  ['leaf-drift', '轻羽落摆', '沉淀结果', (svg, updaters, el) => {
-    const feathers = [0, 0.5].map(() => {
-      const l = el('line', { x1: -3.4, y1: 0, x2: 3.4, y2: 0, stroke: INK, 'stroke-width': 2.1, 'stroke-linecap': 'round' });
-      svg.appendChild(l);
-      return l;
-    });
+  // 横线移隙：圆头各占一格，端点相距六格才有四格净留白。
+  ['leaf-drift', '横线移隙', '提炼要点', (svg, updaters, el) => {
+    const stroke = {
+      y1: 12, y2: 12, stroke: INK,
+      'stroke-width': 2,
+      'stroke-linecap': 'round',
+    };
+    const left = el('line', { ...stroke, x1: 2 });
+    const right = el('line', { ...stroke, x2: 22 });
+    svg.append(left, right);
+
     updaters.push((t) => {
-      feathers.forEach((f, i) => {
-        const u = ((t * 0.45) + i * 0.5) % 1;
-        const y = lerp(4, 20, u);
-        const sway = Math.sin(u * TAU * 1.5);
-        const x = 12 + sway * 5.2;
-        const tilt = Math.cos(u * TAU * 1.5) * 26;
-        const fade = clamp(Math.min(u / 0.18, (1 - u) / 0.22), 0, 1);
-        f.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${tilt.toFixed(1)})`);
-        f.setAttribute('opacity', fade.toFixed(3));
-      });
+      const center = 12 - 5 * Math.cos(TAU * t / 2);
+      left.setAttribute('x2', center - 3);
+      right.setAttribute('x1', center + 3);
     });
   }],
 

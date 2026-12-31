@@ -4,8 +4,8 @@ import { gallery } from './gallery.js';
 import { inlineLoaders } from './loaders/inline/registry.js';
 import { sphereLoaders } from './loaders/inline/spheres.js';
 
-test('展廊展示 100 款不同的动效，每款都有名称与可渲染内容', () => {
-  assert.equal(gallery.length, 100);
+test('展廊展示 101 款不同的动效，每款都有名称与可渲染内容', () => {
+  assert.equal(gallery.length, 101);
   assert.equal(new Set(gallery.map(item => item.id)).size, gallery.length);
   assert.equal(new Set(inlineLoaders.map(item => item.id)).size, inlineLoaders.length);
   for (const item of gallery) {
@@ -17,12 +17,13 @@ test('展廊展示 100 款不同的动效，每款都有名称与可渲染内容
     'scan-diamond', 'scan-rain',
     'kinetic-pinion', 'kinetic-lattice', 'kinetic-confluence', 'kinetic-ligature', 'kinetic-whorl',
   ]);
-  assert.deepEqual(gallery.slice(80).map(item => item.id), [
+  assert.deepEqual(gallery.slice(80, 100).map(item => item.id), [
     'kinetic-weft', 'chroma-quartz', 'kinetic-folio', 'kinetic-systole', 'kinetic-trine',
     'kinetic-mosaic', 'chroma-focus', 'kinetic-slide', 'chroma-boreal', 'kinetic-stagger',
     'kinetic-seam', 'kinetic-zonal', 'chroma-caustic', 'kinetic-monotype', 'chroma-ripple-glass',
     'kinetic-meridians', 'kinetic-ranks', 'chroma-equinox', 'chroma-lozenge', 'kinetic-stellar',
   ]);
+  assert.equal(gallery[100].id, 'chroma-capsule');
   for (const item of gallery.slice(75)) {
     assert.equal(item.kind, 'inline');
     assert.match(item.text, /^(?:\p{Script=Han}{2,6}|[A-Za-z]+(?: [A-Za-z]+)*)$/u, item.id);

@@ -64,28 +64,26 @@
 /* D. 矩阵与像素秩序 */
 
 /* 3x3 通用基底 */
-.ld-m3{display:grid;grid-template-columns:repeat(3,calc(1em * 6 / 24));gap:calc(1em * 2 / 24);padding:calc(1em / 24)}
-.ld-snake,.ld-diag,.ld-corners{grid-template-columns:repeat(3,1fr);gap:.125em;padding:.125em}
-.ld-m3 i{background:currentColor;opacity:.15}
+.ld-m3 rect{opacity:.15}
 
 /* 蛇形游走 */
-.ld-snake i{animation:b2-snk 1.8s linear infinite;animation-delay:calc(var(--o)*.2s)}
-@keyframes b2-snk{0%{opacity:1;background:var(--primary)}26%,100%{opacity:.15;background:currentColor}}
+.ld-snake rect{animation:b2-snk 1.8s linear infinite;animation-delay:calc(var(--o)*.2s)}
+@keyframes b2-snk{0%{opacity:1;fill:var(--primary)}26%,100%{opacity:.15;fill:currentColor}}
 
 /* 对角扫描 */
-.ld-diag i{animation:b2-diag 1.5s ease-in-out infinite;animation-delay:calc(var(--d)*.14s)}
-@keyframes b2-diag{0%,55%,100%{opacity:.15;background:currentColor}20%{opacity:1;background:var(--primary)}}
+.ld-diag rect{animation:b2-diag 1.5s ease-in-out infinite;animation-delay:calc(var(--d)*.14s)}
+@keyframes b2-diag{0%,55%,100%{opacity:.15;fill:currentColor}20%{opacity:1;fill:var(--primary)}}
 
 /* 四角呼应 */
 .ld-corners .c{animation:b2-cor-a 1.6s ease-in-out infinite}
 .ld-corners .m{animation:b2-cor-b 1.6s ease-in-out infinite}
-@keyframes b2-cor-a{0%,100%{opacity:1;background:var(--primary)}50%{opacity:.15;background:currentColor}}
-@keyframes b2-cor-b{0%,100%{opacity:.15;background:currentColor}50%{opacity:1;background:var(--primary)}}
+@keyframes b2-cor-a{0%,100%{opacity:1;fill:var(--primary)}50%{opacity:.15;fill:currentColor}}
+@keyframes b2-cor-b{0%,100%{opacity:.15;fill:currentColor}50%{opacity:1;fill:var(--primary)}}
 
 /* 十字扫掠 */
 .ld-mcross .h{animation:b2-mc-a 1.6s ease-in-out infinite}
 .ld-mcross .v{animation:b2-mc-b 1.6s ease-in-out infinite}
-.ld-mcross .x{opacity:.85;background:var(--primary)}
+.ld-mcross .x{opacity:.85;fill:var(--primary)}
 @keyframes b2-mc-a{0%,100%{opacity:.95}50%{opacity:.15}}
 @keyframes b2-mc-b{0%,100%{opacity:.15}50%{opacity:.95}}
 

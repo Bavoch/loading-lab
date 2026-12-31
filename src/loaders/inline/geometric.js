@@ -8,10 +8,12 @@ export function clockFor(doc) {
   if (clocks.has(doc)) return clocks.get(doc);
   const win = doc.defaultView;
   const media = win.matchMedia('(prefers-reduced-motion: reduce)');
+  // Chromium 可能在 change 派发前因逐帧读取 matches 而跳过通知，导致停在任意一帧。
+  let reduced = media.matches;
   const entries = new Map();
   let frame = 0;
   let last = null;
-  const active = () => !doc.hidden && !media.matches && [...entries.values()].some(e => e.visible && e.update);
+  const active = () => !doc.hidden && !reduced && [...entries.values()].some(e => e.visible && e.update);
   const tick = now => {
     frame = 0;
     if (!active()) { last = null; return; }
@@ -48,7 +50,8 @@ export function clockFor(doc) {
     sync();
   };
   const motion = () => {
-    if (media.matches) {
+    reduced = media.matches;
+    if (reduced) {
       for (const entry of entries.values()) {
         entry.time = 0.6;
         entry.update?.(entry.time);
@@ -126,7 +129,7 @@ const labels = [
 
 export const geometricLoaders = labels.map(([name, text], index) => {
   const number = String(index + 1).padStart(3, '0');
-  const nativeGeometry = new Set(['001', '003', '004', '006', '008', '011', '013', '015', '016', '017', '022', '026', '029', '033', '034', '037', '038', '039', '040', '041', '055', '059', '063', '065', '066', '067', '068', '069', '072', '073', '074', '076', '079', '086', '090', '107', '110', '112', '117', '123', '126', '129', '130', '135', '137']).has(number);
+  const nativeGeometry = new Set(['001', '003', '004', '006', '008', '011', '013', '015', '016', '017', '022', '026', '029', '033', '034', '037', '038', '039', '040', '041', '045', '055', '059', '063', '065', '066', '067', '068', '069', '072', '073', '074', '076', '079', '086', '090', '107', '110', '112', '117', '123', '126', '129', '130', '135', '137']).has(number);
   return {
     id: `geometric-${number}`, name, text, nativeGeometry,
     html: `<svg class="ld ld-geometric" data-geometric="${number}" viewBox="0 0 ${nativeGeometry ? 24 : 48} ${nativeGeometry ? 24 : 48}" fill="none" aria-hidden="true" focusable="false"></svg>`,
