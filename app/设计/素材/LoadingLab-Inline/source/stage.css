@@ -1,0 +1,21 @@
+:root{
+ --paper:#f1f4eb;--ink:#0b0e0f;--acid:#bbff2b;--metal:#bbbfb9;
+ --foreground:var(--paper);--background:var(--ink);
+ --text-highlight:#fff;--mono:Menlo,monospace;
+ color-scheme:dark;
+}
+body{overflow:hidden;font:500 32px/1 "Helvetica Neue",sans-serif}
+section,.panel{position:absolute;inset:0;overflow:hidden;background:var(--background);color:var(--foreground)}
+.center{
+ position:absolute;top:50%;left:50%;width:max-content;height:max-content;
+ display:flex;align-items:center;justify-content:center;translate:-50% -50%;
+}
+.plane{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.word{font-family:var(--mono);letter-spacing:-.055em;font-weight:500;line-height:1.26}
+.lime{--foreground:var(--acid);--primary:var(--acid);color:var(--foreground)}
+.dark{--foreground:var(--ink);--primary:var(--ink);color:var(--foreground)}
+.pale{--foreground:var(--paper);--primary:var(--paper);color:var(--foreground)}
+.light{--foreground:var(--ink);--primary:var(--ink);--background:var(--paper)}
+.green{--foreground:var(--ink);--primary:var(--ink);--background:var(--acid)}
+
+.night{--background:var(--ink);--foreground:var(--paper);--primary:var(--paper)}

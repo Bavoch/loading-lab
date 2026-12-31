@@ -1,0 +1,19 @@
+.brand>svg{width:1116px;height:126px;display:block;overflow:visible}
+.brand>svg,.brand .brand-face{shape-rendering:geometricPrecision}
+.address{font:400 40px/1 var(--mono);letter-spacing:-.035em}
+.status{font:500 160px/1.25 "PingFang SC","Helvetica Neue",sans-serif;letter-spacing:-.025em;white-space:nowrap}
+.green,.light{--text-highlight:var(--ink)}
+section{--muted-foreground:var(--foreground)}
+.lime{--text-highlight:var(--acid)}
+
+.status>span{display:inline-block;vertical-align:top}
+.status{font-variant-ligatures:none}
+.plane{transform-origin:0 0}
+
+.request{font:400 142px/1.33 "PingFang SC",sans-serif;letter-spacing:-.035em;padding:62px 88px 62px 98px;border-radius:178px 178px 34px 178px;background:#222627;color:var(--paper)}
+.conversation{--paper:#f3f5ee}
+.conversation .status{font-weight:400}
+
+.tagline{font-size:46px;font-weight:400;letter-spacing:.03em}
+.address{font-size:34px;color:var(--acid)}
+
