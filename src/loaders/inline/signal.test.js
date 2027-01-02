@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { DISC_RADIUS } from './disc-geometry.js';
 import { signalRenderer } from './signal.js';
 
 test('银棱流光在小尺寸保留黑底与亮边色散，局部提亮且循环无缝', () => {
@@ -17,8 +18,8 @@ test('银棱流光在小尺寸保留黑底与亮边色散，局部提亮且循�
       draw(frame / 30);
       for (let step = 0; step < 120; step++) {
         const angle = step * Math.PI / 60;
-        const x = Math.floor(size*(.5 + 5/12*Math.cos(angle)));
-        const y = Math.floor(size*(.5 + 5/12*Math.sin(angle)));
+        const x = Math.floor(size*(.5 + (DISC_RADIUS / 2)*Math.cos(angle)));
+        const y = Math.floor(size*(.5 + (DISC_RADIUS / 2)*Math.sin(angle)));
         const k = 4*(y*size + x);
         const range = edgeRange[step];
         range[0] = Math.min(range[0], pixels[k+1]);

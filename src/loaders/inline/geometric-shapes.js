@@ -76,8 +76,8 @@ export const geometricShapes = [
     updaters.push((t) => {
       const rot = t * 2.1;
       const breath = (Math.sin(t * 3.15) + 1) * 0.5;
-      const dist = 5 + easeInOutSine(breath) * 5;
-      const r = 2 + easeInOutSine(breath) * 0.3;
+      const dist = 4.5 + easeInOutSine(breath) * 3.5;
+      const r = 2.1 + easeInOutSine(breath) * 0.25;
       for (let i = 0; i < 4; i++) {
         const a = rot + i * (Math.PI / 2);
         dots[i].setAttribute('cx', (12 + Math.cos(a) * dist).toFixed(2));
@@ -259,8 +259,8 @@ export const geometricShapes = [
       const p = (t % period) / period;
       const rot = step * (Math.PI / 3) + easeInOutCubic(p) * (Math.PI / 3);
       const expand = Math.sin(p * Math.PI);
-      const r1 = 3 + expand * 4;
-      const r2 = 7 + expand * 4;
+      const r1 = 2.8 + expand * 3;
+      const r2 = 6.5 + expand * 2.5;
       for (let i = 0; i < 6; i++) {
         const a = rot + i * (TAU / 6);
         const cos = Math.cos(a);
@@ -305,11 +305,11 @@ export const geometricShapes = [
   (svg, updaters, el) => {
     
     svg.appendChild(el('circle', {
-      cx: 12, cy: 12, r: 10, stroke: INK_14, 'stroke-width': 2
+      cx: 12, cy: 12, r: 9, stroke: INK_14, 'stroke-width': 2
     }));
     const g = el('g', { class: 'ld-geo-l13-spin' });
     g.appendChild(el('circle', {
-      cx: 12, cy: 12, r: 10, pathLength: 100,
+      cx: 12, cy: 12, r: 9, pathLength: 100,
       stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round',
       class: 'ld-geo-l13-arc'
     }));
@@ -360,7 +360,7 @@ export const geometricShapes = [
       const step = Math.floor(t / period);
       const p = (t % period) / period;
       const rot = step * (Math.PI / 2) + easeInOutCubic(p) * (Math.PI / 2);
-      const r = 8 + Math.sin(p * Math.PI) * 3;
+      const r = 7.2 + Math.sin(p * Math.PI) * 1.8;
       const span = Math.PI / 3;
       for (let i = 0; i < 4; i++) {
         const centerA = rot + i * (Math.PI / 2);
@@ -585,9 +585,9 @@ export const geometricShapes = [
   },
   // 026 · 3-Dot Traveling Wave
   (svg, updaters, el) => {
-    const xs = [4, 12, 20];
+    const xs = [4.5, 12, 19.5];
     const dots = xs.map((x) => {
-      const c = el('circle', { cx: x, cy: 12, r: 2, fill: INK });
+      const c = el('circle', { cx: x, cy: 12, r: 2.6, fill: INK });
       svg.appendChild(c);
       return c;
     });
@@ -595,8 +595,8 @@ export const geometricShapes = [
       const phase = t * 4.4;
       for (let i = 0; i < dots.length; i++) {
         const s = Math.sin(phase - i * 0.8);
-        dots[i].setAttribute('cy', (12 - s * 6).toFixed(2));
-        dots[i].setAttribute('opacity', (0.35 + ((s + 1) * 0.5) * 0.65).toFixed(3));
+        dots[i].setAttribute('cy', (12 - s * 5.2).toFixed(2));
+        dots[i].setAttribute('opacity', (0.4 + ((s + 1) * 0.5) * 0.6).toFixed(3));
       }
     });
           
@@ -1414,7 +1414,7 @@ export const geometricShapes = [
   (svg, updaters, el) => {
     
     const track = el('rect', {
-      x: 3, y: 3, width: 18, height: 18,
+      x: 4, y: 4, width: 16, height: 16,
       stroke: INK_14, 'stroke-width': 2
     });
     svg.appendChild(track);
@@ -1724,7 +1724,7 @@ export const geometricShapes = [
   (svg, updaters, el) => {
     
     svg.appendChild(el('circle', {
-      cx: 12, cy: 12, r: 10.5, stroke: INK_35, 'stroke-width': 2
+      cx: 12, cy: 12, r: 9, stroke: INK_35, 'stroke-width': 2
     }));
     const wave = el('path', {
       stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
@@ -1732,17 +1732,17 @@ export const geometricShapes = [
     svg.appendChild(wave);
 
     // 两端落在圆环中线上，水平切入，让圆头完整贴合外圈。
-    const steps = 28;
+    const steps = 24;
     const samples = Array.from({ length: steps + 1 }, (_, i) => {
       const u = i / steps;
-      return { x: 1.5 + 21 * u, angle: u * TAU * 2.2, weight: Math.sin(u * Math.PI) ** 1.25 };
+      return { x: 3 + 18 * u, angle: u * TAU * 2.2, weight: Math.sin(u * Math.PI) ** 1.25 };
     });
     updaters.push((t) => {
-      const amp = 4.5 + Math.sin(t * 2.2) * 2.5;
+      const amp = 3.8 + Math.sin(t * 2.2) * 2.0;
       const phase = t * 4.8;
       const y = samples.map(({ angle, weight }) => 12 + Math.sin(angle - phase) * amp * weight);
       // 每段宽 0.75，控制柄取段宽的 1/3，S 镜像前一段的切线。
-      let d = 'M 1.5 12 C 1.75 12';
+      let d = 'M 3 12 C 3.25 12';
       for (let i = 1; i <= steps; i++) {
         const x = samples[i].x;
         const dy = i === steps ? 0 : (y[i + 1] - y[i - 1]) / 6;
@@ -1848,7 +1848,7 @@ export const geometricShapes = [
       let d = '';
       for (let i = 0; i < N; i++) {
         const a = (i / N) * TAU;
-        const r = 9 + Math.sin(3 * a + t * 2.4) + Math.cos(5 * a - t * 3.1);
+        const r = 7.6 + 0.85 * Math.sin(3 * a + t * 2.4) + 0.85 * Math.cos(5 * a - t * 3.1);
         const x = 12 + Math.cos(a) * r;
         const y = 12 + Math.sin(a) * r;
         d += (i === 0 ? 'M ' : 'L ') + `${x.toFixed(2)} ${y.toFixed(2)} `;
@@ -2274,8 +2274,8 @@ export const geometricShapes = [
       const w = easeInOutSine((Math.sin(phase) + 1) * 0.5);
       // 外圈比星芒晚约 0.2 秒舒展，始终保持闭合。
       const pulse = easeInOutSine((Math.sin(phase - 0.52) + 1) * 0.5);
-      ring.setAttribute('r', (8.5 + 2 * pulse).toFixed(2));
-      const R = 4 + w * 2;
+      ring.setAttribute('r', (7.5 + 1.5 * pulse).toFixed(2));
+      const R = 3.6 + w * 1.8;
       const d = `M 12 ${(12 - R).toFixed(2)} Q 12 12 ${(12 + R).toFixed(2)} 12 Q 12 12 12 ${(12 + R).toFixed(2)} Q 12 12 ${(12 - R).toFixed(2)} 12 Q 12 12 12 ${(12 - R).toFixed(2)} Z`;
       spark.setAttribute('d', d);
     });
@@ -2899,28 +2899,28 @@ export const geometricShapes = [
     
     const defs = el('defs');
     const clip = el('clipPath', { id: 'ld-geo-l112-clip' });
-    clip.appendChild(el('rect', { x: 0, y: 3, width: 24, height: 18, rx: 2 }));
+    clip.appendChild(el('rect', { x: 2, y: 3, width: 20, height: 18, rx: 2 }));
     defs.appendChild(clip);
     svg.appendChild(defs);
     const wrap = el('g', { 'clip-path': 'url(#ld-geo-l112-clip)' });
     const topTicks = [], botTicks = [];
     // 上下两排刻度同间距同数量，只让位移相位相反，保证观感一致
     for (let i = 0; i < 4; i++) {
-      const base = 12 + (i - 1.5) * 5.2;
-      const tl = el('line', { y1: 5, y2: 10, stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round' });
-      const bl = el('line', { y1: 14, y2: 19, stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round' });
+      const base = 12 + (i - 1.5) * 4.5;
+      const tl = el('line', { y1: 4.5, y2: 10, stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round' });
+      const bl = el('line', { y1: 14, y2: 19.5, stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round' });
       wrap.append(tl, bl);
       topTicks.push({ el: tl, base });
       botTicks.push({ el: bl, base });
     }
     svg.appendChild(wrap);
     updaters.push((t) => {
-      const shift = Math.sin(t * 2.2) * 2.6;
+      const shift = Math.sin(t * 2.2) * 2.2;
       const place = (tk, x) => {
         const center = Math.max(0, 1 - Math.abs(x - 12) / 3);
         tk.el.setAttribute('x1', x.toFixed(2));
         tk.el.setAttribute('x2', x.toFixed(2));
-        tk.el.setAttribute('opacity', (0.35 + center * 0.65).toFixed(3));
+        tk.el.setAttribute('opacity', (0.42 + center * 0.58).toFixed(3));
       };
       topTicks.forEach((tk) => place(tk, tk.base + shift));
       botTicks.forEach((tk) => place(tk, tk.base - shift));
@@ -3304,7 +3304,7 @@ export const geometricShapes = [
     
     const slabs = [];
     for (let i = 0; i < 10; i++) {
-      const r = el('rect', { x: -1, y: -4, width: 2, height: 4, rx: 1, fill: INK });
+      const r = el('rect', { x: -1.1, y: -4.2, width: 2.2, height: 4.2, rx: 1, fill: INK });
       svg.appendChild(r);
       slabs.push({ el: r, deg: i * 36, i });
     }
@@ -3315,9 +3315,9 @@ export const geometricShapes = [
         const tilt = w * 46;
         s.el.setAttribute(
           'transform',
-          `translate(12 12) rotate(${s.deg}) translate(0 -7) rotate(${tilt.toFixed(2)})`
+          `translate(12 12) rotate(${s.deg}) translate(0 -6.2) rotate(${tilt.toFixed(2)})`
         );
-        s.el.setAttribute('opacity', (0.28 + w * 0.72).toFixed(3));
+        s.el.setAttribute('opacity', (0.34 + w * 0.66).toFixed(3));
       }
     });
           

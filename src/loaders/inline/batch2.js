@@ -19,13 +19,13 @@ export const inlineLoadersBatch2 = [
   { id: 'prism', name: '棱镜折射', text: '多维分析',
     html: `<span class="ld ld-prism"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.4" stroke-linejoin="round"><path class="a" d="${tri}"/><path class="b" d="${tri}"/></svg></span>` },
   { id: 'cube-spin', name: '等轴微方', text: '空间建模', nativeGeometry: true,
-    html: '<svg class="ld ld-cube" viewBox="0 0 24 24"><polygon class="f1" points="12,1 22,6 12,12 2,6"/><polygon class="f2" points="22,6 22,18 12,23 12,12"/><polygon class="f3" points="2,6 12,12 12,23 2,18"/></svg>' },
+    html: '<svg class="ld ld-cube" viewBox="0 0 24 24"><polygon class="f1" points="12,3 20,7.5 12,12 4,7.5"/><polygon class="f2" points="20,7.5 20,16.5 12,21 12,12"/><polygon class="f3" points="4,7.5 12,12 12,21 4,16.5"/></svg>' },
   { id: 'twin-bar', name: '双杠交错', text: '对齐结构', html: '<span class="ld ld-twin"><i></i><i></i></span>' },
   { id: 'corner-lock', name: '四角取景', text: '识别画面', html: '<span class="ld ld-frame"><i></i><i></i><i></i><i></i><b></b></span>' },
 
   // B. 精密机械与计时
   { id: 'clock-hands', name: '双针走时', text: '估算耗时', nativeGeometry: true,
-    html: '<svg class="ld ld-clock" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle class="trk" cx="12" cy="12" r="10"/><path class="h" stroke="currentColor" d="M12 12V8"/><path class="m" stroke="var(--primary)" d="M12 12V5"/></svg>' },
+    html: '<svg class="ld ld-clock" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle class="trk" cx="12" cy="12" r="9"/><path class="h" stroke="currentColor" d="M12 12V8.5"/><path class="m" stroke="var(--primary)" d="M12 12V6"/></svg>' },
   { id: 'dial-tick', name: '棘轮步进', text: '逐步推理', nativeGeometry: true, html: `<span class="ld ld-dial">${dialTicks}</span>` },
   { id: 'compass', name: '指南针', text: '定位来源',
     html: '<svg class="ld ld-compass" viewBox="0 0 16 16" fill="none"><circle class="trk" cx="8" cy="8" r="6" stroke-width="1.4"/><g class="needle"><polygon points="8,3 9.7,8 6.3,8" fill="var(--primary)"/><polygon points="8,13 9.7,8 6.3,8" fill="currentColor" opacity=".35"/></g></svg>' },

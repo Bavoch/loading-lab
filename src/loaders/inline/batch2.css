@@ -64,21 +64,21 @@
 /* D. 矩阵与像素秩序 */
 
 /* 3x3 通用基底 */
-.ld-m3 rect{opacity:.15}
+.ld-m3 rect{opacity:.24}
 
 /* 蛇形游走 */
 .ld-snake rect{animation:b2-snk 1.8s linear infinite;animation-delay:calc(var(--o)*.2s)}
-@keyframes b2-snk{0%{opacity:1;fill:var(--primary)}26%,100%{opacity:.15;fill:currentColor}}
+@keyframes b2-snk{0%{opacity:1;fill:var(--primary)}26%,100%{opacity:.24;fill:currentColor}}
 
 /* 对角扫描 */
 .ld-diag rect{animation:b2-diag 1.5s ease-in-out infinite;animation-delay:calc(var(--d)*.14s)}
-@keyframes b2-diag{0%,55%,100%{opacity:.15;fill:currentColor}20%{opacity:1;fill:var(--primary)}}
+@keyframes b2-diag{0%,55%,100%{opacity:.24;fill:currentColor}20%{opacity:1;fill:var(--primary)}}
 
 /* 四角呼应 */
 .ld-corners .c{animation:b2-cor-a 1.6s ease-in-out infinite}
 .ld-corners .m{animation:b2-cor-b 1.6s ease-in-out infinite}
-@keyframes b2-cor-a{0%,100%{opacity:1;fill:var(--primary)}50%{opacity:.15;fill:currentColor}}
-@keyframes b2-cor-b{0%,100%{opacity:.15;fill:currentColor}50%{opacity:1;fill:var(--primary)}}
+@keyframes b2-cor-a{0%,100%{opacity:1;fill:var(--primary)}50%{opacity:.24;fill:currentColor}}
+@keyframes b2-cor-b{0%,100%{opacity:.24;fill:currentColor}50%{opacity:1;fill:var(--primary)}}
 
 /* 十字扫掠 */
 .ld-mcross .h{animation:b2-mc-a 1.6s ease-in-out infinite}
@@ -95,9 +95,9 @@
 @keyframes b2-shuf{0%,15%{translate:0 0}25%,40%{translate:.42em 0}50%,65%{translate:.42em .42em}75%,90%{translate:0 .42em}100%{translate:0 0}}
 
 /* 竖栏扫过（静态等高细线，仅横向亮度扫过） */
-.ld-bscan{display:flex;align-items:center;justify-content:space-between;padding:0 calc(1em / 12)}
-.ld-bscan i{width:calc(1em / 12);height:calc(1em * 14 / 24);border-radius:1em;background:currentColor;opacity:.2;animation:b2-bsc 1.4s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
-@keyframes b2-bsc{0%,55%,100%{opacity:.2;background:currentColor}22%{opacity:1;background:var(--primary)}}
+.ld-bscan{display:flex;align-items:center;justify-content:space-between;padding:0 calc(1em * 2.5 / 24)}
+.ld-bscan i{width:calc(1em * 2.2 / 24);height:calc(1em * 16 / 24);border-radius:1em;background:currentColor;opacity:.26;animation:b2-bsc 1.4s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
+@keyframes b2-bsc{0%,55%,100%{opacity:.26;background:currentColor}22%{opacity:1;background:var(--primary)}}
 
 /* 盲文微阵 2x3 */
 .ld-bmat{display:grid;grid-template-columns:repeat(2,1fr);gap:.12em;padding:.08em .22em}
@@ -114,9 +114,9 @@
 .ld-quad-dots i:nth-child(3){animation-delay:1.2s}
 @keyframes b2-quad{0%,42%,100%{opacity:.18;background:currentColor;transform:scale(.86)}18%{opacity:1;background:var(--primary);transform:scale(1.16)}}
 
-/* 上下帘幕：实心满幅圆内收做光学补偿 */
+/* 上下帘幕：实心满幅圆内收至 18px 光学外径 */
 .ld-wipe{--wipe-stroke:calc(1em / 12)}
-.ld-wipe i{position:absolute;inset:calc(1em * 2.5 / 24);border-radius:50%;overflow:hidden}
+.ld-wipe i{position:absolute;inset:calc(1em * 3 / 24);border-radius:50%;overflow:hidden}
 /* SVG 边框避免 CSS border 的像素取整造成粗细不一。 */
 .ld-wipe-outline{position:absolute;inset:calc(var(--wipe-stroke)*.5);width:calc(100% - var(--wipe-stroke));height:calc(100% - var(--wipe-stroke));overflow:visible;z-index:1}
 .ld-wipe-outline ellipse{fill:none;stroke:color-mix(in srgb,currentColor 25%,transparent);stroke-width:var(--wipe-stroke);vector-effect:non-scaling-stroke}

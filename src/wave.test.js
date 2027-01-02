@@ -15,7 +15,7 @@ test('声纹丝带在整个周期内保持平滑，两端圆头贴合圆环', ()
   assert.ok(!path['clip-path']);
   for (let i = 0; i <= 360; i++) {
     updates[0](i * Math.PI / 36);
-    assert.match(path.d, /^M 1\.5 12 C [\d.]+ 12 [\d. ]+ S [\d. S]+ 12(?:\.0+)? 22\.5 12(?:\.0+)?$/);
+    assert.match(path.d, /^M 3 12 C [\d.]+ 12 [\d. ]+ S [\d. S]+ 12(?:\.0+)? 21 12(?:\.0+)?$/);
     const points = path.d.match(/[\d.]+/g).map(Number);
     for (let j = 0; j < points.length; j += 2) {
       assert.ok(Math.hypot(points[j] - circle.cx, points[j + 1] - circle.cy) <= circle.r);

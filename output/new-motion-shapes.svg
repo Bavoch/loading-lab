@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520">
+  <style>
+    .bg { fill: #0b0d0e; }
+    .card { fill: #0b0d0e; stroke: #1b1e21; stroke-width: 1; }
+    .idx {
+      fill: #555c64;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+    .name {
+      fill: #aeb3b8;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .hint {
+      fill: #555c64;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-size: 11px;
+    }
+    .fg { fill: #aeb3b8; }
+    .fg-mid { fill: #aeb3b8; fill-opacity: 0.42; }
+    .fg-hi { fill: #aeb3b8; fill-opacity: 0.72; }
+    .fg-s { fill: none; stroke: #aeb3b8; stroke-width: 2; stroke-linecap: round; }
+  </style>
+
+  <defs>
+    <!-- 01 榫卯双钩 -->
+    <g id="shape-01">
+      <path class="fg" d="M 3.5 3.5 H 14.5 V 10.5 H 10.5 V 7.5 H 7.5 V 14.5 H 3.5 Z"/>
+      <path class="fg-mid" d="M 20.5 20.5 H 9.5 V 13.5 H 13.5 V 16.5 H 16.5 V 9.5 H 20.5 Z"/>
+    </g>
+
+    <!-- 02 悬臂斜切 -->
+    <g id="shape-02">
+      <polygon class="fg-mid" points="3.45,19 6.65,19 9.6,10.5 6.4,10.5"/>
+      <polygon class="fg" points="8.65,17 11.85,17 15.35,7 12.15,7"/>
+      <polygon class="fg-hi" points="14.4,13.5 17.6,13.5 20.55,5 17.35,5"/>
+    </g>
+
+    <!-- 03 阴弧对耳 -->
+    <g id="shape-03" transform="rotate(-32 12 12)">
+      <path class="fg" d="M 4.4 10.4 A 8.6 8.6 0 0 1 19.6 10.4 A 1.26 1.26 0 0 1 17.4 11.6 A 6.6 6.6 0 0 0 6.6 11.6 A 1.26 1.26 0 0 1 4.4 10.4 Z"/>
+      <path class="fg-mid" transform="rotate(180 12 12)" d="M 4.4 10.4 A 8.6 8.6 0 0 1 19.6 10.4 A 1.26 1.26 0 0 1 17.4 11.6 A 6.6 6.6 0 0 0 6.6 11.6 A 1.26 1.26 0 0 1 4.4 10.4 Z"/>
+    </g>
+
+    <!-- 04 三缺棱镜 -->
+    <g id="shape-04">
+      <polygon class="fg" points="12,3.2 15.8,9.8 12,11.8 8.2,9.8"/>
+      <polygon class="fg-hi" transform="rotate(120 12 13)" points="12,3.2 15.8,9.8 12,11.8 8.2,9.8"/>
+      <polygon class="fg-mid" transform="rotate(240 12 13)" points="12,3.2 15.8,9.8 12,11.8 8.2,9.8"/>
+    </g>
+
+    <!-- 05 游标双钳 -->
+    <g id="shape-05">
+      <path class="fg" d="M 3.5 4 H 8.8 V 7.4 H 6.9 V 16.6 H 8.8 V 20 H 3.5 Z"/>
+      <line class="fg-s" x1="12" y1="5.2" x2="12" y2="18.8"/>
+      <path class="fg-mid" d="M 20.5 6.2 H 15.2 V 9.2 H 17.1 V 14.8 H 15.2 V 17.8 H 20.5 Z"/>
+    </g>
+
+    <!-- 06 过桥编织 -->
+    <g id="shape-06" transform="rotate(-45 12 12)">
+      <path class="fg-mid" d="M 9.4 7.4 V 6.1 A 2.6 2.6 0 0 1 14.6 6.1 V 7.4 Z"/>
+      <path class="fg-mid" d="M 9.4 16.6 V 17.9 A 2.6 2.6 0 0 0 14.6 17.9 V 16.6 Z"/>
+      <rect class="fg" x="3.5" y="9.4" width="17" height="5.2" rx="2.6"/>
+    </g>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" width="840" height="520" rx="8"/>
+
+  <!-- 3x2 Grid Cards (each 256 x 224, gap 16, margin 20) -->
+  <!-- Card 01 -->
+  <g transform="translate(20, 20)">
+    <rect class="card" width="256" height="232" rx="4"/>
+    <text class="idx" x="16" y="24">01</text>
+    <g transform="translate(92, 64) scale(3)">
+      <use href="#shape-01"/>
+    </g>
+    <text class="name" x="16" y="196">榫卯双钩</text>
+    <text class="hint" x="16" y="214">互锁滑移 · 居中留窗</text>
+    <g transform="translate(222, 198) scale(0.75)">
+      <use href="#shape-01"/>
+    </g>
+  </g>
+
+  <!-- Card 02 -->
+  <g transform="translate(292, 20)">
+    <rect class="card" width="256" height="232" rx="4"/>
+    <text class="idx" x="16" y="24">02</text>
+    <g transform="translate(92, 64) scale(3)">
+      <use href="#shape-02"/>
+    </g>
+    <text class="name" x="16" y="196">悬臂斜切</text>
+    <text class="hint" x="16" y="214">斜轴错层 · 接力滑行</text>
+    <g transform="translate(222, 198) scale(0.75)">
+      <use href="#shape-02"/>
+    </g>
+  </g>
+
+  <!-- Card 03 -->
+  <g transform="translate(564, 20)">
+    <rect class="card" width="256" height="232" rx="4"/>
+    <text class="idx" x="16" y="24">03</text>
+    <g transform="translate(92, 64) scale(3)">
+      <use href="#shape-03"/>
+    </g>
+    <text class="name" x="16" y="196">阴弧对耳</text>
+    <text class="hint" x="16" y="214">厚弧互抱 · 负形开合</text>
+    <g transform="translate(222, 198) scale(0.75)">
+      <use href="#shape-03"/>
+    </g>
+  </g>
+
+  <!-- Card 04 -->
+  <g transform="translate(20, 268)">
+    <rect class="card" width="256" height="232" rx="4"/>
+    <text class="idx" x="16" y="24">04</text>
+    <g transform="translate(92, 64) scale(3)">
+      <use href="#shape-04"/>
+    </g>
+    <text class="name" x="16" y="196">三缺棱镜</text>
+    <text class="hint" x="16" y="214">三叉内切 · 槽隙轮转</text>
+    <g transform="translate(222, 198) scale(0.75)">
+      <use href="#shape-04"/>
+    </g>
+  </g>
+
+  <!-- Card 05 -->
+  <g transform="translate(292, 268)">
+    <rect class="card" width="256" height="232" rx="4"/>
+    <text class="idx" x="16" y="24">05</text>
+    <g transform="translate(92, 64) scale(3)">
+      <use href="#shape-05"/>
+    </g>
+    <text class="name" x="16" y="196">游标双钳</text>
+    <text class="hint" x="16" y="214">粗细反差 · 夹合换位</text>
+    <g transform="translate(222, 198) scale(0.75)">
+      <use href="#shape-05"/>
+    </g>
+  </g>
+
+  <!-- Card 06 -->
+  <g transform="translate(564, 268)">
+    <rect class="card" width="256" height="232" rx="4"/>
+    <text class="idx" x="16" y="24">06</text>
+    <g transform="translate(92, 64) scale(3)">
+      <use href="#shape-06"/>
+    </g>
+    <text class="name" x="16" y="196">过桥编织</text>
+    <text class="hint" x="16" y="214">正交穿插 · 上下换层</text>
+    <g transform="translate(222, 198) scale(0.75)">
+      <use href="#shape-06"/>
+    </g>
+  </g>
+</svg>

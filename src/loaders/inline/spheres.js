@@ -87,9 +87,9 @@ const petals = Array.from({ length: 12 }, (_, i) => {
 
 function dotField(points, intensity) {
   return points.map(([x, y]) => {
-    const opacity = t => .14 + .86 * intensity(x, y, tau * t);
+    const opacity = t => .18 + .82 * intensity(x, y, tau * t);
     return {
-      base: { x: 12 + 6 * x, y: 12 + 6 * y, r: 1.6, opacity: .48 + .52 * intensity(x, y, PI / 2) },
+      base: { x: 12 + 5.2 * x, y: 12 + 5.2 * y, r: 1.75, opacity: .48 + .52 * intensity(x, y, PI / 2) },
       opacity,
     };
   });

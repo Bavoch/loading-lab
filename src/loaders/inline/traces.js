@@ -5,8 +5,8 @@ export const traces = [
   study('weft', '双线穿引', '合并分支', 2.4, (path) => {
     const front = path();
     const back = repeat(4, () => path());
-    const dx = 15,
-      halfWidth = 10,
+    const dx = 14,
+      halfWidth = 9,
       gap = 2.5 / dx;
     const reach = halfWidth + dx * (0.5 - gap);
     function segment(left, height, inset) {
@@ -36,7 +36,7 @@ export const traces = [
   // 圆角三角形的两段弧共用一条闭合路径，交替让出长度，保留等宽断口。
   study('trine', '三隅流转', '解析结构', 2.4, (path) => {
     const track = {
-      d: 'M0 -10C3.2 -10 10 1.6 10 5Q10 8 6 8H-6Q-10 8 -10 5C-10 1.6 -3.2 -10 0 -10Z',
+      d: 'M0 -9C2.9 -9 9 1.4 9 4.5Q9 7.2 5.4 7.2H-5.4Q-9 7.2 -9 4.5C-9 1.4 -2.9 -9 0 -9Z',
       pathLength: 100,
     };
     const lead = path(track);

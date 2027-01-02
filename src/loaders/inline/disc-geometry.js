@@ -1,5 +1,9 @@
+// 实心光学球体统一按 18px 光学外径（9 / 12）绘制，与同画布线框圆取得视觉平衡。
+export const DISC_RADIUS = 9 / 12;
+export const DISC_SCALE = 2 / DISC_RADIUS;
+
 export function discGeometry(size, cssSize, { crisp = false } = {}) {
-  const radius = 10 / 12;
+  const radius = DISC_RADIUS;
   const grid = Math.max(1, Math.ceil(96 / Math.max(size, 12)));
   const count = grid ** 2;
   const coverage = new Float32Array(size * size);

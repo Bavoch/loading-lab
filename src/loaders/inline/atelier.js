@@ -100,7 +100,7 @@ const specs = [
         const x = lerp(3.5, 20.5, u);
         const mid = Math.sin(u * Math.PI);
         const depth = 2.6 + mid * 2.2;
-        const halfH = 5.4 - mid * 0.8;
+        const halfH = 6.2 - mid * 0.8;
         p.setAttribute('d', `M ${(x - depth).toFixed(2)} ${(12 - halfH).toFixed(2)} L ${x.toFixed(2)} 12 L ${(x - depth).toFixed(2)} ${(12 + halfH).toFixed(2)}`);
         p.setAttribute('opacity', (Math.pow(mid, 0.85)).toFixed(3));
       });
@@ -187,35 +187,35 @@ const specs = [
     });
   }],
 
-  // 横线移隙：圆头各占一格，端点相距六格才有四格净留白。
+  // 横线移隙：圆头各占半笔宽，适度增厚笔画补足单线款的视觉重量。
   ['leaf-drift', '横线移隙', '提炼要点', (svg, updaters, el) => {
     const stroke = {
       y1: 12, y2: 12, stroke: INK,
-      'stroke-width': 2,
+      'stroke-width': 2.6,
       'stroke-linecap': 'round',
     };
-    const left = el('line', { ...stroke, x1: 2 });
-    const right = el('line', { ...stroke, x2: 22 });
+    const left = el('line', { ...stroke, x1: 3 });
+    const right = el('line', { ...stroke, x2: 21 });
     svg.append(left, right);
 
     updaters.push((t) => {
-      const center = 12 - 5 * Math.cos(TAU * t / 2);
+      const center = 12 - 4.2 * Math.cos(TAU * t / 2);
       left.setAttribute('x2', center - 3);
       right.setAttribute('x1', center + 3);
     });
   }],
 
-  // 76 · 潮汐液面：极简细圆框内柔和波动的清冽液面，随横波轻荡呼吸
+  // 76 · 潮汐液面：极简细圆框内柔和波动的清冽液面，收紧至 18px 光学外径
   ['tide-cup', '潮汐液面', '积蓄语境', (svg, updaters, el) => {
     const defs = el('defs');
     const cp = el('clipPath', { id: 'tide-clip' });
-    cp.appendChild(el('circle', { cx: 12, cy: 12, r: 8.2 }));
+    cp.appendChild(el('circle', { cx: 12, cy: 12, r: 7.4 }));
     defs.appendChild(cp);
     svg.appendChild(defs);
 
     const waveBack = el('path', { fill: 'color-mix(in srgb, currentColor 28%, transparent)', 'clip-path': 'url(#tide-clip)' });
     const waveFront = el('path', { fill: INK, 'clip-path': 'url(#tide-clip)' });
-    const rim = el('circle', { cx: 12, cy: 12, r: 9.2, stroke: MID, 'stroke-width': 1.8 });
+    const rim = el('circle', { cx: 12, cy: 12, r: 8.2, stroke: MID, 'stroke-width': 1.8 });
     svg.append(waveBack, waveFront, rim);
 
     const buildWave = (ph, baseY, amp) => {
@@ -468,11 +468,11 @@ const specs = [
     });
   }],
 
-  // 84 · 阶梯递进：4 条圆角水平短棒以错相波浪依次伸长与收短，饱满而富有呼吸韵律
+  // 84 · 阶梯递进：4 条圆角水平短棒以错相波浪依次伸长与收短，对齐 18px 光学方框
   ['step-bars', '阶梯递进', '分层整理', (svg, updaters, el) => {
-    const ys = [5.2, 9.7, 14.3, 18.8];
+    const ys = [4.4, 9.5, 14.5, 19.6];
     const bars = ys.map((y) => {
-      const r = el('rect', { x: 4, y: y - 1.2, height: 2.4, rx: 1.2, fill: INK });
+      const r = el('rect', { x: 3, y: y - 1.3, height: 2.6, rx: 1.3, fill: INK });
       svg.appendChild(r);
       return r;
     });
@@ -480,7 +480,7 @@ const specs = [
       const ph = t * 2.8;
       bars.forEach((b, i) => {
         const w = (Math.sin(ph - i * 0.72) + 1) * 0.5;
-        const len = lerp(5.2, 16, easeInOutSine(w));
+        const len = lerp(5.6, 18, easeInOutSine(w));
         b.setAttribute('width', len.toFixed(2));
         b.setAttribute('opacity', (0.28 + w * 0.72).toFixed(3));
       });

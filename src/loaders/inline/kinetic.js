@@ -20,13 +20,13 @@ function holdEase(u, start, end, ease = easeInOutCubic) {
 const specs = [
   // 折纸翻面：方片在 2×2 精密格阵内沿共享折痕做单点透视翻折，起落与底格严丝合缝
   ['origami-tile', '折纸翻面', '展开结构', (svg, updaters, el) => {
-    // 4 格以 (12, 12) 为折痕对称分布，每格 7.2×7.2，中缝 1.2px，总外框 4.2..19.8
+    // 4 格以 (12, 12) 为折痕对称分布，每格 8.2×8.2，中缝 1.2px，总外框 3.2..20.8（对齐 18px 光学方框）
     const cells = [
-      [4.2, 4.2], [12.6, 4.2], [12.6, 12.6], [4.2, 12.6],
+      [3.2, 3.2], [12.6, 3.2], [12.6, 12.6], [3.2, 12.6],
     ];
     const ghosts = cells.map(([x, y]) => {
       const r = el('rect', {
-        x, y, width: 7.2, height: 7.2,
+        x, y, width: 8.2, height: 8.2,
         fill: MID,
       });
       svg.appendChild(r);
@@ -52,10 +52,10 @@ const specs = [
       const c = Math.cos(theta); // 1 -> -1
       const s = Math.sin(theta); // 0 -> 1 -> 0
 
-      // 内缩后路径半径：近轴 1.2，远轴 7.2（加 0.6 描边恰好对齐 11.4 与 4.2）
+      // 内缩后路径半径：近轴 1.2，远轴 8.2（加 0.6 描边恰好对齐 11.4 与 3.2）
       const near = 1.2;
-      const far = 7.2;
-      const perspFar = s * 1.95;
+      const far = 8.2;
+      const perspFar = s * 2.1;
       const perspNear = s * 0.25;
 
       let pts;
@@ -64,8 +64,8 @@ const specs = [
         const xNear = 12 - c * near;
         const xFar = 12 - c * far;
         pts = [
-          [xNear, 4.8 - perspNear],
-          [xFar, 4.8 - perspFar],
+          [xNear, 3.8 - perspNear],
+          [xFar, 3.8 - perspFar],
           [xFar, 10.8 + perspFar],
           [xNear, 10.8 + perspNear],
         ];
@@ -75,8 +75,8 @@ const specs = [
         const yFar = 12 - c * far;
         pts = [
           [13.2 - perspNear, yNear],
-          [19.2 + perspNear, yNear],
-          [19.2 + perspFar, yFar],
+          [20.2 + perspNear, yNear],
+          [20.2 + perspFar, yFar],
           [13.2 - perspFar, yFar],
         ];
       } else if (idx === 2) {
@@ -86,18 +86,18 @@ const specs = [
         pts = [
           [xNear, 13.2 - perspNear],
           [xFar, 13.2 - perspFar],
-          [xFar, 19.2 + perspFar],
-          [xNear, 19.2 + perspNear],
+          [xFar, 20.2 + perspFar],
+          [xNear, 20.2 + perspNear],
         ];
       } else {
         // 左下 -> 左上，折痕 y = 12
         const yNear = 12 + c * near;
         const yFar = 12 + c * far;
         pts = [
-          [4.8 - perspNear, yNear],
+          [3.8 - perspNear, yNear],
           [10.8 + perspNear, yNear],
           [10.8 + perspFar, yFar],
-          [4.8 - perspFar, yFar],
+          [3.8 - perspFar, yFar],
         ];
       }
 

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480">
+  <style>
+    .bg { fill: #0b0d0e; }
+    .card { fill: #0b0d0e; stroke: #1b1e21; stroke-width: 1; }
+    .idx {
+      fill: #555c64;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+    .sample-text {
+      fill: #aeb3b8;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-size: 13px;
+    }
+    .sub {
+      fill: #555c64;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-size: 11px;
+    }
+    .fg { fill: #aeb3b8; }
+    .s { fill: none; stroke: #aeb3b8; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <defs>
+    <!-- 01 弦波珠串：5 珠沿柔顺悬链弧传递能量，右端荡出 -->
+    <g id="l-01">
+      <circle class="fg" cx="3.8" cy="10.4" r="1.55" fill-opacity="0.28"/>
+      <circle class="fg" cx="7.6" cy="13.0" r="1.55" fill-opacity="0.48"/>
+      <circle class="fg" cx="11.6" cy="13.9" r="1.55" fill-opacity="0.72"/>
+      <circle class="fg" cx="15.6" cy="13.0" r="1.55" fill-opacity="0.95"/>
+      <circle class="fg" cx="20.4" cy="9.2" r="1.55" fill-opacity="1"/>
+    </g>
+
+    <!-- 02 扇摆刻度：7 根细线沿 120° 扇面扫过，带亮度残影 -->
+    <g id="l-02">
+      <line class="s" stroke-width="1.8" stroke-opacity="0.16" x1="6.4" y1="13.6" x2="3.8" y2="10.2"/>
+      <line class="s" stroke-width="1.8" stroke-opacity="0.24" x1="8.4" y1="12.2" x2="6.6" y2="7.8"/>
+      <line class="s" stroke-width="1.8" stroke-opacity="0.40" x1="10.5" y1="11.4" x2="9.7" y2="6.4"/>
+      <line class="s" stroke-width="1.8" stroke-opacity="0.70" x1="12.7" y1="11.4" x2="13.5" y2="6.4"/>
+      <line class="s" stroke-width="1.8" stroke-opacity="1.00" x1="14.9" y1="12.0" x2="16.9" y2="7.6"/>
+      <line class="s" stroke-width="1.8" stroke-opacity="0.32" x1="16.8" y1="13.4" x2="19.8" y2="9.8"/>
+    </g>
+
+    <!-- 03 滚筒浮线：4 条圆端细线沿纵向透视滚动 -->
+    <g id="l-03">
+      <line class="s" stroke-width="2" stroke-opacity="0.24" x1="8.5" y1="5.0" x2="15.5" y2="5.0"/>
+      <line class="s" stroke-width="2" stroke-opacity="0.65" x1="5.5" y1="9.6" x2="18.5" y2="9.6"/>
+      <line class="s" stroke-width="2" stroke-opacity="1.00" x1="3.8" y1="14.4" x2="20.2" y2="14.4"/>
+      <line class="s" stroke-width="2" stroke-opacity="0.40" x1="7.0" y1="19.0" x2="17.0" y2="19.0"/>
+    </g>
+
+    <!-- 04 偏心涟圈：三枚圆心沿水平轴错推的细环 -->
+    <g id="l-04">
+      <circle class="s" stroke-width="1.6" stroke-opacity="0.22" cx="11.0" cy="12" r="8.2"/>
+      <circle class="s" stroke-width="1.6" stroke-opacity="0.54" cx="12.6" cy="12" r="5.6"/>
+      <circle class="s" stroke-width="1.6" stroke-opacity="1.00" cx="14.3" cy="12" r="2.8"/>
+    </g>
+
+    <!-- 05 脉冲方波：单条细线上向右滑过的孤立阶跃 -->
+    <g id="l-05">
+      <path class="s" stroke-width="1.9" stroke-opacity="0.22" d="M 3 14.5 H 21"/>
+      <path class="s" stroke-width="1.9" stroke-opacity="1.00" d="M 6.5 14.5 H 10.2 V 8.2 H 15.6 V 14.5 H 18.8"/>
+    </g>
+
+    <!-- 06 错位对焦：上下两段 U 形细框水平错滑对齐 -->
+    <g id="l-06">
+      <path class="s" stroke-width="1.9" stroke-opacity="0.42" d="M 4.5 10.2 V 5.8 H 16.5 V 10.2"/>
+      <path class="s" stroke-width="1.9" stroke-opacity="1.00" d="M 7.5 13.8 V 18.2 H 19.5 V 13.8"/>
+    </g>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" width="840" height="480" rx="8"/>
+
+  <!-- Card 01 -->
+  <g transform="translate(20, 20)">
+    <rect class="card" width="256" height="212" rx="4"/>
+    <text class="idx" x="16" y="24">01</text>
+    <g transform="translate(98, 52) scale(2.5)"><use href="#l-01"/></g>
+    <!-- 1:1 inline preview -->
+    <g transform="translate(86, 152) scale(0.75)"><use href="#l-01"/></g>
+    <text class="sample-text" x="112" y="166">正在思考</text>
+    <text class="sub" x="128" y="192" text-anchor="middle">弦波珠串 · 能量传递</text>
+  </g>
+
+  <!-- Card 02 -->
+  <g transform="translate(292, 20)">
+    <rect class="card" width="256" height="212" rx="4"/>
+    <text class="idx" x="16" y="24">02</text>
+    <g transform="translate(98, 52) scale(2.5)"><use href="#l-02"/></g>
+    <g transform="translate(86, 152) scale(0.75)"><use href="#l-02"/></g>
+    <text class="sample-text" x="112" y="166">扫描节点</text>
+    <text class="sub" x="128" y="192" text-anchor="middle">扇摆刻度 · 残影扫掠</text>
+  </g>
+
+  <!-- Card 03 -->
+  <g transform="translate(564, 20)">
+    <rect class="card" width="256" height="212" rx="4"/>
+    <text class="idx" x="16" y="24">03</text>
+    <g transform="translate(98, 52) scale(2.5)"><use href="#l-03"/></g>
+    <g transform="translate(86, 152) scale(0.75)"><use href="#l-03"/></g>
+    <text class="sample-text" x="112" y="166">读取上下文</text>
+    <text class="sub" x="128" y="192" text-anchor="middle">滚筒浮线 · 透视滚动</text>
+  </g>
+
+  <!-- Card 04 -->
+  <g transform="translate(20, 248)">
+    <rect class="card" width="256" height="212" rx="4"/>
+    <text class="idx" x="16" y="24">04</text>
+    <g transform="translate(98, 52) scale(2.5)"><use href="#l-04"/></g>
+    <g transform="translate(86, 152) scale(0.75)"><use href="#l-04"/></g>
+    <text class="sample-text" x="112" y="166">汇聚结果</text>
+    <text class="sub" x="128" y="192" text-anchor="middle">偏心涟圈 · 嵌套推挤</text>
+  </g>
+
+  <!-- Card 05 -->
+  <g transform="translate(292, 248)">
+    <rect class="card" width="256" height="212" rx="4"/>
+    <text class="idx" x="16" y="24">05</text>
+    <g transform="translate(98, 52) scale(2.5)"><use href="#l-05"/></g>
+    <g transform="translate(86, 152) scale(0.75)"><use href="#l-05"/></g>
+    <text class="sample-text" x="112" y="166">等待响应</text>
+    <text class="sub" x="128" y="192" text-anchor="middle">脉冲方波 · 信号滑过</text>
+  </g>
+
+  <!-- Card 06 -->
+  <g transform="translate(564, 248)">
+    <rect class="card" width="256" height="212" rx="4"/>
+    <text class="idx" x="16" y="24">06</text>
+    <g transform="translate(98, 52) scale(2.5)"><use href="#l-06"/></g>
+    <g transform="translate(86, 152) scale(0.75)"><use href="#l-06"/></g>
+    <text class="sample-text" x="112" y="166">校准格式</text>
+    <text class="sub" x="128" y="192" text-anchor="middle">错位对焦 · 异步滑合</text>
+  </g>
+</svg>

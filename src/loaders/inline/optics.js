@@ -1,4 +1,4 @@
-import { discGeometry } from './disc-geometry.js';
+import { DISC_SCALE, discGeometry } from './disc-geometry.js';
 
 const { abs, cos, exp, max, min, sin, sqrt } = Math;
 const tau = 2 * Math.PI;
@@ -15,7 +15,7 @@ function cutGeometry(size, distance) {
       for (let j = 0; j < grid * grid; j++) {
         const u = (x + ((j % grid) + 0.5) / grid) / size - 0.5;
         const v = (y + (Math.floor(j / grid) + 0.5) / grid) / size - 0.5;
-        const d = distance(u * 2.4, v * 2.4);
+        const d = distance(u * DISC_SCALE, v * DISC_SCALE);
         if (d < 0) continue;
         coverage[i] += 1 / (grid * grid);
         rim[i] += bell(d / 0.085) / (grid * grid);
@@ -36,8 +36,8 @@ function material(period, prepare, illuminate, distance) {
     const surface = [];
     for (let i = 0; i < coverage.length; i++) {
       if (!coverage[i]) continue;
-      const x = (((i % size) + 0.5) / size - 0.5) * 2.4;
-      const y = ((Math.floor(i / size) + 0.5) / size - 0.5) * 2.4;
+      const x = (((i % size) + 0.5) / size - 0.5) * DISC_SCALE;
+      const y = ((Math.floor(i / size) + 0.5) / size - 0.5) * DISC_SCALE;
       const k = i * 4;
       data[k + 3] = 255 * coverage[i];
       surface.push({ k, edge: rim[i] / coverage[i], ...prepare(x, y) });
@@ -148,7 +148,7 @@ export const causticRenderer = material(
       data[k + 2] = ink[2] * glass + 255 * (white + 0.75 * blue);
     }
   },
-  (x, y) => 0.89 - (x ** 4 + y ** 4) ** 0.25,
+  (x, y) => 0.94 - (x ** 4 + y ** 4) ** 0.25,
 );
 
 // 明暗线：沿球面法线计算入射角，背光时保留对侧反射，避免暗相消失。

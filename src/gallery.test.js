@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { DISC_RADIUS } from './loaders/inline/disc-geometry.js';
 import { gallery } from './gallery.js';
 import { inlineLoaders } from './loaders/inline/registry.js';
 import { sphereLoaders } from './loaders/inline/spheres.js';
@@ -103,9 +104,9 @@ test('固定点阵造型各异，圆点等径、最近邻等距且中心对称',
     const circles = item.html.matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)"/g);
     const points = Array.from(circles, match => match.slice(1).map(Number));
     for (const [i, [x, y, r]] of points.entries()) {
-      assert.equal(r, 1.6);
+      assert.equal(r, 1.75);
       const distances = points.map(([a, b], j) => i === j ? Infinity : Math.hypot(x - a, y - b));
-      assert.ok(Math.abs(Math.min(...distances) - 6) < 1e-6, item.id);
+      assert.ok(Math.abs(Math.min(...distances) - 5.2) < 1e-6, item.id);
       assert.ok(points.some(([a, b]) => Math.hypot(x + a - 24, y + b - 24) < 1e-6), item.id);
     }
     shapes.add(points.map(([x, y]) => Math.hypot(x - 12, y - 12).toFixed(4)).sort().join(','));
@@ -153,8 +154,8 @@ function checkDisc(id, seconds, checkFill, checkFrame, cycleWidth) {
       checkFill(frame, size);
       for (let step = 0; step < 120; step++) {
         const angle = step * Math.PI / 60;
-        const x = Math.floor(size * (.5 + Math.cos(angle) * 5 / 12));
-        const y = Math.floor(size * (.5 + Math.sin(angle) * 5 / 12));
+        const x = Math.floor(size * (.5 + Math.cos(angle) * DISC_RADIUS / 2));
+        const y = Math.floor(size * (.5 + Math.sin(angle) * DISC_RADIUS / 2));
         assert.ok(frame[4 * (y * size + x) + 3] >= 64, `${width}px @${dpr}x, ${step * 3}°`);
       }
     }
@@ -188,7 +189,7 @@ test('流光薄膜保持圆形玻璃轮廓、窄彩光和沿边移动的反射',
       height += alpha(mid, i) / 255;
     }
     assert.equal(width, height);
-    assert.ok(width >= .83*size && width <= .93*size);
+    assert.ok(width >= (DISC_RADIUS - .02)*size && width <= (DISC_RADIUS + .12)*size);
     let cool = false, warm = false, mint = false, violet = false;
     for (let y = Math.ceil(.38*size); y < .62*size; y++) {
       for (let x = size / 4; x < size * .75; x++) {

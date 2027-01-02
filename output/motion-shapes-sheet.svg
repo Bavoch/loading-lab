@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560">
+  <style>
+    .bg { fill: #0b0d0e; }
+    .grid-line { stroke: #1b1e21; stroke-width: 1; }
+    .cell-box { fill: none; stroke: #16191c; stroke-width: 1; }
+    .label {
+      fill: #555c64;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .row-title {
+      fill: #aeb3b8;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .row-sub {
+      fill: #555c64;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+    }
+    .fg { fill: #aeb3b8; }
+    .fg-s { fill: none; stroke: #aeb3b8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .fg-sq { fill: none; stroke: #aeb3b8; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+    .trk { fill: #aeb3b8; fill-opacity: 0.16; }
+    .trk-s { fill: none; stroke: #aeb3b8; stroke-opacity: 0.18; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .mid { fill: #aeb3b8; fill-opacity: 0.45; }
+    .cut { fill: none; stroke: #0b0d0e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <!-- Canvas -->
+  <rect class="bg" width="880" height="560" rx="8"/>
+
+  <!-- Column headers (x centers: 240, 380, 520, 660, 800) -->
+  <text class="label" x="240" y="42" text-anchor="middle">待机</text>
+  <text class="label" x="380" y="42" text-anchor="middle">进行中</text>
+  <text class="label" x="520" y="42" text-anchor="middle">进度态</text>
+  <text class="label" x="660" y="42" text-anchor="middle">完成</text>
+  <text class="label" x="800" y="42" text-anchor="middle">失败</text>
+
+  <!-- Subtle horizontal dividers -->
+  <line class="grid-line" x1="36" y1="64" x2="844" y2="64"/>
+  <line class="grid-line" x1="36" y1="184" x2="844" y2="184"/>
+  <line class="grid-line" x1="36" y1="304" x2="844" y2="304"/>
+  <line class="grid-line" x1="36" y1="424" x2="844" y2="424"/>
+
+  <!-- ==================== ROW 01: 双笔母体 ==================== -->
+  <text class="row-sub" x="40" y="114">01</text>
+  <text class="row-title" x="40" y="134">双笔母体</text>
+  <text class="row-sub" x="40" y="151">2 Strokes · 2px</text>
+
+  <!-- 01-1 待机：双平行短线 -->
+  <g transform="translate(216, 100) scale(2)">
+    <line class="fg-s" x1="5" y1="9.5" x2="15" y2="9.5"/>
+    <line class="fg-s" x1="9" y1="14.5" x2="19" y2="14.5" stroke-opacity="0.45"/>
+  </g>
+  <!-- 01-2 进行中：错拍斜线留隙 -->
+  <g transform="translate(356, 100) scale(2)">
+    <line class="fg-s" x1="5.5" y1="14.5" x2="12.5" y2="7.5"/>
+    <line class="fg-s" x1="11.5" y1="16.5" x2="18.5" y2="9.5" stroke-opacity="0.45"/>
+  </g>
+  <!-- 01-3 进度态：底轨 + 推进段 -->
+  <g transform="translate(496, 100) scale(2)">
+    <line class="trk-s" x1="3.5" y1="12" x2="20.5" y2="12"/>
+    <line class="fg-s" x1="3.5" y1="12" x2="14.5" y2="12"/>
+  </g>
+  <!-- 01-4 完成：两笔折合成对勾 -->
+  <g transform="translate(636, 100) scale(2)">
+    <line class="fg-s" x1="5.5" y1="12.5" x2="10" y2="17"/>
+    <line class="fg-s" x1="10" y1="17" x2="18.5" y2="7.5"/>
+  </g>
+  <!-- 01-5 失败：两笔正交成叉 -->
+  <g transform="translate(776, 100) scale(2)">
+    <line class="fg-s" x1="6.5" y1="6.5" x2="17.5" y2="17.5"/>
+    <line class="fg-s" x1="17.5" y1="6.5" x2="6.5" y2="17.5"/>
+  </g>
+
+  <!-- ==================== ROW 02: 九格方阵 ==================== -->
+  <text class="row-sub" x="40" y="234">02</text>
+  <text class="row-title" x="40" y="254">九格方阵</text>
+  <text class="row-sub" x="40" y="271">3×3 Grid · 4px</text>
+
+  <!-- 02-1 待机：中心格亮 -->
+  <g transform="translate(216, 220) scale(2)">
+    <rect class="trk" x="3" y="3" width="4" height="4"/>
+    <rect class="trk" x="10" y="3" width="4" height="4"/>
+    <rect class="trk" x="17" y="3" width="4" height="4"/>
+    <rect class="trk" x="3" y="10" width="4" height="4"/>
+    <rect class="fg"  x="10" y="10" width="4" height="4"/>
+    <rect class="trk" x="17" y="10" width="4" height="4"/>
+    <rect class="trk" x="3" y="17" width="4" height="4"/>
+    <rect class="trk" x="10" y="17" width="4" height="4"/>
+    <rect class="trk" x="17" y="17" width="4" height="4"/>
+  </g>
+  <!-- 02-2 进行中：外圈三格尾迹 -->
+  <g transform="translate(356, 220) scale(2)">
+    <rect class="mid" x="3" y="3" width="4" height="4"/>
+    <rect class="fg"  x="10" y="3" width="4" height="4"/>
+    <rect class="fg"  x="17" y="3" width="4" height="4" fill-opacity="0.72"/>
+    <rect class="trk" x="3" y="10" width="4" height="4"/>
+    <rect class="trk" x="10" y="10" width="4" height="4"/>
+    <rect class="trk" x="17" y="10" width="4" height="4"/>
+    <rect class="trk" x="3" y="17" width="4" height="4"/>
+    <rect class="trk" x="10" y="17" width="4" height="4"/>
+    <rect class="trk" x="17" y="17" width="4" height="4"/>
+  </g>
+  <!-- 02-3 进度态：前6格实亮 -->
+  <g transform="translate(496, 220) scale(2)">
+    <rect class="fg"  x="3" y="3" width="4" height="4"/>
+    <rect class="fg"  x="10" y="3" width="4" height="4"/>
+    <rect class="fg"  x="17" y="3" width="4" height="4"/>
+    <rect class="fg"  x="3" y="10" width="4" height="4"/>
+    <rect class="fg"  x="10" y="10" width="4" height="4"/>
+    <rect class="fg"  x="17" y="10" width="4" height="4"/>
+    <rect class="trk" x="3" y="17" width="4" height="4"/>
+    <rect class="trk" x="10" y="17" width="4" height="4"/>
+    <rect class="trk" x="17" y="17" width="4" height="4"/>
+  </g>
+  <!-- 02-4 完成：像素对勾 -->
+  <g transform="translate(636, 220) scale(2)">
+    <rect class="trk" x="3" y="3" width="4" height="4"/>
+    <rect class="trk" x="10" y="3" width="4" height="4"/>
+    <rect class="fg"  x="17" y="3" width="4" height="4"/>
+    <rect class="fg"  x="3" y="10" width="4" height="4"/>
+    <rect class="trk" x="10" y="10" width="4" height="4"/>
+    <rect class="fg"  x="17" y="10" width="4" height="4" fill-opacity="0.55"/>
+    <rect class="trk" x="3" y="17" width="4" height="4"/>
+    <rect class="fg"  x="10" y="17" width="4" height="4"/>
+    <rect class="trk" x="17" y="17" width="4" height="4"/>
+  </g>
+  <!-- 02-5 失败：对称叉阵 -->
+  <g transform="translate(776, 220) scale(2)">
+    <rect class="fg"  x="3" y="3" width="4" height="4"/>
+    <rect class="trk" x="10" y="3" width="4" height="4"/>
+    <rect class="fg"  x="17" y="3" width="4" height="4"/>
+    <rect class="trk" x="3" y="10" width="4" height="4"/>
+    <rect class="fg"  x="10" y="10" width="4" height="4"/>
+    <rect class="trk" x="17" y="10" width="4" height="4"/>
+    <rect class="fg"  x="3" y="17" width="4" height="4"/>
+    <rect class="trk" x="10" y="17" width="4" height="4"/>
+    <rect class="fg"  x="17" y="17" width="4" height="4"/>
+  </g>
+
+  <!-- ==================== ROW 03: 缺口圆环 ==================== -->
+  <text class="row-sub" x="40" y="354">03</text>
+  <text class="row-title" x="40" y="374">缺口圆环</text>
+  <text class="row-sub" x="40" y="391">Aperture · Ø19px</text>
+
+  <!-- 03-1 待机：细环 + 中心点 -->
+  <g transform="translate(216, 340) scale(2)">
+    <circle class="trk-s" cx="12" cy="12" r="8.5"/>
+    <circle class="fg" cx="12" cy="12" r="2.2"/>
+  </g>
+  <!-- 03-2 进行中：开口弧 + 领航点 -->
+  <g transform="translate(356, 340) scale(2)">
+    <path class="fg-s" d="M 12 3.5 A 8.5 8.5 0 1 1 3.5 12"/>
+    <circle class="fg" cx="6.2" cy="6.2" r="1.8"/>
+  </g>
+  <!-- 03-3 进度态：底轨 + 70% 弧 -->
+  <g transform="translate(496, 340) scale(2)">
+    <circle class="trk-s" cx="12" cy="12" r="8.5"/>
+    <path class="fg-s" d="M 12 3.5 A 8.5 8.5 0 1 1 4.2 15.4"/>
+  </g>
+  <!-- 03-4 完成：闭合环 + 内切对勾 -->
+  <g transform="translate(636, 340) scale(2)">
+    <circle class="fg-s" cx="12" cy="12" r="8.5" stroke-opacity="0.35"/>
+    <path class="fg-s" d="M 8.2 12.2 L 10.8 14.8 L 16 9.4"/>
+  </g>
+  <!-- 03-5 失败：双断弧 + 中心警示 -->
+  <g transform="translate(776, 340) scale(2)">
+    <path class="fg-s" d="M 7.5 4.8 A 8.5 8.5 0 0 0 7.5 19.2" stroke-opacity="0.45"/>
+    <path class="fg-s" d="M 16.5 4.8 A 8.5 8.5 0 0 1 16.5 19.2" stroke-opacity="0.45"/>
+    <line class="fg-s" x1="12" y1="7.5" x2="12" y2="12.5"/>
+    <circle class="fg" cx="12" cy="16.2" r="1.2"/>
+  </g>
+
+  <!-- ==================== ROW 04: 切面实块 ==================== -->
+  <text class="row-sub" x="40" y="474">04</text>
+  <text class="row-title" x="40" y="494">切面实块</text>
+  <text class="row-sub" x="40" y="511">Facet · 17px</text>
+
+  <!-- 04-1 待机：实心方 + 水平细缝 -->
+  <g transform="translate(216, 460) scale(2)">
+    <rect class="fg" x="3.5" y="3.5" width="17" height="7"/>
+    <rect class="mid" x="3.5" y="13.5" width="17" height="7"/>
+  </g>
+  <!-- 04-2 进行中：对角切分双三角 -->
+  <g transform="translate(356, 460) scale(2)">
+    <polygon class="fg" points="3.5,3.5 18.5,3.5 3.5,18.5"/>
+    <polygon class="mid" points="20.5,20.5 5.5,20.5 20.5,5.5"/>
+  </g>
+  <!-- 04-3 进度态：线框 + 60% 实面注入 -->
+  <g transform="translate(496, 460) scale(2)">
+    <rect class="trk-s" x="4.5" y="4.5" width="15" height="15"/>
+    <rect class="fg" x="3.5" y="10.5" width="17" height="10"/>
+  </g>
+  <!-- 04-4 完成：实面负形对勾 -->
+  <g transform="translate(636, 460) scale(2)">
+    <rect class="fg" x="3.5" y="3.5" width="17" height="17"/>
+    <path class="cut" d="M 7.8 12.2 L 10.6 15 L 16.4 9"/>
+  </g>
+  <!-- 04-5 失败：实面负形叉号 -->
+  <g transform="translate(776, 460) scale(2)">
+    <rect class="fg" x="3.5" y="3.5" width="17" height="17"/>
+    <line class="cut" x1="8.2" y1="8.2" x2="15.8" y2="15.8"/>
+    <line class="cut" x1="15.8" y1="8.2" x2="8.2" y2="15.8"/>
+  </g>
+</svg>

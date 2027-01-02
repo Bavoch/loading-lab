@@ -86,13 +86,13 @@ export const studies = [
 
   // 三笔的中心沿内切圆平移，各自从切线转到径向。
   study('delta', '三向换轴', '分解任务', 2.4, (path) => {
-    const pens = repeat(3, () => path());
+    const pens = repeat(3, () => path({ 'stroke-width': 2.3 }));
     return (t) =>
       pens.forEach((pen, i) => {
         const u = wave(t);
         const a = tau * (i / 3 - 0.25 + (t * 0.3 + ease(t) * 0.7) / 3);
-        const r = 5.2 + 1.3 * u;
-        dash(pen, ...polar(r, a), 3.2 - 0.45 * u, a + (tau / 4) * (1 - u));
+        const r = 5.8 + 1.4 * u;
+        dash(pen, ...polar(r, a), 3.6 - 0.45 * u, a + (tau / 4) * (1 - u));
       });
   }),
 
@@ -128,21 +128,21 @@ export const studies = [
   // 七个点始终在蜂窝格上，横向笔画依照行序展开、归点。
   study('rill', '点划成行', '提取关键词', 2.4, (path) => {
     const rows = [
-      [-3.5, -6],
-      [3.5, -6],
-      [-7, 0],
+      [-3.8, -6.4],
+      [3.8, -6.4],
+      [-7.6, 0],
       [0, 0],
-      [7, 0],
-      [-3.5, 6],
-      [3.5, 6],
+      [7.6, 0],
+      [-3.8, 6.4],
+      [3.8, 6.4],
     ];
-    const marks = rows.map(() => path());
+    const marks = rows.map(() => path({ 'stroke-width': 2.8 }));
     return (t) =>
       marks.forEach((mark, i) => {
         const [x, y] = rows[i];
         const u = phase(t - y * 0.023 - x * 0.012);
         const f = sweep(u / 0.28) - sweep((u - 0.43) / 0.28);
-        dash(mark, x, y, 1.1 * f);
+        dash(mark, x, y, 1.7 * f);
         mark.setAttribute('opacity', 0.48 + 0.52 * f);
       });
   }),
@@ -195,13 +195,13 @@ export const studies = [
 
   // 四个笔段缩成点后沿方形四角滑过，再在相邻边舒展开来。
   study('clover', '四边接笔', '遍历区域', 2, (path) => {
-    const edges = repeat(4, () => path());
+    const edges = repeat(4, () => path({ 'stroke-width': 2.3 }));
     return (t) =>
       edges.forEach((edge, i) => {
         const u = sweep((t - 0.12) / 0.76);
         const a = ((i + u) * tau) / 4;
-        const r = 7 + 2 * wave(u);
-        dash(edge, ...polar(r, a), 3.5 * (1 - wave(t)), a + tau / 4);
+        const r = 7.8 + 1.8 * wave(u);
+        dash(edge, ...polar(r, a), 4.2 * (1 - wave(t)), a + tau / 4);
       });
   }),
 

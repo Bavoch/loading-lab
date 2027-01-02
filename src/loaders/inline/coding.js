@@ -19,12 +19,12 @@ const infinity = 'M16 16 C12.5 11,6.5 11,6.5 16 C6.5 21,12.5 21,16 16 C19.5 11,2
 export const codingLoaders = [
   loader24('token-stream', '词元流送', '接收词元',
     // 两行结构完全一致，每拍右移一个完整步距（7px）；第一行领先第二行 0.26s 形成错落时差。
-    [9,15].map((y,row)=>{
+    [8.5,15.5].map((y,row)=>{
       const d = row ? '' : delay(-.26);
-      return line('a01-in',-3,y,-1,y,'main',d)+
-        line('a01-mid',4,y,6,y,'main',d)+
-        line('a01-mid',11,y,13,y,'main',d)+
-        line('a01-out',18,y,20,y,'main',d);
+      return line('a01-in',-3.5,y,-.5,y,'main',d)+
+        line('a01-mid',3.5,y,6.5,y,'main',d)+
+        line('a01-mid',10.5,y,13.5,y,'main',d)+
+        line('a01-out',17.5,y,20.5,y,'main',d);
     }).join('')),
   loader24('context-window', '上下文游窗', '读取上下文',
     [4,8,12,16,20].map((x,i)=>line('a02-t',x,8,x,16,'track',delay((i-2)*.25))).join('') +
@@ -55,7 +55,7 @@ export const codingLoaders = [
   loader('focus-crosshair', '注意力准心', '聚焦上下文',
     [[16,5.5,16,8.5],[16,23.5,16,26.5],[5.5,16,8.5,16],[23.5,16,26.5,16]].map(v=>line('',...v,'mid')).join('')+circle('a13-ring',16,16,8.5)+circle('a13-dot',16,16,1.3,'main',true)),
   loader24('ring-buffer', '环形缓冲', '缓冲数据',
-    Array.from({length:8},(_,i)=>line('a14-t',12,2,12,5,'main',`transform="rotate(${i*45} 12 12)" ${delay(i===0?0:-1.2+i*.15)}`)).join('')),
+    Array.from({length:8},(_,i)=>line('a14-t',12,3,12,6.5,'main',`transform="rotate(${i*45} 12 12)" ${delay(i===0?0:-1.2+i*.15)}`)).join('')),
   loader('autocomplete', '补全浮现', '补全代码',
     line('',6,16,11.5,16)+line('a15-ghost',12,16,26,16,'track')+line('a15-fill',12,16,26,16)),
   loader('sandbox-align', '沙箱对位', '准备沙箱',
@@ -77,7 +77,7 @@ export const codingLoaders = [
   loader('token-compress', '词元压合', '压缩词元',
     [7,11.5,16,20.5,25].map((x,i)=>line(`a24-${i+1}`,x,10,x,22)).join('')),
   loader24('synthesis-wave', '合成连波', '合成语音',
-    [2,7,12,17,22].map((x,i)=>line('a25-b',x,3,x,21,'main',delay(i*.16))).join('')),
+    [4,8,12,16,20].map((x,i)=>line('a25-b',x,4,x,20,'main',delay(i*.16))).join('')),
   loader('stepper-dial', '刻度步进', '逐步求解',
     circle('',16,16,10.5,'track')+line('a26-hand',16,16,16,7.5)+circle('',16,16,1.4,'main',true)),
   loader24('scope-brackets', '作用域开合', '匹配作用域',

@@ -6,14 +6,14 @@
 .caret{display:inline-block;width:7px;height:15px;background:var(--primary);vertical-align:-3px;margin-left:2px;animation:s-blink 1s steps(1) infinite}
 .caret.block{width:8px;height:15px;margin-left:0}
 
-/* 解析结构：放大字号让花括号高度贴近 20px，匹配相邻图形的光学体量 */
-.l-brace{display:flex;align-items:center;font-size:20px;font-weight:500;line-height:1}
+/* 解析结构：收紧字号与展开宽度，匹配相邻图形的光学体量 */
+.l-brace{display:flex;align-items:center;font-size:18px;font-weight:500;line-height:1}
 .l-brace .mid{position:relative;width:2.5px;height:2.5px;animation:s-open 1.8s infinite ease-in-out}
 .l-brace .mid i{position:absolute;left:50%;top:50%;width:2.5px;height:2.5px;margin:-1.25px 0 0 -1.25px;border-radius:50%;background:var(--foreground);animation:s-merge 1.8s infinite ease-in-out}
-.l-brace .mid i:first-child{--x:-4.5px}
-.l-brace .mid i:last-child{--x:4.5px}
+.l-brace .mid i:first-child{--x:-3.5px}
+.l-brace .mid i:last-child{--x:3.5px}
 /* 圆点保持原尺寸，只靠位移分合，避免收缩时被裁切 */
-@keyframes s-open{0%,100%{width:2.5px}50%{width:11.5px}}
+@keyframes s-open{0%,100%{width:2.5px}50%{width:9.5px}}
 @keyframes s-merge{0%,100%{transform:translateX(0)}50%{transform:translateX(var(--x,0px))}}
 
 /* 通用加载 */

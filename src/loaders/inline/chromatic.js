@@ -1,4 +1,4 @@
-import { discGeometry } from './disc-geometry.js';
+import { DISC_RADIUS, DISC_SCALE, discGeometry } from './disc-geometry.js';
 import { tideRenderer } from './tide.js';
 import { emberRenderer } from './ember.js';
 import { signalRenderer } from './signal.js';
@@ -273,7 +273,7 @@ function filmRenderer(ctx, size, cssSize) {
   const pixels = image.data;
   const { sin, cos, exp } = Math;
   const { coverage, rim } = discGeometry(size, cssSize, { crisp: true });
-  const radius = size * 5 / 12;
+  const radius = size * DISC_RADIUS / 2;
   const columns = [];
   for (let col = 0; col < size; col++) {
     const x = (col + .5 - size / 2) / radius;
@@ -345,8 +345,8 @@ function nacreRenderer(ctx, size, cssSize) {
     const height = .55 + .23*swell;
     for (let i = 0; i < coverage.length; i++) {
       if (!coverage[i]) continue;
-      const x = ((i % size + .5) / size - .5) * 2.4;
-      const y = ((Math.floor(i / size) + .5) / size - .5) * 2.4;
+      const x = ((i % size + .5) / size - .5) * DISC_SCALE;
+      const y = ((Math.floor(i / size) + .5) / size - .5) * DISC_SCALE;
       const depth = 1 - Math.hypot(x, y);
       const u = (x - cx) / width;
       const v = (y - cy + bend*u + .19*u*u) / height;
@@ -374,10 +374,10 @@ function glintRenderer(ctx, size, cssSize) {
   const { sin, cos, exp, sqrt } = Math;
   const surface = [];
   for (let i = 0; i < coverage.length; i++) {
-    let x = ((i % size + .5) / size - .5) * 2.4;
-    let y = ((Math.floor(i / size) + .5) / size - .5) * 2.4;
+    let x = ((i % size + .5) / size - .5) * DISC_SCALE;
+    let y = ((Math.floor(i / size) + .5) / size - .5) * DISC_SCALE;
     const r = x*x + y*y;
-    const margin = 1.2 - Math.max(Math.abs(x), Math.abs(y));
+    const margin = DISC_SCALE / 2 - Math.max(Math.abs(x), Math.abs(y));
     if (r > 1) {
       x /= sqrt(r);
       y /= sqrt(r);
@@ -456,8 +456,8 @@ function opalRenderer(ctx, size, cssSize) {
     if (!coverage[i]) continue;
     const k = 4*i;
     for (let j = 0; j < grid*grid; j++) {
-      const x = (i % size + (j % grid + .5) / grid - size / 2) * 2.4 / size;
-      const y = (Math.floor(i / size) + (Math.floor(j / grid) + .5) / grid - size / 2) * 2.4 / size;
+      const x = (i % size + (j % grid + .5) / grid - size / 2) * DISC_SCALE / size;
+      const y = (Math.floor(i / size) + (Math.floor(j / grid) + .5) / grid - size / 2) * DISC_SCALE / size;
       const z = sqrt(Math.max(0, 1 - x*x - y*y));
       const pearl = .22 + .24*z - .1*y + .15*sin(4*x - 3*y + 1.4*z)
         + detail*.11*cos(9*y + 4*sin(5*x + y) + 2*z);

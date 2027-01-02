@@ -11,13 +11,13 @@ export const folds = [
         const enter = Math.min(1, u);
         const exit = Math.max(0, u - 3);
         const leave = sweep(exit / 0.65);
-        const y = -1.3 + 6.1 * (u - 1 - exit) - 4.4 * (1 - enter);
+        const y = -1.1 + 5.4 * (u - 1 - exit) - 3.9 * (1 - enter);
         const scale = enter * (1 - 0.35 * leave);
-        const w = 10.2 * scale,
-          h = 4.2 * scale;
+        const w = 9 * scale,
+          h = 3.7 * scale;
         const cut = Math.min(1, Math.max(0, u - 1));
-        const depth = Math.max(0, 8.4 * enter - 4.4 * cut - 6.1 * exit);
-        const shoulder = w - (depth * 10.2) / 8.4;
+        const depth = Math.max(0, 7.4 * enter - 3.9 * cut - 5.4 * exit);
+        const shoulder = w - (depth * 9) / 7.4;
         const back = y - h - depth / 2;
         sheet.setAttribute(
           'd',
@@ -28,27 +28,27 @@ export const folds = [
     };
   }),
 
-  // 两侧共用一条波形，留白宽度恒定，外弧固定在同一圆周上。
+  // 两侧共用一条波形，留白宽度恒定，外弧固定在 18px 光学圆周上。
   study('seam', '流隙', '融合内容', 2.4, (_, node) => {
     const halves = repeat(2, () => node('path'));
     return (t) => {
       const a = tau * t;
-      const upper = 8 * sin(a);
-      const lower = 8 * sin(a - 2.2);
+      const upper = 6.8 * sin(a);
+      const lower = 6.8 * sin(a - 2.2);
       halves.forEach((half, i) => {
-        const x = i ? 1.6 : -1.6;
+        const x = i ? 1.4 : -1.4;
         half.setAttribute('d',
-          `M${x} -10C${x + upper} -5 ${x + lower} 5 ${x} 10A10.13 10.13 0 0 ${1 - i} ${x} -10Z`,
+          `M${x} -8.8C${x + upper} -4.4 ${x + lower} 4.4 ${x} 8.8A8.95 8.95 0 0 ${1 - i} ${x} -8.8Z`,
         );
         half.setAttribute('opacity', 0.77 + (i ? 1 : -1) * 0.21 * sin(a - 1.1));
       });
     };
   }),
 
-  // 曲率随纬度递减，两端固定在球面边缘。中间的弧线向上滚动时不越过相邻纬带。
+  // 曲率随纬度递减，两端固定在 18px 光学球面边缘。中间的弧线向上滚动时不越过相邻纬带。
   study('zonal', '层流', '生成模型', 2.4, (_, node) => {
     const count = 5,
-      r = 10.6;
+      r = 9;
     const strips = repeat(count + 1, () => node('path'));
     const point = (v) => {
       const a = Math.PI * (Math.max(0, Math.min(1, v)) - 0.5);
