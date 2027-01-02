@@ -10,6 +10,11 @@
 
 [English](README.en.md)
 
+> [!NOTE]
+> **本项目 100% 由 AI 开发。** 测试尚未覆盖所有使用场景，你可能会遇到 Bug 或兼容性问题。
+>
+> 如果你遇到问题，欢迎[提交 Issue](https://github.com/Bavoch/loading-lab/issues)，附上使用环境和复现步骤。
+
 为 AI 工具设计的 100 款极简加载动效。点击任意一组，按编号查看源码。
 
 <a href="docs/loaders.md#01-20">

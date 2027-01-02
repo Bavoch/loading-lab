@@ -10,6 +10,11 @@
 
 [简体中文](README.md)
 
+> [!NOTE]
+> **AI wrote 100% of this project’s code.** Testing hasn’t covered every use case, so you may encounter bugs or compatibility issues.
+>
+> If something goes wrong, please [open an issue](https://github.com/Bavoch/loading-lab/issues) with your environment and steps to reproduce the problem.
+
 100 minimal loading animations for AI tools. Click a group to look up a loader’s source code by number.
 
 <a href="docs/loaders.md#01-20">
